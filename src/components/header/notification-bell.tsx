@@ -99,11 +99,11 @@ export function NotificationBell() {
         onClick={toggle}
         aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
         aria-expanded={open}
-        className="relative rounded-full p-2 text-[var(--color-c-muted)] transition-colors hover:bg-white/5 hover:text-[var(--color-c-text)]"
+        className="relative rounded-full p-2 text-[var(--color-c-muted)] transition-colors hover:bg-c-fg/5 hover:text-[var(--color-c-text)]"
       >
         <Bell className="h-5 w-5" />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-c-lime)] px-1 text-[10px] font-bold text-black ring-2 ring-[var(--color-c-dash)]">
+          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-c-lime)] px-1 text-[10px] font-bold text-[var(--color-c-on-accent)] ring-2 ring-[var(--color-c-dash)]">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -113,9 +113,9 @@ export function NotificationBell() {
         <div
           role="dialog"
           aria-label="Notifications"
-          className="cl-fade absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#121510] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8)]"
+          className="cl-fade absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-c-fg/10 bg-[var(--color-c-h121510)] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8)]"
         >
-          <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-c-fg/[0.06] px-4 py-3">
             <p className="text-[13px] font-bold text-[var(--color-c-text)]">Notifications</p>
             <Link href="/profile" onClick={() => setOpen(false)} className="text-[11px] font-medium text-[var(--color-c-lime)] hover:underline">
               Open profile
@@ -144,7 +144,7 @@ export function NotificationBell() {
                       <Link
                         href={n.href}
                         onClick={() => setOpen(false)}
-                        className={`flex gap-3 border-b border-white/[0.04] px-4 py-3 transition-colors hover:bg-white/[0.03] ${
+                        className={`flex gap-3 border-b border-c-fg/[0.04] px-4 py-3 transition-colors hover:bg-c-fg/[0.03] ${
                           n.unread ? "bg-[var(--color-c-lime)]/[0.04]" : ""
                         }`}
                       >

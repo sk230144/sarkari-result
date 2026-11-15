@@ -25,7 +25,7 @@ function Kicker({
 }) {
   return (
     <div className="mb-4 flex items-center gap-2">
-      <div className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/[0.04]">
+      <div className="flex h-6 w-6 items-center justify-center rounded-md border border-c-fg/10 bg-c-fg/[0.04]">
         <Icon className={`h-3.5 w-3.5 ${tint}`} />
       </div>
       <span
@@ -191,8 +191,8 @@ export function CoreEngine() {
                   aria-hidden
                   className="ripple absolute inset-0 rounded-full border border-[var(--color-c-lime)]/30"
                 />
-                <div className="absolute inset-0 rounded-full border border-dashed border-white/10" />
-                <div className="absolute inset-5 rounded-full border border-dashed border-white/[0.07]" />
+                <div className="absolute inset-0 rounded-full border border-dashed border-c-fg/10" />
+                <div className="absolute inset-5 rounded-full border border-dashed border-c-fg/[0.07]" />
 
                 {/* Ring spins; each avatar counter-rotates to stay upright */}
                 <div className="orbit absolute inset-0">
@@ -328,7 +328,7 @@ export function CoreEngine() {
                   {["React", "GraphQL", "Node"].map((s) => (
                     <span
                       key={s}
-                      className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[9px] text-[var(--color-c-text-4)]"
+                      className="rounded bg-c-fg/[0.07] px-1.5 py-0.5 text-[9px] text-[var(--color-c-text-4)]"
                     >
                       {s}
                     </span>

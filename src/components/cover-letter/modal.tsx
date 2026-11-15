@@ -41,7 +41,7 @@ export function Modal({
         onClick={onClose}
       />
       <div
-        className={`cl-modal-in relative flex max-h-full w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#131612] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] ${className}`}
+        className={`cl-modal-in relative flex max-h-full w-full flex-col overflow-hidden rounded-3xl border border-c-fg/10 bg-[var(--color-c-h131612)] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] ${className}`}
       >
         {children}
       </div>
@@ -86,7 +86,7 @@ export function StepLoader({
       role="status"
       aria-live="polite"
       aria-label={title}
-      className="cl-overlay-in fixed inset-0 z-[70] flex items-center justify-center bg-[#0b0d0a]/95 p-6 backdrop-blur-md"
+      className="cl-overlay-in fixed inset-0 z-[70] flex items-center justify-center bg-[var(--color-c-h0b0d0a)]/95 p-6 backdrop-blur-md"
     >
       <div
         aria-hidden
@@ -106,7 +106,7 @@ export function StepLoader({
           <p className="text-[15px] font-extrabold tracking-tight text-[var(--color-c-text)]">
             {title}
           </p>
-          <div className="h-1 w-40 overflow-hidden rounded-full bg-white/[0.07]">
+          <div className="h-1 w-40 overflow-hidden rounded-full bg-c-fg/[0.07]">
             <div
               className="h-full rounded-full bg-[var(--color-c-lime)] transition-[width] duration-700 ease-out"
               style={{ width: `${pct}%` }}
@@ -127,10 +127,10 @@ export function StepLoader({
                 <span
                   className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                     done
-                      ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-black"
+                      ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
                       : active
                         ? "border-[var(--color-c-lime)] text-[var(--color-c-lime)]"
-                        : "border-white/25 text-white/40"
+                        : "border-c-fg/25 text-c-fg/40"
                   }`}
                 >
                   {done ? (

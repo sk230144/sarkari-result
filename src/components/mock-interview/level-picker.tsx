@@ -31,7 +31,7 @@ export function LevelPicker({
   const [level, setLevel] = useState<Level>("medium");
   return (
     <Modal label="Choose interview level" onClose={onClose} className="max-w-2xl">
-      <div className="flex items-start gap-4 border-b border-white/[0.06] px-6 py-5">
+      <div className="flex items-start gap-4 border-b border-c-fg/[0.06] px-6 py-5">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-c-lime)]/10">
           <Monitor className="h-5 w-5 text-[var(--color-c-lime)]" />
         </span>
@@ -45,7 +45,7 @@ export function LevelPicker({
           type="button"
           aria-label="Close"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] hover:bg-white/10 hover:text-[var(--color-c-text)]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] hover:bg-c-fg/10 hover:text-[var(--color-c-text)]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -68,12 +68,12 @@ export function LevelPicker({
                 className={`relative flex flex-col rounded-2xl border p-4 text-left transition-all duration-300 ${
                   on
                     ? "border-[var(--color-c-lime)]/60 bg-[var(--color-c-lime)]/[0.06] shadow-[0_0_0_4px_rgba(163,230,53,0.06)]"
-                    : "border-white/[0.07] bg-white/[0.02] hover:border-white/15"
+                    : "border-c-fg/[0.07] bg-c-fg/[0.02] hover:border-c-fg/15"
                 }`}
               >
                 <span
                   className={`absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors ${
-                    on ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-black" : "border-white/15"
+                    on ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]" : "border-c-fg/15"
                   }`}
                 >
                   {on && <Check className="h-3 w-3" strokeWidth={3.5} />}
@@ -81,7 +81,7 @@ export function LevelPicker({
                 <span className="text-[16px] font-extrabold tracking-tight text-[var(--color-c-text)]">{l.label}</span>
                 <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-c-lime)]">{l.sub}</span>
                 <span className="mt-2.5 flex-1 text-[12px] leading-relaxed text-[var(--color-c-muted)]">{l.blurb}</span>
-                <span className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/[0.06] pt-3 font-mono text-[10px] font-bold text-[var(--color-c-text-4)]">
+                <span className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-c-fg/[0.06] pt-3 font-mono text-[10px] font-bold text-[var(--color-c-text-4)]">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3" />
                     {fmt(estimateMinutes(l.key))}
@@ -111,11 +111,11 @@ export function LevelPicker({
         </p>
       </div>
 
-      <div className="flex gap-2.5 border-t border-white/[0.06] px-6 py-4">
+      <div className="flex gap-2.5 border-t border-c-fg/[0.06] px-6 py-4">
         <button
           type="button"
           onClick={onClose}
-          className="rounded-xl border border-white/10 px-4 py-3 text-[13px] font-bold text-[var(--color-c-text-4)] hover:border-white/25 hover:text-[var(--color-c-text)]"
+          className="rounded-xl border border-c-fg/10 px-4 py-3 text-[13px] font-bold text-[var(--color-c-text-4)] hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
         >
           Cancel
         </button>
@@ -123,7 +123,7 @@ export function LevelPicker({
           type="button"
           onClick={() => onStart(level)}
           disabled={remaining === 0}
-          className="cl-glow flex-1 rounded-xl bg-[var(--color-c-lime)] px-4 py-3 text-[14px] font-bold text-black transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+          className="cl-glow flex-1 rounded-xl bg-[var(--color-c-lime)] px-4 py-3 text-[14px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {remaining === 0 ? "Monthly limit reached" : `Generate ${LEVELS.find((l) => l.key === level)!.label.toLowerCase()} interview`}
         </button>

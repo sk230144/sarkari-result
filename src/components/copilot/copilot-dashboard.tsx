@@ -43,7 +43,7 @@ const TOOLS = [
     href: "/cover-letter#generate",
     icon: Zap,
     watermark: FileText,
-    tint: "#c084fc",
+    tint: "var(--color-c-tint-purple)",
     glow: "rgba(192,132,252,0.18)",
   },
   {
@@ -53,7 +53,7 @@ const TOOLS = [
     href: "/resume-analysis#generate",
     icon: Target,
     watermark: Gauge,
-    tint: "#facc15",
+    tint: "var(--color-c-tint-yellow)",
     glow: "rgba(250,204,21,0.14)",
   },
   {
@@ -63,7 +63,7 @@ const TOOLS = [
     href: "/mock-interview#generate",
     icon: Sparkles,
     watermark: Monitor,
-    tint: "#34d399",
+    tint: "var(--color-c-tint-emerald)",
     glow: "rgba(52,211,153,0.14)",
   },
 ];
@@ -72,7 +72,7 @@ function Section({ icon: Icon, title, children }: { icon: React.ComponentType<{ 
   return (
     <div>
       <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-c-muted)]">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/10">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-c-fg/10">
           <Icon className="h-3 w-3" />
         </span>
         {title}
@@ -105,7 +105,7 @@ function UsageBar({ label, value, color }: { label: string; value: { used: numbe
           )}
         </span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+      <div className="h-1.5 overflow-hidden rounded-full bg-c-fg/[0.06]">
         <motion.div
           className="h-full rounded-full"
           style={{ background: color }}
@@ -200,7 +200,7 @@ export function CopilotDashboard() {
         </div>
         <Link
           href="/resume-analysis#generate"
-          className="cl-glow inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black transition-transform hover:-translate-y-0.5 sm:self-auto"
+          className="cl-glow inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5 sm:self-auto"
         >
           Analyse New Job
           <ArrowUpRight className="h-4 w-4" />
@@ -214,13 +214,13 @@ export function CopilotDashboard() {
             <motion.div
               {...fade(i + 1)}
               whileHover={t.href ? { y: -5 } : undefined}
-              className={`group relative h-full overflow-hidden rounded-3xl border border-white/[0.07] bg-[#141713] p-6 ${
+              className={`group relative h-full overflow-hidden rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)] p-6 ${
                 t.href ? "cursor-pointer" : "opacity-80"
               }`}
               style={{ boxShadow: `0 0 0 1px ${t.glow}, 0 20px 50px -30px ${t.glow}` }}
             >
               <t.watermark aria-hidden className="absolute -right-3 -top-3 h-28 w-28 rotate-12 opacity-[0.06] transition-transform duration-500 group-hover:rotate-6" />
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: `${t.tint}1f`, color: t.tint }}>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: `color-mix(in srgb, ${t.tint} 12.2%, transparent)`, color: t.tint }}>
                 <t.icon className="h-5 w-5" />
               </span>
               <h2 className="mt-5 text-[20px] font-extrabold tracking-[-0.03em] text-[var(--color-c-text)]">{t.title}</h2>
@@ -242,33 +242,33 @@ export function CopilotDashboard() {
       </div>
 
       {!authLoading && !user ? (
-        <div className="flex flex-col items-center gap-4 rounded-3xl border border-white/[0.07] bg-[#141713] px-6 py-14 text-center">
+        <div className="flex flex-col items-center gap-4 rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)] px-6 py-14 text-center">
           <LogIn className="h-6 w-6 text-[var(--color-c-lime)]" />
           <p className="text-[16px] font-bold text-[var(--color-c-text)]">Sign in to see your AI workspace</p>
           <p className="max-w-md text-[13px] text-[var(--color-c-muted)]">Your letters, match reports and usage are saved to your account.</p>
-          <Link href="/login?next=/ai-copilot" className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black">
+          <Link href="/login?next=/ai-copilot" className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]">
             Sign in
           </Link>
         </div>
       ) : error && !data ? (
         <div className="flex flex-col items-center gap-3 rounded-3xl border border-red-500/25 bg-red-500/[0.06] px-6 py-10 text-center">
           <p className="text-[13px] text-red-300">{error}</p>
-          <button type="button" onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-[12px] text-[var(--color-c-text)]">
+          <button type="button" onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-c-fg/10 px-3 py-1.5 text-[12px] text-[var(--color-c-text)]">
             <RefreshCw className="h-3.5 w-3.5" />
             Try again
           </button>
         </div>
       ) : !data ? (
         <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
-          <div className="h-80 animate-pulse rounded-3xl bg-white/[0.03]" />
-          <div className="h-80 animate-pulse rounded-3xl bg-white/[0.03]" />
+          <div className="h-80 animate-pulse rounded-3xl bg-c-fg/[0.03]" />
+          <div className="h-80 animate-pulse rounded-3xl bg-c-fg/[0.03]" />
         </div>
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[300px_1fr]">
           {/* Left rail */}
           <div className="flex flex-col gap-5">
-            <motion.div {...fade(4)} className="overflow-hidden rounded-3xl border border-white/[0.07] bg-[#141713]">
-              <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
+            <motion.div {...fade(4)} className="overflow-hidden rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)]">
+              <div className="flex items-center justify-between border-b border-c-fg/[0.06] px-5 py-4">
                 <p className="flex items-center gap-2 text-[15px] font-bold text-[var(--color-c-text)]">
                   <History className="h-4 w-4 text-[var(--color-c-lime)]" />
                   Usage Limits
@@ -276,7 +276,7 @@ export function CopilotDashboard() {
                 </p>
                 <span
                   className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase ${
-                    data.usage.plan === "free" ? "border border-white/10 text-[var(--color-c-muted)]" : "bg-[var(--color-c-lime)] text-black"
+                    data.usage.plan === "free" ? "border border-c-fg/10 text-[var(--color-c-muted)]" : "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
                   }`}
                 >
                   {data.usage.plan === "pro" ? "PRO+" : data.usage.plan === "admin" ? "Admin" : "Free"}
@@ -292,7 +292,7 @@ export function CopilotDashboard() {
                 {data.usage.plan === "free" && (
                   <Link
                     href="/pricing"
-                    className="flex items-center justify-center gap-1.5 rounded-xl bg-[var(--color-c-lime)] px-3 py-2 text-[12px] font-bold text-black"
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-[var(--color-c-lime)] px-3 py-2 text-[12px] font-bold text-[var(--color-c-on-accent)]"
                   >
                     Get {QUOTAS.pro.letter} letters, {QUOTAS.pro.analysis} analyses &amp; {QUOTAS.pro.interview} interviews with PRO+
                   </Link>
@@ -300,15 +300,15 @@ export function CopilotDashboard() {
               </div>
             </motion.div>
 
-            <motion.div {...fade(5)} className="overflow-hidden rounded-3xl border border-white/[0.07] bg-[#141713]">
-              <div className="border-b border-white/[0.06] px-5 py-4">
+            <motion.div {...fade(5)} className="overflow-hidden rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)]">
+              <div className="border-b border-c-fg/[0.06] px-5 py-4">
                 <p className="flex items-center gap-2 text-[15px] font-bold text-[var(--color-c-text)]">
                   <Gift className="h-4 w-4 text-[var(--color-c-lime)]" />
                   Invite Friends
                 </p>
               </div>
               <div className="space-y-3 px-5 py-5">
-                <div className="rounded-xl border border-white/[0.06] bg-black/20 p-3">
+                <div className="rounded-xl border border-c-fg/[0.06] bg-c-shade/20 p-3">
                   <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--color-c-dim)]">Your invite link</p>
                   <p className="mt-1 truncate font-mono text-[11px] text-[var(--color-c-text-4)]">{invite.replace(/^https?:\/\//, "") || "—"}</p>
                   <div className="mt-3 flex items-center gap-1.5">
@@ -342,7 +342,7 @@ export function CopilotDashboard() {
                           /* clipboard blocked */
                         }
                       }}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[11px] font-medium text-[var(--color-c-text-4)] hover:text-[var(--color-c-text)]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-c-fg/10 px-3 text-[11px] font-medium text-[var(--color-c-text-4)] hover:text-[var(--color-c-text)]"
                     >
                       {copied ? <Check className="h-3 w-3 text-[var(--color-c-lime)]" /> : <Copy className="h-3 w-3" />}
                       {copied ? "Copied" : "Copy link"}
@@ -365,7 +365,7 @@ export function CopilotDashboard() {
             <div className="grid gap-6 xl:grid-cols-2">
               <Section icon={History} title="Recent letters">
                 {data.letters.length === 0 ? (
-                  <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center">
+                  <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-c-fg/10 px-4 py-8 text-center">
                     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-c-muted)]">No letters yet</p>
                     <Link href="/cover-letter#generate" className="text-[12px] font-semibold text-[var(--color-c-lime)] hover:underline">
                       Write your first one →
@@ -377,7 +377,7 @@ export function CopilotDashboard() {
                       <motion.div
                         key={l.id}
                         {...fade(i + 5)}
-                        className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-[#141713] px-4 py-3.5 transition-colors hover:border-white/15"
+                        className="flex items-center gap-3 rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h141713)] px-4 py-3.5 transition-colors hover:border-c-fg/15"
                       >
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-[14px] font-bold tracking-tight text-[var(--color-c-text)]">{l.role}</p>
@@ -401,7 +401,7 @@ export function CopilotDashboard() {
 
               <Section icon={History} title="Recent mock sessions">
                 {data.interviews.length === 0 ? (
-                  <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center">
+                  <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-c-fg/10 px-4 py-8 text-center">
                     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-c-muted)]">No sessions yet</p>
                     <Link href="/mock-interview#generate" className="text-[12px] font-semibold text-[var(--color-c-lime)] hover:underline">
                       Start your first mock interview →
@@ -415,7 +415,7 @@ export function CopilotDashboard() {
                         <motion.div
                           key={s.id}
                           {...fade(i + 5)}
-                          className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-[#141713] px-4 py-3.5 transition-colors hover:border-white/15"
+                          className="flex items-center gap-3 rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h141713)] px-4 py-3.5 transition-colors hover:border-c-fg/15"
                         >
                           <span className={`flex h-10 w-11 shrink-0 items-center justify-center rounded-xl border font-mono text-[14px] font-bold ${scoreChip(s.overallScore)}`}>
                             {done ? s.overallScore : "—"}
@@ -448,7 +448,7 @@ export function CopilotDashboard() {
                 Recent Activity
               </p>
               {data.analyses.length === 0 ? (
-                <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/10 px-4 py-10 text-center">
+                <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-c-fg/10 px-4 py-10 text-center">
                   <p className="text-[13px] font-semibold text-[var(--color-c-text)]">No resume analyses yet</p>
                   <p className="text-[12px] text-[var(--color-c-muted)]">Score your resume against a job to see it here.</p>
                   <Link href="/resume-analysis#generate" className="mt-1 text-[12px] font-semibold text-[var(--color-c-lime)] hover:underline">
@@ -466,7 +466,7 @@ export function CopilotDashboard() {
                         {...fade(i + 6)}
                         whileHover={{ x: 3 }}
                         onClick={() => setAnalysis(a)}
-                        className="flex w-full items-center gap-4 rounded-2xl border border-white/[0.06] bg-[#141713] px-4 py-3.5 text-left transition-colors hover:border-white/15"
+                        className="flex w-full items-center gap-4 rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h141713)] px-4 py-3.5 text-left transition-colors hover:border-c-fg/15"
                       >
                         <span className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl border ${tone.ring}`}>
                           <span className={`font-mono text-[7px] font-bold uppercase ${tone.text}`}>Match</span>
@@ -480,12 +480,12 @@ export function CopilotDashboard() {
                         </span>
                         <span className="hidden flex-wrap justify-end gap-1 sm:flex">
                           {a.report.matched.slice(0, 3).map((s) => (
-                            <span key={s} className="rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-[var(--color-c-text-4)]">
+                            <span key={s} className="rounded-md bg-c-fg/[0.06] px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-[var(--color-c-text-4)]">
                               {s}
                             </span>
                           ))}
                         </span>
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-[var(--color-c-muted)]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-c-fg/10 text-[var(--color-c-muted)]">
                           <ChevronRight className="h-4 w-4" />
                         </span>
                       </motion.button>

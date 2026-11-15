@@ -10,7 +10,8 @@ import { DIMENSIONS, dayKey, fmtDate, type kindAverages } from "./aggregate";
 const ACCENT = "#a3e635";
 const CONTEXT = "#9ca3af";
 const SURFACE = "#131612"; // card surface: rings and gaps are drawn in it
-const GRID = "rgba(255,255,255,0.07)";
+// Theme-aware: white overlay in dark, ink overlay in light.
+const GRID = "color-mix(in srgb, var(--color-c-fg) 7%, transparent)";
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -31,7 +32,7 @@ function Tip({ x, y, width, children }: { x: number; y: number; width: number; c
   return (
     <div
       role="status"
-      className="pointer-events-none absolute z-10 w-[180px] rounded-xl border border-white/10 bg-[#1c201a]/95 px-3 py-2.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur"
+      className="pointer-events-none absolute z-10 w-[180px] rounded-xl border border-c-fg/10 bg-[var(--color-c-h1c201a)]/95 px-3 py-2.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur"
       style={{ left, top: Math.max(0, y - 88) }}
     >
       {children}
@@ -110,7 +111,7 @@ export function ScoreTrend({ points }: { points: TrendPoint[] }) {
 
           {[0, 25, 50, 75, 100].map((v) => (
             <g key={v}>
-              <line x1={pad.l} x2={width - pad.r} y1={y(v)} y2={y(v)} stroke={GRID} strokeWidth={1} />
+              <line x1={pad.l} x2={width - pad.r} y1={y(v)} y2={y(v)} style={{ stroke: GRID }} strokeWidth={1} />
               <text x={pad.l - 8} y={y(v)} dy="0.32em" textAnchor="end" className="fill-[var(--color-c-dim)] font-mono text-[10px] tabular-nums">
                 {v}
               </text>
@@ -150,7 +151,7 @@ export function ScoreTrend({ points }: { points: TrendPoint[] }) {
             </>
           )}
 
-          {a && active !== null && <line x1={x(active)} x2={x(active)} y1={pad.t} y2={y(0)} stroke="rgba(255,255,255,0.22)" strokeWidth={1} />}
+          {a && active !== null && <line x1={x(active)} x2={x(active)} y1={pad.t} y2={y(0)} style={{ stroke: "color-mix(in srgb, var(--color-c-fg) 22%, transparent)" }} strokeWidth={1} />}
 
           {points.map((p, i) => (
             <motion.circle
@@ -220,7 +221,7 @@ export function SkillBars({ latest, average }: { latest: Summary["dimensions"]; 
                 <span className="ml-auto text-[13px] font-bold text-[var(--color-c-text)]">{v}</span>
                 {avg !== undefined && <span className="font-mono text-[10px] text-[var(--color-c-dim)]">avg {avg}</span>}
               </div>
-              <div className={`relative h-3 rounded-r-[4px] bg-white/[0.05] transition-opacity ${hover && hover !== d.key ? "opacity-50" : ""}`}>
+              <div className={`relative h-3 rounded-r-[4px] bg-c-fg/[0.05] transition-opacity ${hover && hover !== d.key ? "opacity-50" : ""}`}>
                 <motion.div
                   className="h-full rounded-r-[4px]"
                   style={{ background: ACCENT }}
@@ -239,7 +240,7 @@ export function SkillBars({ latest, average }: { latest: Summary["dimensions"]; 
                 )}
               </div>
               {hover === d.key && avg !== undefined && (
-                <div className="pointer-events-none absolute right-0 top-full z-10 mt-2 rounded-lg border border-white/10 bg-[#1c201a] px-2.5 py-1.5 text-[11px] shadow-lg">
+                <div className="pointer-events-none absolute right-0 top-full z-10 mt-2 rounded-lg border border-c-fg/10 bg-[var(--color-c-h1c201a)] px-2.5 py-1.5 text-[11px] shadow-lg">
                   <span className="font-bold text-[var(--color-c-text)]">
                     {delta > 0 ? "+" : ""}
                     {delta}
@@ -286,7 +287,7 @@ export function KindBars({ rows }: { rows: ReturnType<typeof kindAverages> }) {
           className="relative grid grid-cols-[92px_1fr_44px] items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-c-lime)]/40"
         >
           <span className="truncate text-[12px] font-semibold text-[var(--color-c-text-4)]">{r.label}</span>
-          <div className={`h-3 rounded-r-[4px] bg-white/[0.05] transition-opacity ${hover && hover !== r.key ? "opacity-50" : ""}`}>
+          <div className={`h-3 rounded-r-[4px] bg-c-fg/[0.05] transition-opacity ${hover && hover !== r.key ? "opacity-50" : ""}`}>
             <motion.div
               className="h-full rounded-r-[4px]"
               style={{ background: r.key === weakest.key && shown.length > 1 ? CONTEXT : ACCENT }}
@@ -300,7 +301,7 @@ export function KindBars({ rows }: { rows: ReturnType<typeof kindAverages> }) {
             <span className="text-[10px] font-medium text-[var(--color-c-dim)]">/10</span>
           </span>
           {hover === r.key && (
-            <div className="pointer-events-none absolute left-[104px] top-full z-10 mt-1 rounded-lg border border-white/10 bg-[#1c201a] px-2.5 py-1.5 text-[11px] shadow-lg">
+            <div className="pointer-events-none absolute left-[104px] top-full z-10 mt-1 rounded-lg border border-c-fg/10 bg-[var(--color-c-h1c201a)] px-2.5 py-1.5 text-[11px] shadow-lg">
               <span className="font-bold text-[var(--color-c-text)]">{r.value}/10</span>{" "}
               <span className="text-[var(--color-c-muted)]">
                 average across {r.n} interview{r.n === 1 ? "" : "s"}
@@ -323,7 +324,7 @@ export function KindBars({ rows }: { rows: ReturnType<typeof kindAverages> }) {
 
 const WEEKS = 17;
 // Sequential: one hue, more practice = more lime.
-const STEPS = ["rgba(255,255,255,0.05)", "rgba(163,230,53,0.28)", "rgba(163,230,53,0.55)", "rgba(163,230,53,0.95)"];
+const STEPS = ["color-mix(in srgb, var(--color-c-fg) 5%, transparent)", "color-mix(in srgb, var(--color-c-lime) 28%, transparent)", "color-mix(in srgb, var(--color-c-lime) 55%, transparent)", "color-mix(in srgb, var(--color-c-lime) 95%, transparent)"];
 
 export function PracticeCalendar({ perDay }: { perDay: Map<string, number> }) {
   const reduce = useReducedMotion();
@@ -378,7 +379,7 @@ export function PracticeCalendar({ perDay }: { perDay: Map<string, number> }) {
                   setTip({ x: r.left - b.left + r.width / 2, y: r.top - b.top, n: c.n, text: fmtDate(c.date.toISOString(), true) });
                 }}
                 onPointerLeave={() => setTip(null)}
-                className="h-[14px] w-[14px] rounded-[3px] outline-none hover:ring-1 hover:ring-white/40 focus-visible:ring-2 focus-visible:ring-[var(--color-c-lime)]/60"
+                className="h-[14px] w-[14px] rounded-[3px] outline-none hover:ring-1 hover:ring-c-fg/40 focus-visible:ring-2 focus-visible:ring-[var(--color-c-lime)]/60"
                 style={{ background: STEPS[Math.min(3, c.n)] }}
               />
             ))}
@@ -394,7 +395,7 @@ export function PracticeCalendar({ perDay }: { perDay: Map<string, number> }) {
       </div>
       {tip && (
         <div
-          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-white/10 bg-[#1c201a] px-2.5 py-1.5 text-[11px] shadow-lg"
+          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-c-fg/10 bg-[var(--color-c-h1c201a)] px-2.5 py-1.5 text-[11px] shadow-lg"
           style={{ left: tip.x, top: tip.y - 6 }}
         >
           <span className="font-bold text-[var(--color-c-text)]">
@@ -416,7 +417,7 @@ export function ReadinessRing({ value, tone }: { value: number; tone: "good" | "
   const color = tone === "good" ? ACCENT : tone === "warn" ? "#fbbf24" : "#f87171";
   return (
     <svg viewBox="0 0 150 150" className="h-full w-full -rotate-90" aria-hidden>
-      <circle cx="75" cy="75" r={R} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="9" />
+      <circle cx="75" cy="75" r={R} fill="none" style={{ stroke: "color-mix(in srgb, var(--color-c-fg) 6%, transparent)" }} strokeWidth="9" />
       <motion.circle
         cx="75"
         cy="75"

@@ -1,4 +1,5 @@
-import { Moon, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 
@@ -57,13 +58,7 @@ export function SiteFooter() {
       <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-[var(--color-c-surface-7c)] pt-8 text-xs text-[var(--color-c-dim)] sm:flex-row">
         <span>© 2026 Job Alert 24. All rights reserved.</span>
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="Theme toggle"
-            className="text-[var(--color-c-text-dim)] transition-colors hover:text-[var(--color-c-text)]"
-          >
-            <Moon className="h-4 w-4" />
-          </button>
+          <ThemeToggle />
           <a
             href="#linkedin"
             aria-label="LinkedIn"

@@ -95,7 +95,7 @@ export function BuildCta({
                     <span
                       className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
                         complete
-                          ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-black"
+                          ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
                           : active
                             ? "border-[var(--color-c-lime)] text-[var(--color-c-lime)]"
                             : "border-[var(--color-c-border-cool-2)] text-transparent"

@@ -111,7 +111,7 @@ export function LetterModal({
   return (
     <Modal label="AI cover letter" onClose={onClose} className="h-[min(90vh,820px)] max-w-5xl">
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-4">
+      <div className="flex items-center gap-3 border-b border-c-fg/[0.06] px-5 py-4">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/25 bg-[var(--color-c-lime)]/10">
           <Sparkles className="h-4 w-4 text-[var(--color-c-lime)]" />
         </span>
@@ -134,7 +134,7 @@ export function LetterModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] transition-colors hover:bg-white/10 hover:text-[var(--color-c-text)]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] transition-colors hover:bg-c-fg/10 hover:text-[var(--color-c-text)]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -142,7 +142,7 @@ export function LetterModal({
 
       <div className="grid min-h-0 flex-1 md:grid-cols-[250px_1fr]">
         {/* Details rail */}
-        <aside className="flex flex-col gap-3 border-b border-white/[0.06] p-4 md:border-b-0 md:border-r">
+        <aside className="flex flex-col gap-3 border-b border-c-fg/[0.06] p-4 md:border-b-0 md:border-r">
           <p className="hidden font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[var(--color-c-dim)] md:block">
             Letter details
           </p>
@@ -150,9 +150,9 @@ export function LetterModal({
             {details.map((d) => (
               <div
                 key={d.label}
-                className="relative overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.03] p-3"
+                className="relative overflow-hidden rounded-xl border border-c-fg/[0.06] bg-c-fg/[0.03] p-3"
               >
-                <d.icon aria-hidden className="absolute -right-2 -top-1 h-14 w-14 text-white/[0.04]" />
+                <d.icon aria-hidden className="absolute -right-2 -top-1 h-14 w-14 text-c-fg/[0.04]" />
                 <p className="flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--color-c-dim)]">
                   <d.icon className={`h-3 w-3 ${d.tint}`} />
                   {d.label}
@@ -162,14 +162,14 @@ export function LetterModal({
             ))}
           </div>
           <div className="hidden grid-cols-2 gap-2 md:grid">
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+            <div className="rounded-xl border border-c-fg/[0.06] bg-c-fg/[0.03] p-3">
               <p className="flex items-center gap-1 font-mono text-[8px] font-bold uppercase tracking-wider text-[var(--color-c-dim)]">
                 <CalendarDays className="h-3 w-3 text-violet-400" />
                 Updated
               </p>
               <p className="mt-1 text-[11px] text-[var(--color-c-text-4)]">{updated}</p>
             </div>
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+            <div className="rounded-xl border border-c-fg/[0.06] bg-c-fg/[0.03] p-3">
               <p className="flex items-center gap-1 font-mono text-[8px] font-bold uppercase tracking-wider text-[var(--color-c-dim)]">
                 <Gauge className="h-3 w-3 text-amber-400" />
                 Length
@@ -201,7 +201,7 @@ export function LetterModal({
               type="button"
               onClick={onRegenerateAll}
               disabled={!!busy || outOfCalls || outOfLetters}
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:bg-white/[0.05] hover:text-[var(--color-c-text)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex items-center justify-center gap-2 rounded-xl border border-c-fg/10 px-4 py-2.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:bg-c-fg/[0.05] hover:text-[var(--color-c-text)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Regenerate all 3
@@ -213,7 +213,7 @@ export function LetterModal({
         {/* Letter */}
         <div className="flex min-h-0 flex-col">
           <div className="flex justify-center px-4 pt-4">
-            <div className="flex gap-1 rounded-full border border-white/[0.07] bg-black/30 p-1">
+            <div className="flex gap-1 rounded-full border border-c-fg/[0.07] bg-c-shade/30 p-1">
               {LETTER_STYLES.map((s, i) => (
                 <button
                   key={s}
@@ -228,7 +228,7 @@ export function LetterModal({
                 >
                   <span
                     className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] ${
-                      tab === s ? "bg-black/10" : "bg-white/10"
+                      tab === s ? "bg-black/10" : "bg-c-fg/10"
                     }`}
                   >
                     {i + 1}
@@ -260,7 +260,7 @@ export function LetterModal({
                 type="button"
                 onClick={() => edit(p)}
                 disabled={!!busy || outOfCalls}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:bg-white/[0.06] hover:text-[var(--color-c-text)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-full border border-c-fg/10 px-3 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:bg-c-fg/[0.06] hover:text-[var(--color-c-text)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {busy === p ? <Loader2 className="h-3 w-3 animate-spin" /> : <Wand2 className="h-3 w-3" />}
                 {EDIT_PRESETS[p].label}
@@ -277,7 +277,7 @@ export function LetterModal({
           <div className="relative min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
             <article
               key={`${tab}-${result.updatedAt}`}
-              className={`cl-fade mx-auto max-w-2xl whitespace-pre-line rounded-2xl border border-white/[0.06] bg-[#1b1f18] px-6 py-7 font-serif text-[14.5px] leading-[1.8] text-[#d9dccf] shadow-inner transition-opacity sm:px-10 sm:py-9 ${
+              className={`cl-fade mx-auto max-w-2xl whitespace-pre-line rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h1b1f18)] px-6 py-7 font-serif text-[14.5px] leading-[1.8] text-[var(--color-c-hd9dccf)] shadow-inner transition-opacity sm:px-10 sm:py-9 ${
                 busy ? "opacity-40" : ""
               }`}
             >
@@ -285,7 +285,7 @@ export function LetterModal({
             </article>
           </div>
 
-          <div className="flex gap-2 border-t border-white/[0.06] p-3 md:hidden">
+          <div className="flex gap-2 border-t border-c-fg/[0.06] p-3 md:hidden">
             <ActionButtons label={STYLE_LABELS[tab]} copied={copied} onCopy={copy} onDownload={download} />
           </div>
         </div>
@@ -310,7 +310,7 @@ function ActionButtons({
       <button
         type="button"
         onClick={onCopy}
-        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-3 text-[13px] font-bold text-black shadow-[0_10px_30px_-10px_rgba(163,230,53,0.6)] transition-transform hover:-translate-y-0.5"
+        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-3 text-[13px] font-bold text-[var(--color-c-on-accent)] shadow-[0_10px_30px_-10px_rgba(163,230,53,0.6)] transition-transform hover:-translate-y-0.5"
       >
         {copied ? <Check className="h-4 w-4" strokeWidth={3} /> : <Copy className="h-4 w-4" />}
         {copied ? "Copied" : `Copy ${label.replace("The ", "")}`}
@@ -318,7 +318,7 @@ function ActionButtons({
       <button
         type="button"
         onClick={onDownload}
-        className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-[13px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:bg-white/[0.05] hover:text-[var(--color-c-text)]"
+        className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-c-fg/10 px-4 py-3 text-[13px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:bg-c-fg/[0.05] hover:text-[var(--color-c-text)]"
       >
         <Download className="h-4 w-4" />
         Download

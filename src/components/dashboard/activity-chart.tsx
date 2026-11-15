@@ -137,20 +137,20 @@ export function ActivityChart({ byDay }: { byDay: Map<string, number> }) {
         >
           <defs>
             <linearGradient id="neonGreenGradient" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#22c55e" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
+              <stop offset="0%" style={{ stopColor: "var(--color-c-accent)" }} stopOpacity="0.32" />
+              <stop offset="100%" style={{ stopColor: "var(--color-c-accent)" }} stopOpacity="0" />
             </linearGradient>
             <pattern id="gridDots" height="20" width="20" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1" fill="#1c2b1e" />
+              <circle cx="2" cy="2" r="1" style={{ fill: "var(--color-c-h1c2b1e)" }} />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#gridDots)" opacity="0.6" />
           <path d={data.area} fill="url(#neonGreenGradient)" />
-          <path d={data.line} fill="none" stroke="#22c55e" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.2" />
+          <path d={data.line} fill="none" style={{ stroke: "var(--color-c-accent)" }} strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.2" />
           {hover !== null && (
-            <line x1={hover * step} x2={hover * step} y1={TOP - 8} y2={H} stroke="#22c55e" strokeOpacity="0.35" strokeDasharray="3 3" />
+            <line x1={hover * step} x2={hover * step} y1={TOP - 8} y2={H} style={{ stroke: "var(--color-c-accent)" }} strokeOpacity="0.35" strokeDasharray="3 3" />
           )}
-          <circle className={hover === null ? "animate-pulse" : ""} cx={focus * step} cy={data.yOf(data.values[focus])} r="5" fill="#22c55e" />
+          <circle className={hover === null ? "animate-pulse" : ""} cx={focus * step} cy={data.yOf(data.values[focus])} r="5" style={{ fill: "var(--color-c-accent)" }} />
         </svg>
       </div>
 

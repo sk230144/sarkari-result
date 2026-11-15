@@ -9,8 +9,8 @@ function Frame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="group relative rounded-[22px] border border-[var(--color-c-lime)]/25 bg-gradient-to-br from-[#2a3b1c] via-[#1d2917] to-[#151b12] p-5 shadow-[0_30px_60px_-30px_rgba(163,230,53,0.35)] transition-transform duration-500 hover:-translate-y-1 sm:p-7">
-      <div className="relative min-h-[170px] overflow-hidden rounded-2xl border border-white/[0.05] bg-[#171a15] p-5">
+    <div className="group relative rounded-[22px] border border-[var(--color-c-lime)]/25 bg-gradient-to-br from-[var(--color-c-h2a3b1c)] via-[var(--color-c-h1d2917)] to-[var(--color-c-h151b12)] p-5 shadow-[0_30px_60px_-30px_rgba(163,230,53,0.35)] transition-transform duration-500 hover:-translate-y-1 sm:p-7">
+      <div className="relative min-h-[170px] overflow-hidden rounded-2xl border border-c-fg/[0.05] bg-[var(--color-c-h171a15)] p-5">
         {children}
       </div>
       <span
@@ -29,12 +29,12 @@ function UploadVisual() {
       <span className="pulse-soft flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-[var(--color-c-lime)]/50 bg-[var(--color-c-lime)]/[0.06]">
         <UploadCloud className="h-5 w-5 text-[var(--color-c-lime)]" />
       </span>
-      <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)]">
+      <span className="inline-flex items-center gap-1.5 rounded-lg border border-c-fg/[0.06] bg-c-fg/[0.03] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)]">
         <FileText className="h-3 w-3" />
         resume.pdf
       </span>
       <div className="w-full max-w-[200px]">
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-c-fg/[0.06]">
           <div className="fill-bar h-full rounded-full bg-[var(--color-c-lime)]" />
         </div>
         <p className="mt-1.5 text-center font-mono text-[9px] text-[var(--color-c-dim)]">
@@ -54,7 +54,7 @@ function JdVisual() {
         </span>
         Job description
       </p>
-      <div className="relative overflow-hidden rounded-xl border border-white/[0.07] bg-[#11140f] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
+      <div className="relative overflow-hidden rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
         <span
           aria-hidden
           className="cl-scan absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--color-c-lime)]/60 to-transparent"
@@ -67,8 +67,8 @@ function JdVisual() {
           ]}
           caretClassName="bg-[var(--color-c-text)]"
         />
-        <span className="mt-2 block h-1 w-4/5 rounded-full bg-white/[0.05]" />
-        <span className="mt-1.5 block h-1 w-3/5 rounded-full bg-white/[0.05]" />
+        <span className="mt-2 block h-1 w-4/5 rounded-full bg-c-fg/[0.05]" />
+        <span className="mt-1.5 block h-1 w-3/5 rounded-full bg-c-fg/[0.05]" />
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-[10px] font-semibold text-[var(--color-c-lime)]">
         <span className="blink h-1.5 w-1.5 rounded-full bg-[var(--color-c-lime)]" />
@@ -87,7 +87,7 @@ function LetterVisual() {
         </span>
         Cover letter
       </p>
-      <div className="rounded-xl border border-white/[0.07] bg-[#11140f] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
+      <div className="rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
         <TypeLoop
           texts={[
             "Dear Hiring Manager,",
@@ -97,9 +97,9 @@ function LetterVisual() {
           hold={1400}
           caretClassName="bg-[var(--color-c-text)]"
         />
-        <span className="mt-2.5 block h-1 w-full rounded-full bg-white/[0.05]" />
-        <span className="mt-1.5 block h-1 w-5/6 rounded-full bg-white/[0.05]" />
-        <span className="mt-1.5 block h-1 w-2/3 rounded-full bg-white/[0.05]" />
+        <span className="mt-2.5 block h-1 w-full rounded-full bg-c-fg/[0.05]" />
+        <span className="mt-1.5 block h-1 w-5/6 rounded-full bg-c-fg/[0.05]" />
+        <span className="mt-1.5 block h-1 w-2/3 rounded-full bg-c-fg/[0.05]" />
       </div>
     </>
   );

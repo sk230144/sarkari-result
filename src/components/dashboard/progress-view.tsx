@@ -120,7 +120,7 @@ export function ProgressView() {
         <button
           type="button"
           onClick={load}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-[12px] text-[var(--color-c-text)] hover:bg-white/5"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-c-fg/10 px-3 py-1.5 text-[12px] text-[var(--color-c-text)] hover:bg-c-fg/5"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Try again

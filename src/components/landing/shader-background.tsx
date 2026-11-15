@@ -231,7 +231,7 @@ export function ShaderBackground({ className }: { className?: string }) {
     <canvas
       ref={canvasRef}
       aria-hidden
-      className={className}
+      className={`hero-shader ${className ?? ""}`}
       style={{
         display: "block",
         width: "100%",

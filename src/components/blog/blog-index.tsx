@@ -52,7 +52,7 @@ function RotatingWord() {
     };
   }, [i, reduce]);
   return (
-    <span className="relative inline-block min-w-[10ch] text-[var(--color-c-lime)]">
+    <span className="relative block text-[var(--color-c-lime)] sm:inline-block sm:min-w-[10ch]">
       <span aria-hidden>{shown}</span>
       <span className="sr-only">{WORDS[i]}</span>
     </span>
@@ -80,7 +80,7 @@ function Dropdown({ label, icon: Icon, children, active }: { label: string; icon
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
-          active ? "border-[var(--color-c-lime)]/50 text-[var(--color-c-lime)]" : "border-white/10 text-[var(--color-c-text)] hover:border-white/25"
+          active ? "border-[var(--color-c-lime)]/50 text-[var(--color-c-lime)]" : "border-c-fg/10 text-[var(--color-c-text)] hover:border-c-fg/25"
         }`}
       >
         <Icon className="h-4 w-4" />
@@ -94,7 +94,7 @@ function Dropdown({ label, icon: Icon, children, active }: { label: string; icon
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16 }}
-            className="absolute z-30 mt-2 min-w-[220px] rounded-2xl border border-white/10 bg-[#1a1d18] p-2 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)]"
+            className="absolute z-30 mt-2 min-w-[220px] rounded-2xl border border-c-fg/10 bg-[var(--color-c-h1a1d18)] p-2 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)]"
             onClick={(e) => (e.target as HTMLElement).closest("[data-close]") && setOpen(false)}
           >
             {children}
@@ -144,7 +144,7 @@ export function BlogIndex({ posts }: { posts: BlogCard[] }) {
         initial={reduce ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: EASE }}
-        className="relative overflow-hidden rounded-[28px] border border-white/[0.07] bg-gradient-to-br from-[#1a2016] via-[#141811] to-[#121411] px-6 py-9 sm:px-10 sm:py-11"
+        className="relative overflow-hidden rounded-[28px] border border-c-fg/[0.07] bg-gradient-to-br from-[var(--color-c-h1a2016)] via-[var(--color-c-h141811)] to-[var(--color-c-h121411)] px-6 py-9 sm:px-10 sm:py-11"
       >
         <div aria-hidden className="pointer-events-none absolute -left-20 -top-24 h-72 w-96 rounded-full" style={{ background: "radial-gradient(circle, rgba(163,230,53,0.10) 0%, transparent 70%)" }} />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
@@ -153,14 +153,14 @@ export function BlogIndex({ posts }: { posts: BlogCard[] }) {
             {hydrated && user && (
               <Link
                 href="/blog/mine"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-[13px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-c-fg/10 px-4 py-2 text-[13px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
               >
                 <FileText className="h-4 w-4" /> My posts
               </Link>
             )}
             <Link
               href="/blog/new"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/20 px-4 py-2 text-[13px] font-semibold text-[var(--color-c-text)] transition-colors hover:border-[var(--color-c-lime)]/50 hover:text-[var(--color-c-lime)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-c-fg/10 bg-c-shade/20 px-4 py-2 text-[13px] font-semibold text-[var(--color-c-text)] transition-colors hover:border-[var(--color-c-lime)]/50 hover:text-[var(--color-c-lime)]"
             >
               <Plus className="h-4 w-4" /> Post a Blog
             </Link>
@@ -192,7 +192,7 @@ export function BlogIndex({ posts }: { posts: BlogCard[] }) {
 
       {/* search */}
       <div className="mt-8">
-        <label className="flex items-center gap-3 rounded-full border border-white/[0.07] bg-[#2a2e24]/60 px-4 py-2.5 transition-colors focus-within:border-[var(--color-c-lime)]/50">
+        <label className="flex items-center gap-3 rounded-full border border-c-fg/[0.07] bg-[var(--color-c-h2a2e24)]/60 px-4 py-2.5 transition-colors focus-within:border-[var(--color-c-lime)]/50">
           <Search className="h-4 w-4 text-[var(--color-c-muted)]" />
           <input
             value={q}
@@ -221,9 +221,9 @@ export function BlogIndex({ posts }: { posts: BlogCard[] }) {
                     key={t.name}
                     type="button"
                     onClick={() => toggle(t.name)}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-[13px] text-[var(--color-c-text-4)] transition-colors hover:bg-white/[0.05] hover:text-[var(--color-c-text)]"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-[13px] text-[var(--color-c-text-4)] transition-colors hover:bg-c-fg/[0.05] hover:text-[var(--color-c-text)]"
                   >
-                    <span className={`flex h-4 w-4 items-center justify-center rounded border ${on ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-black" : "border-white/20"}`}>
+                    <span className={`flex h-4 w-4 items-center justify-center rounded border ${on ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]" : "border-c-fg/20"}`}>
                       {on && <Check className="h-3 w-3" strokeWidth={3} />}
                     </span>
                     {t.name}
@@ -232,7 +232,7 @@ export function BlogIndex({ posts }: { posts: BlogCard[] }) {
               })}
             </div>
             {tags.length > 0 && (
-              <button type="button" data-close onClick={() => setTags([])} className="mt-1 w-full rounded-lg px-2 py-2 text-left text-[12px] font-semibold text-[var(--color-c-lime)] hover:bg-white/[0.05]">
+              <button type="button" data-close onClick={() => setTags([])} className="mt-1 w-full rounded-lg px-2 py-2 text-left text-[12px] font-semibold text-[var(--color-c-lime)] hover:bg-c-fg/[0.05]">
                 Clear filters
               </button>
             )}
@@ -254,7 +254,7 @@ export function BlogIndex({ posts }: { posts: BlogCard[] }) {
                 type="button"
                 data-close
                 onClick={() => setSort(s.key)}
-                className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[13px] text-[var(--color-c-text-4)] transition-colors hover:bg-white/[0.05] hover:text-[var(--color-c-text)]"
+                className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[13px] text-[var(--color-c-text-4)] transition-colors hover:bg-c-fg/[0.05] hover:text-[var(--color-c-text)]"
               >
                 {s.label}
                 {sort === s.key && <Check className="h-4 w-4 text-[var(--color-c-lime)]" strokeWidth={3} />}
@@ -266,11 +266,11 @@ export function BlogIndex({ posts }: { posts: BlogCard[] }) {
 
       {/* grid */}
       {shown.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center gap-2 rounded-3xl border border-dashed border-white/10 px-6 py-16 text-center">
+        <div className="mt-8 flex flex-col items-center gap-2 rounded-3xl border border-dashed border-c-fg/10 px-6 py-16 text-center">
           <p className="text-[16px] font-bold text-[var(--color-c-text)]">{posts.length ? "No posts match that" : "No posts yet"}</p>
           <p className="text-[13px] text-[var(--color-c-muted)]">{posts.length ? "Try another search or clear the filters." : "Be the first to write one."}</p>
           {!posts.length && (
-            <Link href="/blog/new" className="mt-2 rounded-full bg-[var(--color-c-lime)] px-5 py-2 text-[13px] font-bold text-black">
+            <Link href="/blog/new" className="mt-2 rounded-full bg-[var(--color-c-lime)] px-5 py-2 text-[13px] font-bold text-[var(--color-c-on-accent)]">
               Post a Blog
             </Link>
           )}

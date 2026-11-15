@@ -43,8 +43,8 @@ export function SkillAnalysis({ axes }: { axes: SkillAxis[] }) {
         >
           <defs>
             <radialGradient cx="50%" cy="50%" id="radarGlow" r="50%">
-              <stop offset="0%" stopColor="#22c55e" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#22c55e" stopOpacity="0.05" />
+              <stop offset="0%" style={{ stopColor: "var(--color-c-accent)" }} stopOpacity="0.35" />
+              <stop offset="100%" style={{ stopColor: "var(--color-c-accent)" }} stopOpacity="0.05" />
             </radialGradient>
           </defs>
           {[1, 0.66, 0.33].map((f, i) => (
@@ -58,15 +58,14 @@ export function SkillAnalysis({ axes }: { axes: SkillAxis[] }) {
           ))}
           {axes.map((_, i) => {
             const [x, y] = point(i, n, R);
-            return <line key={i} x1={CX} y1={CY} x2={x} y2={y} stroke="#223525" strokeDasharray="2 2" strokeWidth="1" />;
+            return <line key={i} x1={CX} y1={CY} x2={x} y2={y} style={{ stroke: "var(--color-c-h223525)" }} strokeDasharray="2 2" strokeWidth="1" />;
           })}
           <polygon
             fill="url(#radarGlow)"
             points={poly(values)}
-            stroke="#22c55e"
             strokeWidth="2.5"
             strokeLinejoin="round"
-            style={{ transition: "all 0.8s ease" }}
+            style={{ stroke: "var(--color-c-accent)", transition: "all 0.8s ease" }}
           />
           {values.map(([x, y], i) => (
             <circle key={i} cx={x} cy={y} r={axes[i].score ? 4 : 2.5} fill={axes[i].score ? "#22c55e" : "#647668"}>

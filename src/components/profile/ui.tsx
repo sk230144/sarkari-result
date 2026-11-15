@@ -69,7 +69,7 @@ export function SmallButton({
 }) {
   const cls =
     tone === "primary"
-      ? "bg-[var(--color-c-lime)] text-black hover:brightness-110 font-bold"
+      ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)] hover:brightness-110 font-bold"
       : tone === "danger"
         ? "border border-red-500/30 text-red-300 hover:bg-red-500/10"
         : "border border-[var(--color-c-neutral-6)] bg-[var(--color-c-surface-5b)] text-[var(--color-c-text-4)] hover:border-[var(--color-c-border-strong)] hover:text-[var(--color-c-text)]";
@@ -97,7 +97,7 @@ export function RowActions({
   onUp?: () => void;
   onDown?: () => void;
 }) {
-  const btn = "rounded p-1 text-[var(--color-c-dim)] transition-colors hover:bg-white/5 disabled:opacity-25";
+  const btn = "rounded p-1 text-[var(--color-c-dim)] transition-colors hover:bg-c-fg/5 disabled:opacity-25";
   return (
     <div className="flex shrink-0 items-center gap-0.5">
       {onUp && (
@@ -204,7 +204,7 @@ export function InlineText({
           }}
           className={`${inputCls} h-8 ${inputClassName}`}
         />
-        <button type="button" onClick={commit} aria-label="Save" className="rounded-md bg-[var(--color-c-lime)] p-1.5 text-black">
+        <button type="button" onClick={commit} aria-label="Save" className="rounded-md bg-[var(--color-c-lime)] p-1.5 text-[var(--color-c-on-accent)]">
           <Check className="h-3.5 w-3.5" strokeWidth={3} />
         </button>
         <button
@@ -298,7 +298,7 @@ export function EntryModal<T extends Record<string, unknown>>({
   return (
     <Modal label={title} onClose={onClose} className="max-h-[90vh] max-w-lg">
       <form onSubmit={submit} className="flex min-h-0 flex-col">
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-c-fg/[0.06] px-5 py-4">
           <p className="text-[14px] font-bold text-[var(--color-c-text)]">{title}</p>
           <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--color-c-dim)] hover:text-[var(--color-c-text)]">
             <X className="h-4 w-4" />
@@ -333,7 +333,7 @@ export function EntryModal<T extends Record<string, unknown>>({
           ))}
         </div>
         {err && <p className="px-5 pb-2 text-[12px] text-red-300">{err}</p>}
-        <div className="flex justify-end gap-2 border-t border-white/[0.06] px-5 py-3">
+        <div className="flex justify-end gap-2 border-t border-c-fg/[0.06] px-5 py-3">
           <SmallButton onClick={onClose}>Cancel</SmallButton>
           <SmallButton type="submit" tone="primary" disabled={busy}>
             {busy && <Loader2 className="h-3 w-3 animate-spin" />}

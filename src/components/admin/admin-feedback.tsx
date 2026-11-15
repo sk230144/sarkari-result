@@ -88,7 +88,7 @@ export function AdminFeedback({ initial, ready }: { initial: FeedbackItem[]; rea
               type="button"
               onClick={() => setFilter(f)}
               className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize ${
-                filter === f ? "bg-[var(--color-c-lime)] text-black" : "bg-white/[0.05] text-[var(--color-c-muted)] hover:text-[var(--color-c-text)]"
+                filter === f ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]" : "bg-c-fg/[0.05] text-[var(--color-c-muted)] hover:text-[var(--color-c-text)]"
               }`}
             >
               {f}
@@ -97,7 +97,7 @@ export function AdminFeedback({ initial, ready }: { initial: FeedbackItem[]; rea
           <select
             value={cat}
             onChange={(e) => setCat(e.target.value as typeof cat)}
-            className="rounded-full bg-white/[0.05] px-3 py-1 text-[11px] text-[var(--color-c-text-4)] focus:outline-none"
+            className="rounded-full bg-c-fg/[0.05] px-3 py-1 text-[11px] text-[var(--color-c-text-4)] focus:outline-none"
           >
             <option value="all">All types</option>
             {Object.entries(CATS).map(([k, v]) => (
@@ -130,7 +130,7 @@ export function AdminFeedback({ initial, ready }: { initial: FeedbackItem[]; rea
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-[13px] font-bold text-black">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-[13px] font-bold text-[var(--color-c-on-accent)]">
                       {(f.name || f.email).charAt(0).toUpperCase()}
                     </span>
                     <div className="min-w-0">
@@ -166,7 +166,7 @@ export function AdminFeedback({ initial, ready }: { initial: FeedbackItem[]; rea
                     <button
                       type="button"
                       onClick={() => resolve(f, !f.resolved_at)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)] hover:text-[var(--color-c-text)]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-c-fg/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)] hover:text-[var(--color-c-text)]"
                     >
                       {f.resolved_at ? <RotateCcw className="h-3 w-3" /> : <CheckCircle2 className="h-3 w-3 text-[var(--color-c-lime)]" />}
                       {f.resolved_at ? "Reopen" : "Resolve"}
@@ -175,7 +175,7 @@ export function AdminFeedback({ initial, ready }: { initial: FeedbackItem[]; rea
                       type="button"
                       onClick={() => remove(f)}
                       aria-label="Delete feedback"
-                      className="rounded-lg border border-white/10 p-1.5 text-[var(--color-c-dim)] hover:border-red-500/30 hover:text-red-300"
+                      className="rounded-lg border border-c-fg/10 p-1.5 text-[var(--color-c-dim)] hover:border-red-500/30 hover:text-red-300"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>

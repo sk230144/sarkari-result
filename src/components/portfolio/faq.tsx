@@ -55,7 +55,7 @@ export function PortfolioFaq() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
                   aria-controls={`pf-faq-${i}`}
-                  className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.02]"
+                  className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-c-fg/[0.02]"
                 >
                   <span className="font-mono text-[9px] text-[var(--color-c-lime)]">
                     {String(i + 1).padStart(2, "0")}

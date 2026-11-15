@@ -23,7 +23,7 @@ export type AdminPayment = {
 
 const STATUS: Record<string, string> = {
   paid: "bg-[var(--color-c-lime)]/15 text-[var(--color-c-lime)]",
-  created: "bg-white/10 text-[var(--color-c-muted)]",
+  created: "bg-c-fg/10 text-[var(--color-c-muted)]",
   failed: "bg-red-500/15 text-red-300",
   expired: "bg-amber-400/15 text-amber-300",
 };
@@ -105,7 +105,7 @@ export function AdminPayments({ payments, members, ready }: { payments: AdminPay
                               Active · {left} day{left === 1 ? "" : "s"} left
                             </span>
                           ) : (
-                            <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-[var(--color-c-muted)]">Expired</span>
+                            <span className="rounded bg-c-fg/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-[var(--color-c-muted)]">Expired</span>
                           )}
                         </td>
                       </tr>

@@ -48,13 +48,13 @@ function Ring({ value, size = 64 }: { value: number; size?: number }) {
   const c = 2 * Math.PI * r;
   return (
     <svg ref={ref} viewBox="0 0 100 100" width={size} height={size} className="-rotate-90">
-      <circle cx="50" cy="50" r={r} fill="#0e110d" stroke="rgba(255,255,255,0.08)" strokeWidth="9" />
+      <circle cx="50" cy="50" r={r} strokeWidth="9" className="fill-[var(--color-c-h0e110d)] stroke-c-fg/[0.08]" />
       <motion.circle
         cx="50"
         cy="50"
         r={r}
         fill="none"
-        stroke="#a3e635"
+        className="stroke-[var(--color-c-lime)]"
         strokeWidth="9"
         strokeLinecap="round"
         strokeDasharray={c}
@@ -110,7 +110,7 @@ function PreviewChecklist() {
           >
             <Check className="h-2.5 w-2.5 text-black" strokeWidth={4} />
           </motion.span>
-          <span className="h-1.5 rounded-full bg-white/15" style={{ width: 60 - i * 12 }} />
+          <span className="h-1.5 rounded-full bg-c-fg/15" style={{ width: 60 - i * 12 }} />
         </span>
       ))}
     </span>
@@ -121,7 +121,7 @@ function PreviewIdea() {
   const reduce = useReducedMotion();
   return (
     <motion.span
-      className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/30 bg-[#1b2613]"
+      className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/30 bg-[var(--color-c-h1b2613)]"
       animate={reduce ? undefined : { boxShadow: ["0 0 0px rgba(163,230,53,0)", "0 0 28px rgba(163,230,53,0.55)", "0 0 0px rgba(163,230,53,0)"] }}
       transition={{ duration: 2.6, repeat: Infinity }}
     >
@@ -152,7 +152,7 @@ export function WhyTrust() {
   return (
     <section className="px-6 py-16 lg:px-8">
       <FadeUp>
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/[0.05] bg-gradient-to-b from-[#1a2414] to-[#131711] px-5 py-16 sm:px-10">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-c-fg/[0.05] bg-gradient-to-b from-[var(--color-c-h1a2414)] to-[var(--color-c-h131711)] px-5 py-16 sm:px-10">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-0 h-80 w-[720px] max-w-[140vw] -translate-x-1/2 -translate-y-1/3 rounded-full"
@@ -172,13 +172,13 @@ export function WhyTrust() {
                 variants={staggerChild}
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                className="group rounded-2xl border border-white/[0.06] bg-[#171a15] p-4 transition-colors hover:border-[var(--color-c-lime)]/30"
+                className="group rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h171a15)] p-4 transition-colors hover:border-[var(--color-c-lime)]/30"
               >
                 <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-[var(--color-c-lime)]/20 bg-gradient-to-br from-[var(--color-c-lime)]/[0.07] to-transparent">
                   <div aria-hidden className="absolute inset-0" style={GRID} />
                   <div className="absolute left-4 right-4 top-4 space-y-2">
                     <span className="block h-1.5 w-2/3 rounded-full bg-[var(--color-c-lime)]/45 transition-all duration-500 group-hover:w-[85%]" />
-                    <span className="block h-1.5 w-1/3 rounded-full bg-white/10 transition-all duration-500 group-hover:w-1/2" />
+                    <span className="block h-1.5 w-1/3 rounded-full bg-c-fg/10 transition-all duration-500 group-hover:w-1/2" />
                   </div>
                   <span className="relative mt-6">{r.preview}</span>
                 </div>
@@ -204,9 +204,9 @@ function Frame({ n, children }: { n: string; children: React.ReactNode }) {
     <motion.div
       whileHover={{ y: -6, rotate: -0.4 }}
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      className="relative rounded-[22px] border border-[var(--color-c-lime)]/25 bg-gradient-to-br from-[#2a3b1c] via-[#1d2917] to-[#151b12] p-5 shadow-[0_30px_60px_-30px_rgba(163,230,53,0.35)] sm:p-7"
+      className="relative rounded-[22px] border border-[var(--color-c-lime)]/25 bg-gradient-to-br from-[var(--color-c-h2a3b1c)] via-[var(--color-c-h1d2917)] to-[var(--color-c-h151b12)] p-5 shadow-[0_30px_60px_-30px_rgba(163,230,53,0.35)] sm:p-7"
     >
-      <div className="relative min-h-[170px] overflow-hidden rounded-2xl border border-white/[0.05] bg-[#171a15] p-5">{children}</div>
+      <div className="relative min-h-[170px] overflow-hidden rounded-2xl border border-c-fg/[0.05] bg-[var(--color-c-h171a15)] p-5">{children}</div>
       <span
         aria-hidden
         className="pointer-events-none absolute bottom-3 right-5 select-none text-[64px] font-extrabold leading-none tracking-tighter text-[var(--color-c-lime)]/[0.14]"
@@ -228,12 +228,12 @@ function UploadVisual() {
       >
         <UploadCloud className="h-5 w-5 text-[var(--color-c-lime)]" />
       </motion.span>
-      <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)]">
+      <span className="inline-flex items-center gap-1.5 rounded-lg border border-c-fg/[0.06] bg-c-fg/[0.03] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-c-text-4)]">
         <FileText className="h-3 w-3" />
         resume.pdf
       </span>
       <div className="w-full max-w-[200px]">
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-c-fg/[0.06]">
           <motion.div
             className="h-full rounded-full bg-[var(--color-c-lime)]"
             animate={reduce ? { width: "100%" } : { width: ["0%", "100%", "100%"] }}
@@ -255,14 +255,14 @@ function JdVisual() {
         </span>
         Job description
       </p>
-      <div className="relative overflow-hidden rounded-xl border border-white/[0.07] bg-[#11140f] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
+      <div className="relative overflow-hidden rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
         <span aria-hidden className="cl-scan absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--color-c-lime)]/60 to-transparent" />
         <TypeLoop
           texts={["Senior Frontend Engineer · React", "Backend Developer · Node.js, AWS", "GenAI Engineer · LangChain, RAG"]}
           caretClassName="bg-[var(--color-c-text)]"
         />
-        <span className="mt-2 block h-1 w-4/5 rounded-full bg-white/[0.05]" />
-        <span className="mt-1.5 block h-1 w-3/5 rounded-full bg-white/[0.05]" />
+        <span className="mt-2 block h-1 w-4/5 rounded-full bg-c-fg/[0.05]" />
+        <span className="mt-1.5 block h-1 w-3/5 rounded-full bg-c-fg/[0.05]" />
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-[10px] font-semibold text-[var(--color-c-lime)]">
         <span className="blink h-1.5 w-1.5 rounded-full bg-[var(--color-c-lime)]" />
@@ -275,7 +275,7 @@ function JdVisual() {
 function ScoreVisual() {
   return (
     <div className="flex h-full items-center justify-center pt-4">
-      <div className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#11140f] p-4 pr-6">
+      <div className="flex items-center gap-4 rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] p-4 pr-6">
         <div className="relative">
           <Ring value={82} size={72} />
           <span className="absolute inset-0 flex items-center justify-center text-[15px] font-extrabold text-[var(--color-c-text)]">
@@ -414,7 +414,7 @@ function ScoreCardVisual() {
               {label}
               <span>{v}</span>
             </p>
-            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+            <div className="h-1.5 overflow-hidden rounded-full bg-c-fg/[0.07]">
               <motion.div
                 className="h-full rounded-full bg-[var(--color-c-lime)]"
                 initial={{ width: 0 }}
@@ -442,7 +442,7 @@ function KeywordsVisual() {
         <motion.span
           key={s}
           variants={staggerChild}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] font-semibold text-[var(--color-c-text)]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-c-fg/10 bg-c-fg/[0.04] px-2 py-1 text-[11px] font-semibold text-[var(--color-c-text)]"
         >
           {s}
           <span
@@ -527,7 +527,7 @@ export function WhatYouGet() {
   return (
     <section className="px-6 py-16 lg:px-8">
       <FadeUp>
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/[0.05] bg-gradient-to-b from-[#1c2716] to-[#141811] px-5 py-16 sm:px-10">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-c-fg/[0.05] bg-gradient-to-b from-[var(--color-c-h1c2716)] to-[var(--color-c-h141811)] px-5 py-16 sm:px-10">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full"
@@ -545,13 +545,13 @@ export function WhatYouGet() {
                 variants={staggerChild}
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                className="flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#171a15] transition-colors hover:border-[var(--color-c-lime)]/35"
+                className="flex flex-col overflow-hidden rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h171a15)] transition-colors hover:border-[var(--color-c-lime)]/35"
               >
-                <div className="flex items-center gap-2.5 border-b border-white/[0.05] bg-[var(--color-c-lime)]/[0.05] px-5 py-4">
+                <div className="flex items-center gap-2.5 border-b border-c-fg/[0.05] bg-[var(--color-c-lime)]/[0.05] px-5 py-4">
                   <g.icon className="h-4 w-4 text-[var(--color-c-lime)]" />
                   <span className="text-[14px] font-bold text-[var(--color-c-text)]">{g.title}</span>
                 </div>
-                <div className="min-h-[110px] border-b border-white/[0.05] px-5 py-5">{g.visual}</div>
+                <div className="min-h-[110px] border-b border-c-fg/[0.05] px-5 py-5">{g.visual}</div>
                 <ul className="flex flex-1 flex-col gap-2.5 px-5 py-4">
                   {g.points.map((p) => (
                     <li key={p} className="flex gap-2 text-[12px] leading-snug text-[var(--color-c-muted)]">
@@ -588,10 +588,10 @@ export function AnalysisComparison() {
           </h2>
         </FadeUp>
         <FadeUp delay={0.1}>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#141713]">
-            <div className="grid grid-cols-2 border-b border-white/[0.06] text-center font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)]">
+            <div className="grid grid-cols-2 border-b border-c-fg/[0.06] text-center font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
               <span className="px-4 py-4 text-[var(--color-c-dim)]">Generic tools</span>
-              <span className="border-l border-white/[0.06] bg-[var(--color-c-lime)]/[0.05] px-4 py-4 text-[var(--color-c-lime)]">
+              <span className="border-l border-c-fg/[0.06] bg-[var(--color-c-lime)]/[0.05] px-4 py-4 text-[var(--color-c-lime)]">
                 Job Alert 24
               </span>
             </div>
@@ -600,13 +600,13 @@ export function AnalysisComparison() {
                 <motion.div
                   key={bad}
                   variants={staggerChild}
-                  className={`group grid grid-cols-2 ${i < ROWS.length - 1 ? "border-b border-white/[0.06]" : ""}`}
+                  className={`group grid grid-cols-2 ${i < ROWS.length - 1 ? "border-b border-c-fg/[0.06]" : ""}`}
                 >
                   <span className="flex items-start gap-2.5 px-4 py-5 text-[13px] text-[var(--color-c-dim)] sm:px-6">
                     <X className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {bad}
                   </span>
-                  <span className="flex items-start gap-2.5 border-l border-white/[0.06] bg-[var(--color-c-lime)]/[0.04] px-4 py-5 text-[13px] font-semibold text-[var(--color-c-text)] transition-colors group-hover:bg-[var(--color-c-lime)]/[0.08] sm:px-6">
+                  <span className="flex items-start gap-2.5 border-l border-c-fg/[0.06] bg-[var(--color-c-lime)]/[0.04] px-4 py-5 text-[13px] font-semibold text-[var(--color-c-text)] transition-colors group-hover:bg-[var(--color-c-lime)]/[0.08] sm:px-6">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-c-lime)]" strokeWidth={3} />
                     {good}
                   </span>

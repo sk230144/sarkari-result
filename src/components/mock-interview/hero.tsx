@@ -77,10 +77,10 @@ function InterviewSim() {
         animate={{ opacity: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
         style={{ transformPerspective: 1200 }}
-        className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0b0d0b]/95 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)]"
+        className="relative overflow-hidden rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h0b0d0b)]/95 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)]"
       >
         {/* Window chrome */}
-        <div className="flex items-center gap-3 border-b border-white/[0.05] px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-c-fg/[0.05] px-4 py-3">
           <span className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/70" />
@@ -92,7 +92,7 @@ function InterviewSim() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-[var(--color-c-text-4)]"
+              className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-c-fg/[0.06] bg-c-fg/[0.03] px-3 py-1 text-[11px] font-medium text-[var(--color-c-text-4)]"
             >
               <span className="blink h-1.5 w-1.5 rounded-full bg-red-500" />
               {r.round} round
@@ -117,7 +117,7 @@ function InterviewSim() {
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-lime)]/15 text-[var(--color-c-lime)]">
                   <Bot className="h-4 w-4" />
                 </span>
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-white/[0.07] bg-[#161915] px-3.5 py-2.5">
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm border border-c-fg/[0.07] bg-[var(--color-c-h161915)] px-3.5 py-2.5">
                   <p className="font-mono text-[9px] uppercase tracking-wider text-[var(--color-c-dim)]">Interviewer · {r.role}</p>
                   <p className="mt-1 text-[13px] font-semibold leading-snug text-[var(--color-c-text)]">{r.q}</p>
                 </div>
@@ -142,7 +142,7 @@ function InterviewSim() {
                     )}
                   </p>
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-[var(--color-c-text-4)]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-c-fg/[0.07] text-[var(--color-c-text-4)]">
                   <User className="h-4 w-4" />
                 </span>
               </div>
@@ -169,9 +169,9 @@ function InterviewSim() {
         </div>
 
         {/* Round progress */}
-        <div className="flex gap-1.5 border-t border-white/[0.05] px-5 py-3">
+        <div className="flex gap-1.5 border-t border-c-fg/[0.05] px-5 py-3">
           {ROUNDS.map((x, k) => (
-            <span key={x.round} className="h-1 flex-1 overflow-hidden rounded-full bg-white/[0.07]">
+            <span key={x.round} className="h-1 flex-1 overflow-hidden rounded-full bg-c-fg/[0.07]">
               <motion.span
                 className="block h-full rounded-full bg-[var(--color-c-lime)]"
                 animate={{ width: k < i ? "100%" : k === i ? (answered ? "100%" : "40%") : "0%" }}
@@ -204,7 +204,7 @@ function InterviewSim() {
 
 function Badge({ icon: Icon, title, sub }: { icon: React.ComponentType<{ className?: string }>; title: string; sub: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0d0f0d]/95 py-3 pl-3 pr-5 shadow-2xl backdrop-blur">
+    <div className="flex items-center gap-3 rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h0d0f0d)]/95 py-3 pl-3 pr-5 shadow-2xl backdrop-blur">
       <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/20 bg-[var(--color-c-lime)]/10">
         <Icon className="h-[18px] w-[18px] text-[var(--color-c-lime)]" />
       </span>

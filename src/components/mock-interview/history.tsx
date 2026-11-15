@@ -15,7 +15,7 @@ const fmtLeft = (s: number) => {
 };
 
 export function scoreChip(score: number | null) {
-  if (score === null) return "border-white/10 text-[var(--color-c-dim)]";
+  if (score === null) return "border-c-fg/10 text-[var(--color-c-dim)]";
   return score >= 75
     ? "border-[var(--color-c-lime)]/30 bg-[var(--color-c-lime)]/10 text-[var(--color-c-lime)]"
     : score >= 50
@@ -117,7 +117,7 @@ export function OngoingInterviews() {
                   </div>
                   <Link
                     href={`/mock-interview/${it.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3.5 py-2 text-[12px] font-bold text-black transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3.5 py-2 text-[12px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5"
                   >
                     {evaluating ? "View" : "Continue"} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -140,7 +140,7 @@ export function InterviewHistory() {
       <div className="mx-auto max-w-3xl">
         <Heading icon={History} title="Interview history" sub="Every finished mock interview, with its score and full report." />
         {items.length === 0 ? (
-          <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-dashed border-white/10 px-4 py-10 text-center">
+          <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-dashed border-c-fg/10 px-4 py-10 text-center">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-c-muted)]">No finished interviews yet</p>
             <p className="text-[12px] text-[var(--color-c-dim)]">Complete a mock interview and its report will be saved here.</p>
           </div>
@@ -199,7 +199,7 @@ function Row({ index, onDelete, children }: { index: number; onDelete: () => Pro
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, height: 0, marginTop: 0 }}
       transition={{ duration: 0.35, ease: EASE, delay: Math.min(index, 6) * 0.04 }}
-      className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-[#141713] px-4 py-3.5 transition-colors hover:border-white/15"
+      className="flex items-center gap-3 rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h141713)] px-4 py-3.5 transition-colors hover:border-c-fg/15"
     >
       {confirm ? (
         <>

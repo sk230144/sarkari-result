@@ -322,14 +322,14 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="relative overflow-hidden rounded-[28px] border border-white/[0.07] bg-gradient-to-b from-[#181c16] to-[#121510] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
+          <div className="relative overflow-hidden rounded-[28px] border border-c-fg/[0.07] bg-gradient-to-b from-[var(--color-c-h181c16)] to-[var(--color-c-h121510)] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
             <div
               aria-hidden
               className="pointer-events-none absolute -top-24 right-0 h-56 w-72 rounded-full"
               style={{ background: "radial-gradient(circle, rgba(163,230,53,0.1) 0%, transparent 70%)" }}
             />
 
-            <div className="relative border-b border-white/[0.06] px-6 py-5 sm:px-8">
+            <div className="relative border-b border-c-fg/[0.06] px-6 py-5 sm:px-8">
               <h3 className="text-[18px] font-bold tracking-tight text-[var(--color-c-text)]">
                 Configuration
               </h3>
@@ -350,10 +350,10 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
                     id="cl-role"
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
-                    className="h-12 w-full cursor-pointer appearance-none rounded-xl border border-white/[0.07] bg-[#20241d] px-4 text-[14px] font-medium text-[var(--color-c-text)] transition-colors hover:border-white/15 focus:border-[var(--color-c-lime)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-c-lime)]/15"
+                    className="h-12 w-full cursor-pointer appearance-none rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h20241d)] px-4 text-[14px] font-medium text-[var(--color-c-text)] transition-colors hover:border-c-fg/15 focus:border-[var(--color-c-lime)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-c-lime)]/15"
                   >
                     {ROLES.map((r) => (
-                      <option key={r} value={r} className="bg-[#1a1d18]">
+                      <option key={r} value={r} className="bg-[var(--color-c-h1a1d18)]">
                         {r}
                       </option>
                     ))}
@@ -376,7 +376,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
                   maxLength={JOB_DESCRIPTION_MAX_CHARS}
                   rows={5}
                   placeholder="Paste the target job description here for highly accurate match scoring…"
-                  className="w-full resize-y rounded-xl border border-white/[0.07] bg-[#20241d] px-4 py-3.5 text-[13px] leading-relaxed text-[var(--color-c-text)] placeholder:text-[var(--color-c-dim)] transition-colors hover:border-white/15 focus:border-[var(--color-c-lime)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-c-lime)]/15"
+                  className="w-full resize-y rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h20241d)] px-4 py-3.5 text-[13px] leading-relaxed text-[var(--color-c-text)] placeholder:text-[var(--color-c-dim)] transition-colors hover:border-c-fg/15 focus:border-[var(--color-c-lime)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-c-lime)]/15"
                 />
                 <p className="mt-1.5 text-right font-mono text-[10px] text-[var(--color-c-dim)]">
                   {jd.trim()
@@ -386,7 +386,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
               </div>
 
               {/* 3. Resume */}
-              <div className="border-t border-white/[0.06] pt-6">
+              <div className="border-t border-c-fg/[0.06] pt-6">
                 <p className="mb-3 flex items-center gap-2 text-[13px] font-bold text-[var(--color-c-text-4)]">
                   <CheckCircle2 className="h-4 w-4 text-[var(--color-c-lime)]" />
                   3. Active Resume
@@ -394,7 +394,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
 
                 <div className="space-y-2.5">
                   {resumeLoading ? (
-                    <div className="h-[74px] animate-pulse rounded-2xl border border-white/[0.06] bg-white/[0.03]" />
+                    <div className="h-[74px] animate-pulse rounded-2xl border border-c-fg/[0.06] bg-c-fg/[0.03]" />
                   ) : savedResume ? (
                     <ResumeOption
                       selected={active === "saved"}
@@ -414,7 +414,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
                             e.stopPropagation();
                             viewSaved();
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-4 py-2 text-[12px] font-bold text-[var(--color-c-text)] transition-colors hover:bg-black"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-c-shade/60 px-4 py-2 text-[12px] font-bold text-[var(--color-c-text)] transition-colors hover:bg-c-shade"
                         >
                           {opening && <Loader2 className="h-3 w-3 animate-spin" />}
                           View
@@ -424,7 +424,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
                   ) : !user ? (
                     <Link
                       href={`/login?next=${pathname}`}
-                      className="flex items-center gap-4 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-[var(--color-c-lime)]/40"
+                      className="flex items-center gap-4 rounded-2xl border border-dashed border-c-fg/10 bg-c-fg/[0.02] p-4 transition-colors hover:border-[var(--color-c-lime)]/40"
                     >
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-c-lime)]/10">
                         <LogIn className="h-5 w-5 text-[var(--color-c-lime)]" />
@@ -471,7 +471,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
                             setChoice(null);
                             if (fileInput.current) fileInput.current.value = "";
                           }}
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] transition-colors hover:bg-white/10 hover:text-[var(--color-c-text)]"
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] transition-colors hover:bg-c-fg/10 hover:text-[var(--color-c-text)]"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -504,7 +504,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
                   {upgradeHint && (
                     <Link
                       href="/pricing"
-                      className="mt-2 flex w-fit items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-black no-underline"
+                      className="mt-2 flex w-fit items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-[var(--color-c-on-accent)] no-underline"
                     >
                       Upgrade to PRO+
                     </Link>
@@ -513,7 +513,7 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
               )}
 
               {/* Actions: the page's own tool leads */}
-              <div className="grid gap-2.5 border-t border-white/[0.06] pt-6 sm:grid-cols-3">
+              <div className="grid gap-2.5 border-t border-c-fg/[0.06] pt-6 sm:grid-cols-3">
                 {([primary, ...(["letter", "analysis", "interview"] as const).filter((k) => k !== primary)] as const).map((kind) => {
                   const isPrimary = kind === primary;
                   const Icon = kind === "letter" ? FileText : kind === "analysis" ? Zap : Monitor;
@@ -529,8 +529,8 @@ export function CoverLetterWorkspace({ primary = "letter" }: { primary?: "letter
                       }}
                       className={
                         isPrimary
-                          ? "cl-glow group flex items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-3.5 text-[14px] font-bold text-black transition-transform hover:-translate-y-0.5"
-                          : "flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#171a15] px-4 py-3.5 text-[14px] font-bold text-[var(--color-c-text-4)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-c-lime)]/40 hover:text-[var(--color-c-text)]"
+                          ? "cl-glow group flex items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-3.5 text-[14px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5"
+                          : "flex items-center justify-center gap-2 rounded-xl border border-c-fg/10 bg-[var(--color-c-h171a15)] px-4 py-3.5 text-[14px] font-bold text-[var(--color-c-text-4)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-c-lime)]/40 hover:text-[var(--color-c-text)]"
                       }
                     >
                       <Icon className={`h-4 w-4 ${isPrimary ? "" : "text-[var(--color-c-lime)]"}`} />
@@ -633,12 +633,12 @@ function ResumeOption({
           ? "border-[var(--color-c-lime)]/60 bg-[var(--color-c-lime)]/[0.06] shadow-[0_0_0_4px_rgba(163,230,53,0.06)]"
           : dragging
             ? "border-dashed border-[var(--color-c-lime)]/60 bg-[var(--color-c-lime)]/[0.04]"
-            : "border-white/[0.06] bg-white/[0.02] hover:border-white/15"
+            : "border-c-fg/[0.06] bg-c-fg/[0.02] hover:border-c-fg/15"
       }`}
     >
       <span
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-          selected ? "border-[var(--color-c-lime)]" : "border-white/15"
+          selected ? "border-[var(--color-c-lime)]" : "border-c-fg/15"
         }`}
       >
         <span

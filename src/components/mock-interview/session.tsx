@@ -92,7 +92,7 @@ export function InterviewSession({ id }: { id: string }) {
         <p className="text-[15px] font-semibold text-[var(--color-c-text)]">{load.message}</p>
         <Link
           href={load.login ? `/login?next=/mock-interview/${id}` : "/mock-interview#generate"}
-          className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black"
+          className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]"
         >
           {load.login ? "Sign in" : "Start a new interview"}
         </Link>
@@ -359,7 +359,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 pb-16 pt-4 sm:px-6 lg:px-8">
       {/* ---------- top bar ---------- */}
-      <div className="sticky top-16 z-30 -mx-4 mb-5 border-b border-white/[0.06] bg-[var(--color-c-obsidian)]/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-16 z-30 -mx-4 mb-5 border-b border-c-fg/[0.06] bg-[var(--color-c-obsidian)]/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <div className="min-w-0">
             <p className="truncate text-[15px] font-extrabold tracking-tight text-[var(--color-c-text)]">{iv.role}</p>
@@ -368,7 +368,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
             </p>
           </div>
 
-          <div className="order-3 flex w-full rounded-xl border border-white/[0.07] bg-[#131612] p-1 md:order-none md:mx-auto md:w-auto">
+          <div className="order-3 flex w-full rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h131612)] p-1 md:order-none md:mx-auto md:w-auto">
             {phaseTabs.map((t) => (
               <button
                 key={t.key}
@@ -390,7 +390,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
             <span
               title="Time left for the whole interview"
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-[14px] font-bold tabular-nums ${
-                low ? "animate-pulse border-red-500/40 bg-red-500/10 text-red-300" : "border-white/10 bg-[#131612] text-[var(--color-c-text)]"
+                low ? "animate-pulse border-red-500/40 bg-red-500/10 text-red-300" : "border-c-fg/10 bg-[var(--color-c-h131612)] text-[var(--color-c-text)]"
               }`}
             >
               <Timer className="h-4 w-4" />
@@ -403,7 +403,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
                 onClick={() => speaker.setMuted(!speaker.muted)}
                 title={speaker.muted ? "Unmute question audio" : "Mute question audio"}
                 aria-pressed={speaker.muted}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#131612] text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-c-fg/10 bg-[var(--color-c-h131612)] text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
               >
                 {speaker.muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               </button>
@@ -411,7 +411,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
             <button
               type="button"
               onClick={() => (unanswered ? setConfirm(true) : submit())}
-              className="cl-glow inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-2 text-[13px] font-bold text-black transition-transform hover:-translate-y-0.5"
+              className="cl-glow inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-2 text-[13px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5"
             >
               <Send className="h-4 w-4" />
               <span className="hidden sm:inline">Evaluate interview</span>
@@ -438,10 +438,10 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
               onClick={() => go(i)}
               className={`flex h-9 min-w-9 shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-[12px] font-bold transition-colors ${
                 i === index
-                  ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-black"
+                  ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
                   : done
                     ? "border-[var(--color-c-lime)]/30 bg-[var(--color-c-lime)]/10 text-[var(--color-c-lime)]"
-                    : "border-white/10 text-[var(--color-c-dim)]"
+                    : "border-c-fg/10 text-[var(--color-c-dim)]"
               }`}
             >
               {x.kind === "coding" ? <Code2 className="h-3.5 w-3.5" /> : i + 1}
@@ -467,7 +467,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
                         type="button"
                         onClick={() => go(i)}
                         className={`group relative flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
-                          cur ? "border-[var(--color-c-lime)]/40 bg-[var(--color-c-lime)]/[0.06]" : "border-transparent hover:border-white/10 hover:bg-white/[0.02]"
+                          cur ? "border-[var(--color-c-lime)]/40 bg-[var(--color-c-lime)]/[0.06]" : "border-transparent hover:border-c-fg/10 hover:bg-c-fg/[0.02]"
                         }`}
                       >
                         <span className={`mt-0.5 font-mono text-[11px] font-bold ${cur ? "text-[var(--color-c-lime)]" : "text-[var(--color-c-dim)]"}`}>
@@ -507,13 +507,13 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
               transition={{ duration: 0.35, ease: EASE }}
               className="space-y-4"
             >
-              <div className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-b from-[#181c16] to-[#121510] p-5 sm:p-7">
+              <div className="relative overflow-hidden rounded-3xl border border-c-fg/[0.07] bg-gradient-to-b from-[var(--color-c-h181c16)] to-[var(--color-c-h121510)] p-5 sm:p-7">
                 <div aria-hidden className="pointer-events-none absolute -right-10 -top-16 h-48 w-64 rounded-full" style={{ background: "radial-gradient(circle, rgba(163,230,53,0.09) 0%, transparent 70%)" }} />
                 <div className="relative flex flex-wrap items-center gap-2">
                   <span className="rounded-lg bg-[var(--color-c-lime)]/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-lime)]">
                     Question {index + 1} of {qs.length}
                   </span>
-                  <span className="rounded-lg border border-white/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">
+                  <span className="rounded-lg border border-c-fg/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">
                     {q.kind === "coding" ? "Coding round" : q.kind === "technical" ? "Technical" : q.kind === "intro" ? "Introduction" : q.kind === "closing" ? "Closing" : "Behavioural"}
                   </span>
                   <span
@@ -537,7 +537,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
                       className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                         speaker.speaking
                           ? "border-[var(--color-c-lime)]/50 bg-[var(--color-c-lime)]/10 text-[var(--color-c-lime)]"
-                          : "border-white/10 text-[var(--color-c-text-4)] hover:border-white/25 hover:text-[var(--color-c-text)]"
+                          : "border-c-fg/10 text-[var(--color-c-text-4)] hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
                       }`}
                     >
                       {speaker.speaking && <span className="ripple absolute inset-0 rounded-xl border border-[var(--color-c-lime)]/40" />}
@@ -551,7 +551,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
                     <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--color-c-text-4)]">{q.coding.prompt}</p>
                     <div className="grid gap-3 md:grid-cols-2">
                       {q.coding.examples.map((ex, k) => (
-                        <div key={k} className="rounded-xl border border-white/[0.07] bg-black/30 p-3 font-mono text-[12px]">
+                        <div key={k} className="rounded-xl border border-c-fg/[0.07] bg-c-shade/30 p-3 font-mono text-[12px]">
                           <p className="mb-1.5 font-sans text-[11px] font-bold text-[var(--color-c-text-4)]">Example {k + 1}</p>
                           <p className="text-[10px] uppercase tracking-wider text-[var(--color-c-dim)]">Input</p>
                           <pre className="mb-1.5 whitespace-pre-wrap break-words text-[var(--color-c-text)]">{ex.input}</pre>
@@ -562,7 +562,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
                       ))}
                     </div>
                     {q.coding.constraints && (
-                      <p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--color-c-muted)]">
+                      <p className="rounded-xl border border-c-fg/[0.06] bg-c-fg/[0.02] px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--color-c-muted)]">
                         <span className="font-bold text-[var(--color-c-text-4)]">Constraints: </span>
                         {q.coding.constraints}
                       </p>
@@ -602,7 +602,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
               type="button"
               onClick={() => go(index - 1)}
               disabled={index === 0}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)] disabled:opacity-30"
+              className="inline-flex items-center gap-2 rounded-xl border border-c-fg/10 px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)] disabled:opacity-30"
             >
               <ArrowLeft className="h-4 w-4" /> Previous
             </button>
@@ -614,7 +614,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
                   aria-label={`Question ${i + 1}`}
                   onClick={() => go(i)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    i === index ? "w-6 bg-[var(--color-c-lime)]" : isAnswered(x, answers[x.id]) ? "w-2 bg-[var(--color-c-lime)]/45" : "w-2 bg-white/15 hover:bg-white/30"
+                    i === index ? "w-6 bg-[var(--color-c-lime)]" : isAnswered(x, answers[x.id]) ? "w-2 bg-[var(--color-c-lime)]/45" : "w-2 bg-c-fg/15 hover:bg-c-fg/30"
                   }`}
                 />
               ))}
@@ -626,7 +626,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
               <button
                 type="button"
                 onClick={() => go(index + 1)}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/[0.06] px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text)] transition-colors hover:bg-white/[0.1]"
+                className="inline-flex items-center gap-2 rounded-xl bg-c-fg/[0.06] px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text)] transition-colors hover:bg-c-fg/[0.1]"
               >
                 Next <ArrowRight className="h-4 w-4" />
               </button>
@@ -634,7 +634,7 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
               <button
                 type="button"
                 onClick={() => (unanswered ? setConfirm(true) : submit())}
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-2.5 text-[13px] font-bold text-black"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]"
               >
                 Finish <Send className="h-4 w-4" />
               </button>
@@ -666,11 +666,11 @@ function LiveSession({ iv, onDone, onReload }: { iv: Interview; onDone: (iv: Int
                   const i = qs.findIndex((x) => !isAnswered(x, answers[x.id]));
                   if (i !== -1) go(i);
                 }}
-                className="flex-1 rounded-xl border border-white/10 px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text-4)] hover:border-white/25 hover:text-[var(--color-c-text)]"
+                className="flex-1 rounded-xl border border-c-fg/10 px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text-4)] hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
               >
                 Keep answering
               </button>
-              <button type="button" onClick={submit} className="flex-1 rounded-xl bg-[var(--color-c-lime)] px-4 py-2.5 text-[13px] font-bold text-black">
+              <button type="button" onClick={submit} className="flex-1 rounded-xl bg-[var(--color-c-lime)] px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]">
                 Evaluate anyway
               </button>
             </div>
@@ -695,8 +695,8 @@ function AnswerBox({
   onChange: (text: string) => void;
 }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border bg-[#121510] transition-colors ${dictation.listening ? "border-red-400/40" : "border-white/[0.08] focus-within:border-[var(--color-c-lime)]/50"}`}>
-      <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-2.5">
+    <div className={`overflow-hidden rounded-2xl border bg-[var(--color-c-h121510)] transition-colors ${dictation.listening ? "border-red-400/40" : "border-c-fg/[0.08] focus-within:border-[var(--color-c-lime)]/50"}`}>
+      <div className="flex items-center gap-2 border-b border-c-fg/[0.06] px-4 py-2.5">
         <Keyboard className="h-3.5 w-3.5 text-[var(--color-c-dim)]" />
         <p className="text-[12px] font-bold text-[var(--color-c-text-4)]">
           {coding ? "Explain your approach" : "Your answer"}
@@ -707,7 +707,7 @@ function AnswerBox({
             type="button"
             onClick={() => (dictation.listening ? dictation.stop() : dictation.start())}
             className={`ml-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-bold transition-colors ${
-              dictation.listening ? "bg-red-500/15 text-red-300 hover:bg-red-500/25" : "bg-white/[0.06] text-[var(--color-c-text)] hover:bg-white/[0.1]"
+              dictation.listening ? "bg-red-500/15 text-red-300 hover:bg-red-500/25" : "bg-c-fg/[0.06] text-[var(--color-c-text)] hover:bg-c-fg/[0.1]"
             }`}
           >
             {dictation.listening ? (
@@ -740,7 +740,7 @@ function AnswerBox({
         className="block w-full resize-y bg-transparent px-4 py-3.5 text-[14px] leading-relaxed text-[var(--color-c-text)] outline-none placeholder:text-[var(--color-c-dim)]"
       />
       {(dictation.listening || dictation.error) && (
-        <div className={`flex items-center gap-3 border-t border-white/[0.05] px-4 py-2 text-[12px] ${dictation.error ? "text-amber-300" : "italic text-[var(--color-c-muted)]"}`}>
+        <div className={`flex items-center gap-3 border-t border-c-fg/[0.05] px-4 py-2 text-[12px] ${dictation.error ? "text-amber-300" : "italic text-[var(--color-c-muted)]"}`}>
           {dictation.listening && !dictation.error && <LiveLevel stream={dictation.stream} />}
           <p className="min-w-0 flex-1">{dictation.error ?? (dictation.interim || "Listening… speak your answer")}</p>
         </div>
@@ -772,7 +772,7 @@ function GuideCard({ icon: Icon, title, body, tone }: { icon: typeof Compass; ti
   if (!body) return null;
   const c = tone === "blue" ? "text-blue-300 bg-blue-400/10" : "text-[var(--color-c-lime)] bg-[var(--color-c-lime)]/10";
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-[#121510] p-5">
+    <div className="rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h121510)] p-5">
       <p className="flex items-center gap-2.5 text-[13px] font-bold text-[var(--color-c-text)]">
         <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${c}`}>
           <Icon className="h-3.5 w-3.5" />
@@ -819,7 +819,7 @@ function StartScreen({
         initial={reduce ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: EASE }}
-        className="relative overflow-hidden rounded-[28px] border border-white/[0.07] bg-gradient-to-b from-[#181c16] to-[#121510] p-6 sm:p-9"
+        className="relative overflow-hidden rounded-[28px] border border-c-fg/[0.07] bg-gradient-to-b from-[var(--color-c-h181c16)] to-[var(--color-c-h121510)] p-6 sm:p-9"
       >
         <div aria-hidden className="pointer-events-none absolute -top-24 right-0 h-56 w-72 rounded-full" style={{ background: "radial-gradient(circle, rgba(163,230,53,0.12) 0%, transparent 70%)" }} />
         <p className="relative font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-c-lime)]">
@@ -828,7 +828,7 @@ function StartScreen({
         <h1 className="relative mt-2 text-[clamp(1.6rem,4vw,2.2rem)] font-extrabold tracking-[-0.04em] text-[var(--color-c-text)]">{iv.role}</h1>
         <div className="relative mt-4 flex flex-wrap gap-2">
           {[`${level.label} · ${level.sub}`, `${iv.questions.length} questions`, `${tech} tech · ${hr} culture fit`, `${mins} min`].map((c) => (
-            <span key={c} className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--color-c-text-4)]">
+            <span key={c} className="rounded-lg border border-c-fg/10 bg-c-fg/[0.03] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--color-c-text-4)]">
               {c}
             </span>
           ))}
@@ -845,7 +845,7 @@ function StartScreen({
                 {clock(resume.remaining)} left
               </span>
             </div>
-            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-c-fg/[0.07]">
               <div className="h-full rounded-full bg-[var(--color-c-lime)]" style={{ width: `${(resume.answered / iv.questions.length) * 100}%` }} />
             </div>
             <p className="mt-2.5 text-[12px] text-[var(--color-c-muted)]">Everything you typed is saved. You&apos;ll pick up at your first unanswered question.</p>
@@ -871,7 +871,7 @@ function StartScreen({
 
         {error && <p className="relative mt-5 rounded-xl border border-red-500/25 bg-red-500/[0.07] px-4 py-2.5 text-[12px] text-red-300">{error}</p>}
 
-        <details className="group relative mt-7 rounded-2xl border border-white/[0.07] bg-black/20">
+        <details className="group relative mt-7 rounded-2xl border border-c-fg/[0.07] bg-c-shade/20">
           <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-c-lime)]/10">
               <Mic className="h-4 w-4 text-[var(--color-c-lime)]" />
@@ -882,7 +882,7 @@ function StartScreen({
             </span>
             <ChevronDown className="h-4 w-4 text-[var(--color-c-dim)] transition-transform group-open:rotate-180" />
           </summary>
-          <div className="border-t border-white/[0.06] px-4 pb-4 pt-4">
+          <div className="border-t border-c-fg/[0.06] px-4 pb-4 pt-4">
             <MicPanel />
           </div>
         </details>
@@ -892,7 +892,7 @@ function StartScreen({
             type="button"
             onClick={onStart}
             disabled={starting}
-            className="cl-glow inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-6 py-3.5 text-[14px] font-bold text-black transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            className="cl-glow inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-6 py-3.5 text-[14px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           >
             {starting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4 fill-current" />}
             {resume ? "Continue interview" : "Start interview"}
@@ -901,7 +901,7 @@ function StartScreen({
             <button
               type="button"
               onClick={() => speaker.setMuted(!speaker.muted)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-3.5 text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-c-fg/10 px-4 py-3.5 text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
             >
               {speaker.muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               {speaker.muted ? "Audio off" : "Audio on"}

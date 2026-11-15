@@ -33,7 +33,7 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
         <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[var(--color-c-forest-7)] bg-[var(--color-c-surface-3)]/90 px-4 py-1.5 shadow-[0_0_15px_rgba(74,222,128,0.1)] backdrop-blur-sm">
           <span className="text-sm">🌐</span>
           <span className="text-xs font-medium text-[var(--color-c-text-dim)]">
@@ -66,17 +66,17 @@ export function Hero() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
             href="/jobs"
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-c-green)] px-7 py-3.5 text-sm font-bold text-black shadow-[0_0_20px_rgba(74,222,128,0.4)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-c-emerald-2)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-c-green)] px-7 py-3.5 text-sm font-bold text-[var(--color-c-on-accent)] shadow-[0_0_20px_rgba(74,222,128,0.4)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-c-emerald-2)]"
           >
             <Search className="h-4 w-4" strokeWidth={2.5} />
             <span>Search Jobs</span>
           </a>
           <Link
             href="/interview-assistant"
-            className="ia-cta group relative inline-flex rounded-full p-[2px] transition-transform hover:-translate-y-0.5"
+            className="ia-cta group relative inline-flex max-w-full rounded-full p-[2px] transition-transform hover:-translate-y-0.5"
           >
             <span className="relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[var(--color-c-surface-7)] px-6 py-3.5 text-sm font-semibold text-[var(--color-c-text)]">
-              <span aria-hidden className="ia-cta-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+              <span aria-hidden className="ia-cta-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-c-fg/15 to-transparent" />
               <span className="rounded-full bg-[var(--color-c-lime-2)] px-2 py-0.5 text-[10px] font-extrabold uppercase text-black">New</span>
               <Sparkles className="h-4 w-4 text-[var(--color-c-green)]" />
               <span>

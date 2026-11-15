@@ -177,13 +177,13 @@ export function Pricing() {
 
       <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
         {/* Starter */}
-        <motion.div {...card(0)} className="flex flex-col rounded-[26px] border border-white/[0.08] bg-[#131511] p-7">
+        <motion.div {...card(0)} className="flex flex-col rounded-[26px] border border-c-fg/[0.08] bg-[var(--color-c-h131511)] p-7">
           <p className="flex items-center gap-2 text-[20px] font-bold text-[var(--color-c-text)]">
             <Sparkles className="h-5 w-5 text-[var(--color-c-muted)]" /> Starter
           </p>
           <p className="mt-5 text-[44px] font-extrabold leading-none tracking-tight text-[var(--color-c-text)]">Free</p>
           <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-c-muted)]">Every tool included, with a few free uses each month. No card required. Limits reset on the 1st.</p>
-          <ul className="mt-6 space-y-4 border-t border-white/[0.07] pt-6">
+          <ul className="mt-6 space-y-4 border-t border-c-fg/[0.07] pt-6">
             {FEATURES.map((f) => (
               <li key={f.label} className="flex items-center gap-3 text-[13px]">
                 <f.icon className={`h-4 w-4 ${f.tint}`} />
@@ -194,15 +194,15 @@ export function Pricing() {
           </ul>
           <Link
             href="/resources"
-            className="mt-auto flex items-center justify-center rounded-full border border-white/10 bg-white/[0.02] py-3.5 text-[14px] font-semibold text-[var(--color-c-text)] transition-colors hover:border-white/25 md:mt-12"
+            className="mt-auto flex items-center justify-center rounded-full border border-c-fg/10 bg-c-fg/[0.02] py-3.5 text-[14px] font-semibold text-[var(--color-c-text)] transition-colors hover:border-c-fg/25 md:mt-12"
           >
             Continue Free
           </Link>
         </motion.div>
 
         {/* PRO+ */}
-        <motion.div {...card(1)} className="relative flex flex-col rounded-[26px] border border-[var(--color-c-lime)]/20 bg-gradient-to-b from-[#1f3a1c] to-[#172b16] p-7 shadow-[0_40px_90px_-40px_rgba(163,230,53,0.35)]">
-          <span className="absolute -top-3 right-7 rounded-full bg-[var(--color-c-lime)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-black">Most popular</span>
+        <motion.div {...card(1)} className="relative flex flex-col rounded-[26px] border border-[var(--color-c-lime)]/20 bg-gradient-to-b from-[var(--color-c-h1f3a1c)] to-[var(--color-c-h172b16)] p-7 shadow-[0_40px_90px_-40px_rgba(163,230,53,0.35)]">
+          <span className="absolute -top-3 right-7 rounded-full bg-[var(--color-c-lime)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-on-accent)]">Most popular</span>
           <p className="flex items-center gap-2 text-[20px] font-bold text-[var(--color-c-text)]">
             <Crown className="h-5 w-5 text-[var(--color-c-lime)]" /> PRO+
           </p>
@@ -218,15 +218,15 @@ export function Pricing() {
                   aria-checked={on}
                   onClick={() => setPlan(k)}
                   className={`relative flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all ${
-                    on ? "border-[var(--color-c-lime)]/70 bg-[var(--color-c-lime)]/[0.09]" : "border-white/10 bg-black/10 hover:border-white/25"
+                    on ? "border-[var(--color-c-lime)]/70 bg-[var(--color-c-lime)]/[0.09]" : "border-c-fg/10 bg-c-shade/10 hover:border-c-fg/25"
                   }`}
                 >
                   {k === "quarterly" && QUARTERLY_SAVING > 0 && (
-                    <span className="absolute -top-2.5 left-4 rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-black">
+                    <span className="absolute -top-2.5 left-4 rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-[var(--color-c-on-accent)]">
                       Best value · Save {QUARTERLY_SAVING}%
                     </span>
                   )}
-                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-[var(--color-c-lime)]" : "border-white/30"}`}>
+                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-[var(--color-c-lime)]" : "border-c-fg/30"}`}>
                     <motion.span className="h-2.5 w-2.5 rounded-full bg-[var(--color-c-lime)]" animate={{ scale: on ? 1 : 0 }} transition={{ duration: 0.2 }} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -242,7 +242,7 @@ export function Pricing() {
             })}
           </div>
           <p className="mt-4 text-[13px] leading-relaxed text-[var(--color-c-text-4)]">10x the AI toolkit every month, so a free-plan cap never stops you mid-search.</p>
-          <ul className="mt-5 space-y-4 border-t border-white/10 pt-5">
+          <ul className="mt-5 space-y-4 border-t border-c-fg/10 pt-5">
             {FEATURES.map((f) => (
               <li key={f.label} className="flex items-center gap-3 text-[13px]">
                 <f.icon className={`h-4 w-4 ${f.tint}`} />
@@ -255,7 +255,7 @@ export function Pricing() {
             type="button"
             onClick={upgrade}
             disabled={!hydrated || loading}
-            className="mt-8 flex items-center justify-center gap-2 rounded-full bg-[var(--color-c-lime)] py-3.5 text-[14px] font-bold text-black transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            className="mt-8 flex items-center justify-center gap-2 rounded-full bg-[var(--color-c-lime)] py-3.5 text-[14px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           >
             {active ? "Extend PRO+" : "Upgrade to PRO+"}
           </button>
@@ -283,10 +283,10 @@ export function Pricing() {
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.25, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#131612] p-6 shadow-2xl"
+              className="relative w-full max-w-md overflow-hidden rounded-3xl border border-c-fg/10 bg-[var(--color-c-h131612)] p-6 shadow-2xl"
             >
               {(phase.kind === "confirm" || phase.kind === "failed") && (
-                <button type="button" aria-label="Close" onClick={() => setPhase({ kind: "idle" })} className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] hover:bg-white/10 hover:text-[var(--color-c-text)]">
+                <button type="button" aria-label="Close" onClick={() => setPhase({ kind: "idle" })} className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] hover:bg-c-fg/10 hover:text-[var(--color-c-text)]">
                   <X className="h-4 w-4" />
                 </button>
               )}
@@ -296,7 +296,7 @@ export function Pricing() {
                   <p className="flex items-center gap-2 text-[18px] font-bold text-[var(--color-c-text)]">
                     <Crown className="h-5 w-5 text-[var(--color-c-lime)]" /> PRO+ {chosen.label}
                   </p>
-                  <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
+                  <div className="mt-4 rounded-2xl border border-c-fg/[0.08] bg-c-fg/[0.03] p-4">
                     <div className="flex items-baseline justify-between">
                       <span className="text-[13px] text-[var(--color-c-muted)]">
                         {chosen.months === 1 ? "1 month" : `${chosen.months} months`} of PRO+
@@ -309,7 +309,7 @@ export function Pricing() {
                   </div>
                   <label className="mt-4 block">
                     <span className="mb-1.5 block text-[12px] font-semibold text-[var(--color-c-text-4)]">Mobile number (for the payment receipt)</span>
-                    <span className="flex items-center rounded-xl border border-white/10 bg-black/20 focus-within:border-[var(--color-c-lime)]/50">
+                    <span className="flex items-center rounded-xl border border-c-fg/10 bg-c-shade/20 focus-within:border-[var(--color-c-lime)]/50">
                       <span className="pl-3.5 text-[13px] text-[var(--color-c-dim)]">+91</span>
                       <input
                         inputMode="numeric"
@@ -325,7 +325,7 @@ export function Pricing() {
                     type="button"
                     onClick={pay}
                     disabled={phase.kind === "starting"}
-                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-c-lime)] py-3.5 text-[14px] font-bold text-black disabled:opacity-70"
+                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-c-lime)] py-3.5 text-[14px] font-bold text-[var(--color-c-on-accent)] disabled:opacity-70"
                   >
                     {phase.kind === "starting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
                     {phase.kind === "starting" ? "Opening secure checkout…" : `Pay ${inr(chosen.total)}`}
@@ -348,7 +348,7 @@ export function Pricing() {
                     initial={{ scale: 0.4, rotate: -20 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 260, damping: 14 }}
-                    className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--color-c-lime)] text-black shadow-[0_0_40px_rgba(163,230,53,0.5)]"
+                    className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)] shadow-[0_0_40px_rgba(163,230,53,0.5)]"
                   >
                     <Crown className="h-8 w-8" />
                   </motion.span>
@@ -356,7 +356,7 @@ export function Pricing() {
                   <p className="mt-1 text-[13px] text-[var(--color-c-muted)]">
                     Active until <b className="text-[var(--color-c-text)]">{fmtDate(phase.until)}</b>. A receipt is on its way from Cashfree.
                   </p>
-                  <Link href="/resources" className="mt-6 w-full rounded-full bg-[var(--color-c-lime)] py-3 text-[14px] font-bold text-black">
+                  <Link href="/resources" className="mt-6 w-full rounded-full bg-[var(--color-c-lime)] py-3 text-[14px] font-bold text-[var(--color-c-on-accent)]">
                     Start using PRO+
                   </Link>
                 </div>
@@ -367,7 +367,7 @@ export function Pricing() {
                   <CheckCircle2 className="h-10 w-10 text-amber-300" />
                   <p className="mt-4 text-[16px] font-bold text-[var(--color-c-text)]">Payment is still processing</p>
                   <p className="mt-1 text-[13px] text-[var(--color-c-muted)]">Banks sometimes take a few minutes. PRO+ switches on automatically once it&apos;s confirmed. You don&apos;t need to pay again.</p>
-                  <button type="button" onClick={() => setPhase({ kind: "idle" })} className="mt-5 rounded-full border border-white/10 px-5 py-2.5 text-[13px] font-semibold text-[var(--color-c-text)]">
+                  <button type="button" onClick={() => setPhase({ kind: "idle" })} className="mt-5 rounded-full border border-c-fg/10 px-5 py-2.5 text-[13px] font-semibold text-[var(--color-c-text)]">
                     OK
                   </button>
                 </div>
@@ -378,7 +378,7 @@ export function Pricing() {
                   <XCircle className="h-10 w-10 text-red-400" />
                   <p className="mt-4 text-[16px] font-bold text-[var(--color-c-text)]">Payment not completed</p>
                   <p className="mt-1 text-[13px] text-[var(--color-c-muted)]">{phase.message}</p>
-                  <button type="button" onClick={() => setPhase({ kind: "confirm" })} className="mt-5 rounded-full bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black">
+                  <button type="button" onClick={() => setPhase({ kind: "confirm" })} className="mt-5 rounded-full bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]">
                     Try again
                   </button>
                 </div>

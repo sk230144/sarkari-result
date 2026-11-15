@@ -79,7 +79,7 @@ function MatchEngine() {
         initial={reduce ? false : { opacity: 0, y: 30, rotateX: 8 }}
         animate={{ opacity: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-        className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0b0d0b]/95 p-5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] sm:p-7"
+        className="relative overflow-hidden rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h0b0d0b)]/95 p-5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] sm:p-7"
         style={{ transformPerspective: 1200 }}
       >
         <div
@@ -93,7 +93,7 @@ function MatchEngine() {
         />
 
         <div className="relative flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-[var(--color-c-text-4)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-c-fg/[0.06] bg-c-fg/[0.03] px-3 py-1 text-[11px] font-medium text-[var(--color-c-text-4)]">
             <Sparkles className="h-3 w-3 text-[var(--color-c-lime)]" />
             Job Alert 24 Match Engine
           </span>
@@ -104,7 +104,7 @@ function MatchEngine() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.35 }}
-              className="truncate rounded-md bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] text-[var(--color-c-text-4)]"
+              className="truncate rounded-md bg-c-fg/[0.05] px-2 py-0.5 font-mono text-[10px] text-[var(--color-c-text-4)]"
             >
               {s.role}
             </motion.span>
@@ -116,13 +116,13 @@ function MatchEngine() {
           <motion.div
             animate={reduce ? undefined : { y: [0, -6, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#161915] sm:h-28 sm:w-28"
+            className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-c-fg/10 bg-[var(--color-c-h161915)] sm:h-28 sm:w-28"
           >
             <FileText className="h-6 w-6 text-[var(--color-c-text-4)]" />
             <span className="text-[10px] font-medium text-[var(--color-c-dim)]">Your Resume</span>
           </motion.div>
 
-          <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-c-fg/[0.06]">
             <motion.span
               className="absolute inset-y-0 w-1/2 rounded-full"
               style={{ background: "linear-gradient(90deg, transparent, #a3e635, transparent)" }}
@@ -139,14 +139,14 @@ function MatchEngine() {
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
             />
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-              <circle cx="50" cy="50" r={R} fill="#0e110d" stroke="rgba(255,255,255,0.07)" strokeWidth="5" />
+              <circle cx="50" cy="50" r={R} strokeWidth="5" className="fill-[var(--color-c-h0e110d)] stroke-c-fg/[0.07]" />
               <motion.circle
                 key={s.role}
                 cx="50"
                 cy="50"
                 r={R}
                 fill="none"
-                stroke="#a3e635"
+                className="stroke-[var(--color-c-lime)]"
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeDasharray={C}
@@ -169,7 +169,7 @@ function MatchEngine() {
         </div>
 
         {/* Keyword check */}
-        <div className="relative mt-8 rounded-2xl border border-white/[0.06] bg-[#121510] p-4">
+        <div className="relative mt-8 rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h121510)] p-4">
           <p className="mb-3 flex items-center gap-2 text-[13px] font-bold text-[var(--color-c-text)]">
             <Target className="h-4 w-4 text-[var(--color-c-lime)]" />
             ATS Keyword Check
@@ -232,7 +232,7 @@ function MatchEngine() {
 
 function Badge({ icon: Icon, title, sub }: { icon: React.ComponentType<{ className?: string }>; title: string; sub: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0d0f0d]/95 py-3 pl-3 pr-5 shadow-2xl backdrop-blur">
+    <div className="flex items-center gap-3 rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h0d0f0d)]/95 py-3 pl-3 pr-5 shadow-2xl backdrop-blur">
       <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/20 bg-[var(--color-c-lime)]/10">
         <Icon className="h-[18px] w-[18px] text-[var(--color-c-lime)]" />
       </span>

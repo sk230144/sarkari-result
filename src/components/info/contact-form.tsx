@@ -68,7 +68,7 @@ export function ContactForm({ to, initialTopic }: { to: string; initialTopic: To
         </p>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-c-green)] px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-[var(--color-c-green-2)]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-c-green)] px-6 py-3 text-sm font-bold text-[var(--color-c-on-accent)] transition-colors hover:bg-[var(--color-c-green-2)]"
         >
           <Send className="h-4 w-4" />
           Send

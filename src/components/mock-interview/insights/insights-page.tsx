@@ -92,7 +92,7 @@ export function InterviewInsights() {
         <p className="text-[15px] font-semibold text-[var(--color-c-text)]">{load.message}</p>
         <Link
           href={load.login ? "/login?next=/mock-interview/history" : "/mock-interview#generate"}
-          className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black"
+          className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]"
         >
           {load.login ? "Sign in" : "Start a mock interview"}
         </Link>
@@ -173,7 +173,7 @@ function Dashboard({
         </div>
         <Link
           href="/mock-interview#generate"
-          className="cl-glow inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-2.5 text-[13px] font-bold text-black transition-transform hover:-translate-y-0.5"
+          className="cl-glow inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5"
         >
           <Plus className="h-4 w-4" /> New mock interview
         </Link>
@@ -247,7 +247,7 @@ function Dashboard({
                     {ready.label}
                   </p>
                   <p className="mt-1.5 text-[11px] text-[var(--color-c-dim)]">Average of your last {Math.min(3, done.length)} interview{done.length === 1 ? "" : "s"}</p>
-                  <div className="mt-5 w-full space-y-2 border-t border-white/[0.06] pt-4 text-left">
+                  <div className="mt-5 w-full space-y-2 border-t border-c-fg/[0.06] pt-4 text-left">
                     {change !== null && (
                       <Insight icon={change >= 0 ? TrendingUp : ArrowDownRight} tone={change >= 0 ? "good" : "bad"}>
                         {change >= 0 ? "Up" : "Down"} <b>{Math.abs(change)} points</b> since your first interview.
@@ -274,7 +274,7 @@ function Dashboard({
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <CardTitle icon={Activity} title="Score trend" sub="Overall score of each completed interview" />
                 {latest && (
-                  <span className="rounded-lg border border-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">
+                  <span className="rounded-lg border border-c-fg/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">
                     Latest <span className="text-[var(--color-c-text)]">{latest.overallScore}</span>
                   </span>
                 )}
@@ -349,7 +349,7 @@ function Dashboard({
                   <Link
                     key={o.id}
                     href={`/mock-interview/${o.id}`}
-                    className="group flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3.5 transition-colors hover:border-[var(--color-c-lime)]/40"
+                    className="group flex items-center gap-3 rounded-2xl border border-c-fg/[0.06] bg-c-fg/[0.02] p-3.5 transition-colors hover:border-[var(--color-c-lime)]/40"
                   >
                     <span className="relative flex h-2.5 w-2.5 shrink-0">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-c-lime)] opacity-60" />
@@ -357,7 +357,7 @@ function Dashboard({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13px] font-bold text-[var(--color-c-text)]">{o.role}</span>
-                      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/[0.07]">
+                      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-c-fg/[0.07]">
                         <span className="block h-full rounded-full bg-[var(--color-c-lime)]" style={{ width: `${(o.answered / (o.total || 20)) * 100}%` }} />
                       </span>
                       <span className="mt-1 block font-mono text-[10px] text-[var(--color-c-dim)]">
@@ -376,7 +376,7 @@ function Dashboard({
             <div className="p-5 pb-3 sm:p-6 sm:pb-3">
               <CardTitle icon={BarChart3} title="All interviews" sub="Every session in this range, newest first" />
             </div>
-            <div className="hidden grid-cols-[110px_minmax(0,1fr)_90px_80px_100px_80px_90px] gap-3 border-y border-white/[0.06] px-6 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-c-dim)] md:grid">
+            <div className="hidden grid-cols-[110px_minmax(0,1fr)_90px_80px_100px_80px_90px] gap-3 border-y border-c-fg/[0.06] px-6 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-c-dim)] md:grid">
               <span>Date</span>
               <span>Role</span>
               <span>Level</span>
@@ -403,7 +403,7 @@ function Dashboard({
 
 function Segmented({ id, value, options, onChange }: { id: string; value: string; options: { key: string; label: string }[]; onChange: (v: string) => void }) {
   return (
-    <div role="radiogroup" className="flex rounded-xl border border-white/[0.07] bg-[#131612] p-1">
+    <div role="radiogroup" className="flex rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h131612)] p-1">
       {options.map((o) => (
         <button
           key={o.key}
@@ -428,7 +428,7 @@ function Card({ i, className = "", children }: { i: number; className?: string; 
       initial={reduce ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: EASE, delay: 0.08 + i * 0.05 }}
-      className={`rounded-3xl border border-white/[0.07] bg-[#131612] p-5 sm:p-6 ${className}`}
+      className={`rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h131612)] p-5 sm:p-6 ${className}`}
     >
       {children}
     </motion.div>
@@ -567,14 +567,14 @@ function PointsCard({
                 initial={reduce ? false : { opacity: 0, x: good ? -10 : 10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4, ease: EASE, delay: 0.2 + k * 0.06 }}
-                className="flex items-start gap-3 rounded-2xl border border-white/[0.05] bg-white/[0.02] px-3.5 py-3"
+                className="flex items-start gap-3 rounded-2xl border border-c-fg/[0.05] bg-c-fg/[0.02] px-3.5 py-3"
               >
                 <span className={`mt-0.5 font-mono text-[11px] font-bold ${accent}`}>{String(k + 1).padStart(2, "0")}</span>
                 <span className="min-w-0 flex-1 text-[13px] leading-relaxed text-[var(--color-c-text-4)]">{p.text}</span>
                 {total > 1 && (
                   <span
                     title={`Mentioned in ${p.interviews} of ${total} interviews`}
-                    className="shrink-0 rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--color-c-muted)]"
+                    className="shrink-0 rounded-full border border-c-fg/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--color-c-muted)]"
                   >
                     {p.interviews}/{total}
                   </span>
@@ -586,14 +586,14 @@ function PointsCard({
       )}
 
       {answers.length > 0 && (
-        <div className="relative mt-6 border-t border-white/[0.06] pt-4">
+        <div className="relative mt-6 border-t border-c-fg/[0.06] pt-4">
           <p className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-c-dim)]">{answersTitle}</p>
           <div className="space-y-1.5">
             {answers.map((a) => (
               <Link
                 key={`${a.interviewId}-${a.id}`}
                 href={`/mock-interview/${a.interviewId}`}
-                className="group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-white/[0.03]"
+                className="group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-c-fg/[0.03]"
               >
                 <span
                   className={`flex h-8 w-10 shrink-0 items-center justify-center rounded-lg border font-mono text-[12px] font-bold ${
@@ -635,10 +635,10 @@ function InterviewRow({ it }: { it: InsightInterview }) {
           ? "text-amber-300"
           : "text-red-300";
   return (
-    <li className="border-t border-white/[0.05] first:border-t-0 md:first:border-t-0">
+    <li className="border-t border-c-fg/[0.05] first:border-t-0 md:first:border-t-0">
       <Link
         href={`/mock-interview/${it.id}`}
-        className="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-5 py-3.5 transition-colors hover:bg-white/[0.025] sm:px-6 md:grid-cols-[110px_minmax(0,1fr)_90px_80px_100px_80px_90px]"
+        className="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-5 py-3.5 transition-colors hover:bg-c-fg/[0.025] sm:px-6 md:grid-cols-[110px_minmax(0,1fr)_90px_80px_100px_80px_90px]"
       >
         <span className="order-3 font-mono text-[11px] text-[var(--color-c-dim)] md:order-none">{fmtDate(it.createdAt, true)}</span>
         <span className="order-1 truncate text-[13px] font-bold text-[var(--color-c-text)] md:order-none">{it.role}</span>
@@ -667,13 +667,13 @@ function Empty({ text }: { text: string }) {
 
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
-    <div className="relative mt-8 flex flex-col items-center rounded-3xl border border-dashed border-white/10 px-6 py-16 text-center">
+    <div className="relative mt-8 flex flex-col items-center rounded-3xl border border-dashed border-c-fg/10 px-6 py-16 text-center">
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-c-lime)]/10">
         <BarChart3 className="h-6 w-6 text-[var(--color-c-lime)]" />
       </span>
       <p className="mt-4 text-[17px] font-bold text-[var(--color-c-text)]">{title}</p>
       <p className="mt-1.5 max-w-sm text-[13px] text-[var(--color-c-muted)]">{body}</p>
-      <Link href="/mock-interview#generate" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black">
+      <Link href="/mock-interview#generate" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]">
         <Plus className="h-4 w-4" /> Start a mock interview
       </Link>
     </div>

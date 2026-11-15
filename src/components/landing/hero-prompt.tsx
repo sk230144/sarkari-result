@@ -73,7 +73,7 @@ export function HeroPrompt() {
       </span>
       <span
         aria-hidden
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-green)] text-black transition-transform group-hover:scale-105 group-hover:bg-[var(--color-c-accent)]"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-green)] text-[var(--color-c-on-accent)] transition-transform group-hover:scale-105 group-hover:bg-[var(--color-c-accent)]"
       >
         <ArrowUp className="h-4 w-4" strokeWidth={2.5} />
       </span>

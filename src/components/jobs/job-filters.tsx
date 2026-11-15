@@ -91,7 +91,7 @@ function FilterBar({
           <SlidersHorizontal className="h-3.5 w-3.5" />
           Filters
           {activeCount > 0 && (
-            <span className="rounded-full bg-[var(--color-c-lime)] px-1.5 text-[10px] font-bold text-black">
+            <span className="rounded-full bg-[var(--color-c-lime)] px-1.5 text-[10px] font-bold text-[var(--color-c-on-accent)]">
               {activeCount}
             </span>
           )}

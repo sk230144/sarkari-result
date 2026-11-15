@@ -55,7 +55,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
 
   return (
     <Modal label="Share interview result" onClose={onClose} className="max-w-md">
-      <div className="flex items-start gap-3.5 border-b border-white/[0.06] px-6 py-5">
+      <div className="flex items-start gap-3.5 border-b border-c-fg/[0.06] px-6 py-5">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-c-lime)]/10">
           <Share2 className="h-4.5 w-4.5 text-[var(--color-c-lime)]" />
         </span>
@@ -67,7 +67,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
           type="button"
           aria-label="Close"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] hover:bg-white/10 hover:text-[var(--color-c-text)]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-c-dim)] hover:bg-c-fg/10 hover:text-[var(--color-c-text)]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -86,7 +86,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
               aria-checked={state.isPublic}
               disabled={busy}
               onClick={() => toggle(!state.isPublic)}
-              className="flex w-full items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 text-left transition-colors hover:border-white/15 disabled:opacity-70"
+              className="flex w-full items-center gap-3 rounded-2xl border border-c-fg/[0.08] bg-c-fg/[0.02] p-4 text-left transition-colors hover:border-c-fg/15 disabled:opacity-70"
             >
               {state.isPublic ? <Globe2 className="h-5 w-5 shrink-0 text-[var(--color-c-lime)]" /> : <Lock className="h-5 w-5 shrink-0 text-[var(--color-c-dim)]" />}
               <span className="min-w-0 flex-1">
@@ -95,7 +95,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
                   {state.isPublic ? "Anyone with the link can view this report." : "Turn on to get a link you can share."}
                 </span>
               </span>
-              <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${state.isPublic ? "bg-[var(--color-c-lime)]" : "bg-white/15"}`}>
+              <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${state.isPublic ? "bg-[var(--color-c-lime)]" : "bg-c-fg/15"}`}>
                 {busy ? (
                   <Loader2 className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 animate-spin text-black" />
                 ) : (
@@ -112,7 +112,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
                     value={url}
                     onFocus={(e) => e.currentTarget.select()}
                     aria-label="Share link"
-                    className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 font-mono text-[11px] text-[var(--color-c-text-4)] outline-none focus:border-[var(--color-c-lime)]/50"
+                    className="min-w-0 flex-1 rounded-xl border border-c-fg/10 bg-c-shade/30 px-3 py-2.5 font-mono text-[11px] text-[var(--color-c-text-4)] outline-none focus:border-[var(--color-c-lime)]/50"
                   />
                   <button
                     type="button"
@@ -125,7 +125,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
                         /* the field is selectable as a fallback */
                       }
                     }}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--color-c-lime)] px-3.5 text-[12px] font-bold text-black"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--color-c-lime)] px-3.5 text-[12px] font-bold text-[var(--color-c-on-accent)]"
                   >
                     {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                     {copied ? "Copied" : "Copy"}
@@ -138,7 +138,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
                       href={t.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-lg border border-white/10 px-3 py-1.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)]"
+                      className="rounded-lg border border-c-fg/10 px-3 py-1.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
                     >
                       {t.label}
                     </a>
@@ -155,7 +155,7 @@ export function ShareModal({ id, role, score, onClose }: { id: string; role: str
               </div>
             )}
 
-            <p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-3 text-[11px] leading-relaxed text-[var(--color-c-muted)]">
+            <p className="rounded-xl border border-c-fg/[0.06] bg-c-fg/[0.02] px-3.5 py-3 text-[11px] leading-relaxed text-[var(--color-c-muted)]">
               The public page shows your name, the role, your score, the debrief, and every question with your answer, feedback and the model answer.
               Your email and resume are never shown. Turn the link off any time and it stops working.
             </p>

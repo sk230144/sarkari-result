@@ -65,15 +65,15 @@ function LetterMock() {
         }}
       />
 
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b0d0b]/95 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]">
+      <div className="relative overflow-hidden rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h0b0d0b)]/95 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]">
         {/* Window chrome */}
-        <div className="flex items-center gap-3 border-b border-white/[0.05] px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-c-fg/[0.05] px-4 py-3">
           <span className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/70" />
           </span>
-          <span className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-[var(--color-c-text-4)]">
+          <span className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-c-fg/[0.06] bg-c-fg/[0.03] px-3 py-1 text-[11px] font-medium text-[var(--color-c-text-4)]">
             <Sparkles className="h-3 w-3 text-[var(--color-c-lime)]" />
             Job Alert 24 Cover Letter Engine
           </span>
@@ -81,7 +81,7 @@ function LetterMock() {
         </div>
 
         <div className="p-5 sm:p-8">
-          <div className="overflow-hidden rounded-xl border border-[var(--color-c-lime)]/25 bg-[#0e110d]">
+          <div className="overflow-hidden rounded-xl border border-[var(--color-c-lime)]/25 bg-[var(--color-c-h0e110d)]">
             <div className="flex items-center justify-between gap-3 border-b border-[var(--color-c-lime)]/15 bg-[var(--color-c-lime)]/[0.05] px-4 py-2.5">
               <span className="flex items-center gap-2 text-[12px] font-semibold text-[var(--color-c-lime)]">
                 <Sparkles className={`h-3.5 w-3.5 ${done ? "" : "animate-pulse"}`} />
@@ -89,7 +89,7 @@ function LetterMock() {
               </span>
               <span
                 key={i}
-                className="line-in truncate rounded-md bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] text-[var(--color-c-text-4)]"
+                className="line-in truncate rounded-md bg-c-fg/[0.05] px-2 py-0.5 font-mono text-[10px] text-[var(--color-c-text-4)]"
               >
                 {d.role}
               </span>
@@ -114,11 +114,11 @@ function LetterMock() {
             </p>
 
             {/* Match score fills once the letter lands */}
-            <div className="flex items-center gap-3 border-t border-white/[0.05] px-4 py-3">
+            <div className="flex items-center gap-3 border-t border-c-fg/[0.05] px-4 py-3">
               <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--color-c-dim)]">
                 JD match
               </span>
-              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-c-fg/[0.06]">
                 <span
                   className="block h-full rounded-full bg-[var(--color-c-lime)] transition-[width] duration-1000 ease-out"
                   style={{ width: done ? `${d.score}%` : "0%" }}
@@ -159,7 +159,7 @@ function Badge({
   sub: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0d0f0d]/95 py-3 pl-3 pr-5 shadow-2xl backdrop-blur">
+    <div className="flex items-center gap-3 rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h0d0f0d)]/95 py-3 pl-3 pr-5 shadow-2xl backdrop-blur">
       <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/20 bg-[var(--color-c-lime)]/10">
         <Icon className="h-[18px] w-[18px] text-[var(--color-c-lime)]" />
       </span>

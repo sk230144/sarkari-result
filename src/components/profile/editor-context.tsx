@@ -104,8 +104,8 @@ export function ProfileEditorProvider({
           role="status"
           className={`cl-fade fixed bottom-5 left-1/2 z-[80] -translate-x-1/2 rounded-xl border px-4 py-2.5 text-[12px] font-semibold shadow-2xl ${
             toastState.kind === "ok"
-              ? "border-[var(--color-c-lime)]/40 bg-[#16210f] text-[var(--color-c-lime)]"
-              : "border-red-500/40 bg-[#2d1416] text-red-300"
+              ? "border-[var(--color-c-lime)]/40 bg-[var(--color-c-h16210f)] text-[var(--color-c-lime)]"
+              : "border-red-500/40 bg-[var(--color-c-h2d1416)] text-red-300"
           }`}
         >
           {toastState.text}

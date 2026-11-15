@@ -4,8 +4,10 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./theme-provider";
 
 /**
- * Sun/moon switch. The icon shows the theme you'd get by clicking, which is
- * the convention readers expect from a control labelled "switch to …".
+ * Dark/light switch for the top bar. The knob position and icon come from CSS
+ * keyed on <html data-theme> (see .theme-toggle in globals.css), which the
+ * pre-paint script has already set, so the switch is right on first paint
+ * instead of sliding over once React has caught up.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, toggle } = useTheme();
@@ -19,19 +21,14 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-checked={theme === "light"}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className={`relative flex h-8 w-14 shrink-0 items-center rounded-full border border-[var(--color-c-border)] bg-[var(--color-c-surface-1)] px-1 transition-colors hover:border-[var(--color-c-border-strong)] ${className}`}
+      className={`theme-toggle relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-c-border)] bg-[var(--color-c-surface-1)] transition-colors hover:border-[var(--color-c-border-strong)] sm:w-14 sm:justify-start sm:px-1 ${className}`}
     >
-      {/* Sliding knob */}
-      <span
-        className={`flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-black transition-transform duration-200 ${
-          theme === "light" ? "translate-x-6" : "translate-x-0"
-        }`}
-      >
-        {theme === "dark" ? (
-          <Moon className="h-3.5 w-3.5" />
-        ) : (
-          <Sun className="h-3.5 w-3.5" />
-        )}
+      {/* Faint icons on the track show both choices (wider screens; phones get a round button). */}
+      <Moon aria-hidden className="pointer-events-none absolute left-2 hidden h-3 w-3 text-[var(--color-c-dim)] sm:block" />
+      <Sun aria-hidden className="pointer-events-none absolute right-2 hidden h-3 w-3 text-[var(--color-c-dim)] sm:block" />
+      <span className="theme-toggle-knob relative flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)] shadow-sm">
+        <Moon className="theme-toggle-dark h-3.5 w-3.5" />
+        <Sun className="theme-toggle-light h-3.5 w-3.5" />
       </span>
     </button>
   );

@@ -35,7 +35,7 @@ export function LivePreview() {
           <ul className="mt-6 space-y-3">
             {POINTS.map(({ icon: Icon, tint, text }) => (
               <li key={text} className="flex items-center gap-2.5">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-c-fg/10 bg-c-fg/[0.04]">
                   <Icon className={`h-3.5 w-3.5 ${tint}`} />
                 </span>
                 <span className="text-[12px] text-[var(--color-c-text-4)]">{text}</span>

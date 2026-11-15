@@ -232,7 +232,7 @@ export function SystemDesign() {
 
               {/* Top row */}
               <div className="relative mb-3 flex items-start justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-2 py-0.5 text-[10px] font-bold text-white/85">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-c-shade/25 px-2 py-0.5 text-[10px] font-bold text-c-fg/85">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-c-blue)]" />
                   {q.level}
                 </span>
@@ -245,7 +245,7 @@ export function SystemDesign() {
                   className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border transition-colors ${
                     isDone
                       ? "border-[var(--color-c-accent)] bg-[var(--color-c-accent)] text-[var(--color-c-green-dim)]"
-                      : "border-white/25 text-transparent hover:border-white/60"
+                      : "border-c-fg/25 text-transparent hover:border-c-fg/60"
                   }`}
                 >
                   <Check className="h-3 w-3" strokeWidth={3} />
@@ -254,7 +254,7 @@ export function SystemDesign() {
 
               <h2
                 className={`relative mb-1.5 text-[15px] font-bold leading-snug ${t.title} ${
-                  isDone ? "line-through decoration-white/30" : ""
+                  isDone ? "line-through decoration-c-fg/30" : ""
                 }`}
               >
                 {q.title}
@@ -312,7 +312,7 @@ export function SystemDesign() {
                     {q.concepts.map((c) => (
                       <span
                         key={c}
-                        className="rounded bg-black/25 px-1.5 py-0.5 text-[10px] font-medium text-white/70"
+                        className="rounded bg-c-shade/25 px-1.5 py-0.5 text-[10px] font-medium text-c-fg/70"
                       >
                         {c}
                       </span>
@@ -322,7 +322,7 @@ export function SystemDesign() {
               )}
 
               {notes[q.slug] && (
-                <p className="relative mb-2 rounded-md bg-black/25 p-2 text-[10px] italic leading-relaxed text-white/70">
+                <p className="relative mb-2 rounded-md bg-c-shade/25 p-2 text-[10px] italic leading-relaxed text-c-fg/70">
                   {notes[q.slug]}
                 </p>
               )}
@@ -355,7 +355,7 @@ export function SystemDesign() {
                   <button
                     type="button"
                     onClick={() => openNote(q.slug)}
-                    className="inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-md border border-white/15 px-1.5 text-[10px] font-medium text-white/60 transition-colors hover:border-white/40 hover:text-[var(--color-c-text)]"
+                    className="inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-md border border-c-fg/15 px-1.5 text-[10px] font-medium text-c-fg/60 transition-colors hover:border-c-fg/40 hover:text-[var(--color-c-text)]"
                   >
                     <StickyNote className="h-3 w-3" />
                     {notes[q.slug] ? "Edit note" : "Add note"}

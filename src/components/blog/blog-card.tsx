@@ -15,7 +15,7 @@ export function BlogCardView({ post }: { post: Card }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex h-full flex-col rounded-[22px] border border-white/[0.07] bg-[#171a15] p-2.5 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.9)] transition-all duration-300 hover:-translate-y-1 hover:border-white/15"
+      className="group flex h-full flex-col rounded-[22px] border border-c-fg/[0.07] bg-[var(--color-c-h171a15)] p-2.5 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.9)] transition-all duration-300 hover:-translate-y-1 hover:border-c-fg/15"
     >
       <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
         {post.coverUrl ? (
@@ -27,8 +27,8 @@ export function BlogCardView({ post }: { post: Card }) {
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-[#2a2238] to-[#161419]">
-            <BookOpen className="h-8 w-8 text-white/30" />
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-[var(--color-c-h2a2238)] to-[var(--color-c-h161419)]">
+            <BookOpen className="h-8 w-8 text-c-fg/30" />
           </div>
         )}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent" />
@@ -48,7 +48,7 @@ export function BlogCardView({ post }: { post: Card }) {
           <span className="truncate">{post.authorName}</span>
         </p>
         <div className="mt-auto pt-4">
-          <div className="grid grid-cols-2 divide-x divide-white/[0.07] rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5">
+          <div className="grid grid-cols-2 divide-x divide-c-fg/[0.07] rounded-xl border border-c-fg/[0.06] bg-c-fg/[0.02] px-3.5 py-2.5">
             <div>
               <p className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--color-c-dim)]">Published</p>
               <p className="mt-0.5 text-[13px] font-bold text-[var(--color-c-text)]">{fmtDate(post.publishedAt)}</p>

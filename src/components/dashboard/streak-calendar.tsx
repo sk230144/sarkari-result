@@ -161,7 +161,7 @@ export function StreakCalendar({
             <span
               key={day}
               {...hoverProps}
-              className={`cursor-default rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-white/20 ${future ? "text-[var(--color-c-muted)]/50" : "text-[var(--color-c-muted)]"}`}
+              className={`cursor-default rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-c-fg/20 ${future ? "text-[var(--color-c-muted)]/50" : "text-[var(--color-c-muted)]"}`}
             >
               {day}
             </span>
@@ -184,7 +184,7 @@ export function StreakCalendar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
-            className="rounded-xl border border-white/10 bg-[#1b1f19]/95 p-3.5 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.85)] backdrop-blur"
+            className="rounded-xl border border-c-fg/10 bg-[var(--color-c-h1b1f19)]/95 p-3.5 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.85)] backdrop-blur"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-[12px] font-bold text-[var(--color-c-text)]">
@@ -203,7 +203,7 @@ export function StreakCalendar({
                   <span className="text-[16px] font-extrabold text-[var(--color-c-text)]">{tipDetail.total}</span>{" "}
                   {tipDetail.total === 1 ? "activity" : "activities"}
                 </p>
-                <ul className="mt-2.5 space-y-2 border-t border-white/[0.07] pt-2.5">
+                <ul className="mt-2.5 space-y-2 border-t border-c-fg/[0.07] pt-2.5">
                   {KINDS.filter((x) => tipDetail.kinds[x.k]).map(({ k, icon: Icon, one, many }) => {
                     const n = tipDetail.kinds[k]!;
                     const notes = tipDetail.notes.filter((x) => x.k === k);

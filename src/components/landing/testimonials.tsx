@@ -115,7 +115,7 @@ export function Testimonials() {
             <Reveal3D key={t.name} className="h-full" delay={i * 0.1}>
               <Tilt className="h-full rounded-2xl" max={12}>
                 <div
-                  className={`flex h-full min-h-[380px] flex-col justify-between rounded-2xl p-6 shadow-xl transition-transform duration-300 hover:-translate-y-2 ${s.card}`}
+                  className={`flex h-full flex-col justify-between gap-8 sm:min-h-[380px] rounded-2xl p-6 shadow-xl transition-transform duration-300 hover:-translate-y-2 ${s.card}`}
                 >
                   <div>
                     <span

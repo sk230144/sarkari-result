@@ -385,7 +385,7 @@ export default async function AdminPage() {
                   <div className="flex min-w-0 items-center gap-2.5">
                     {(() => {
                       const avatar = (
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-[13px] font-bold text-black">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-[13px] font-bold text-[var(--color-c-on-accent)]">
                           {(u.fullName ?? u.email).charAt(0).toUpperCase()}
                         </span>
                       );
@@ -402,7 +402,7 @@ export default async function AdminPage() {
                       <p className="truncate text-[13px] font-bold text-[var(--color-c-text)]">
                         {u.fullName ?? u.email.split("@")[0]}
                         {proUntil.has(u.id) && (
-                          <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-1.5 py-px align-middle text-[9px] font-bold text-black">
+                          <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-1.5 py-px align-middle text-[9px] font-bold text-[var(--color-c-on-accent)]">
                             PRO+ until {new Date(proUntil.get(u.id)!).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                           </span>
                         )}

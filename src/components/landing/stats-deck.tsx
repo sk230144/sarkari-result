@@ -29,7 +29,7 @@ export function StatsDeck() {
       <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
         {/* Card 1 — Jobs listed */}
         <Card i={0}>
-          <div className="flex h-full min-h-[460px] flex-col justify-between rounded-[28px] bg-[var(--color-c-pink-soft)] p-7 text-black shadow-xl transition-transform duration-300 hover:rotate-0 lg:-rotate-2">
+          <div className="flex h-full flex-col justify-between gap-8 md:min-h-[460px] rounded-[28px] bg-[var(--color-c-pink-soft)] p-7 text-black shadow-xl transition-transform duration-300 hover:rotate-0 lg:-rotate-2">
             <div>
               <h3 className="mb-1 text-4xl font-extrabold tracking-tight">
                 <CountUp value="50,000+" />
@@ -41,7 +41,7 @@ export function StatsDeck() {
               <FlipGroup className="flex flex-wrap gap-1.5">
                 {ROLE_TAGS.map((tag) => (
                   <FlipItem key={tag}>
-                    <span className="block rounded-full bg-black px-3 py-1 text-[11px] font-semibold text-[var(--color-c-text)]">
+                    <span className="block rounded-full bg-black px-3 py-1 text-[11px] font-semibold text-[#f9f9f6]">
                       {tag}
                     </span>
                   </FlipItem>
@@ -65,7 +65,7 @@ export function StatsDeck() {
 
         {/* Card 2 — Developers */}
         <Card i={1}>
-          <div className="flex h-full min-h-[460px] flex-col justify-between rounded-[28px] border border-[var(--color-c-forest-17)] bg-[var(--color-c-forest)] p-7 text-[var(--color-c-text)] shadow-xl transition-transform duration-300 hover:rotate-0 lg:rotate-1">
+          <div className="flex h-full flex-col justify-between gap-8 md:min-h-[460px] rounded-[28px] border border-[var(--color-c-forest-17)] bg-[var(--color-c-forest)] p-7 text-[var(--color-c-text)] shadow-xl transition-transform duration-300 hover:rotate-0 lg:rotate-1">
             <div>
               <h3 className="mb-1 text-4xl font-extrabold tracking-tight">
                 <CountUp value="100K+" />
@@ -92,7 +92,7 @@ export function StatsDeck() {
 
         {/* Card 3 — Countries */}
         <Card i={2}>
-          <div className="flex h-full min-h-[460px] flex-col justify-between rounded-[28px] border border-[var(--color-c-neutral-5)] bg-[var(--color-c-surface-8b)] p-7 text-[var(--color-c-text)] shadow-xl transition-transform duration-300 hover:rotate-0 lg:-rotate-1">
+          <div className="flex h-full flex-col justify-between gap-8 md:min-h-[460px] rounded-[28px] border border-[var(--color-c-neutral-5)] bg-[var(--color-c-surface-8b)] p-7 text-[var(--color-c-text)] shadow-xl transition-transform duration-300 hover:rotate-0 lg:-rotate-1">
             <div>
               <h3 className="mb-1 text-4xl font-extrabold tracking-tight">
                 <CountUp value="150+" />
@@ -126,7 +126,7 @@ export function StatsDeck() {
 
         {/* Card 4 — Companies */}
         <Card i={3}>
-          <div className="flex h-full min-h-[460px] flex-col justify-between rounded-[28px] bg-[var(--color-c-text-5)] p-7 text-[var(--color-c-surface-8)] shadow-xl transition-transform duration-300 hover:rotate-0 lg:rotate-2">
+          <div className="flex h-full flex-col justify-between gap-8 md:min-h-[460px] rounded-[28px] bg-[var(--color-c-text-5)] p-7 text-[var(--color-c-surface-8)] shadow-xl transition-transform duration-300 hover:rotate-0 lg:rotate-2">
             <div>
               <h3 className="mb-1 text-4xl font-extrabold tracking-tight">
                 <CountUp value="27,000+" />

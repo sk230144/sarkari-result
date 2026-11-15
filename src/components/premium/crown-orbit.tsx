@@ -10,11 +10,11 @@ export function CrownOrbit({ size, children, title = "PRO+ member" }: { size: nu
   const crown = Math.max(12, Math.round(size * 0.42));
   return (
     <span className="relative inline-flex shrink-0 rounded-full" title={title}>
-      <span aria-hidden className="pointer-events-none absolute -inset-[3px] rounded-full ring-2 ring-[#a3e635]/80 shadow-[0_0_12px_rgba(163,230,53,0.45)]" />
+      <span aria-hidden className="pointer-events-none absolute -inset-[3px] rounded-full ring-2 ring-[var(--color-c-lime)]/80 shadow-[0_0_12px_rgba(163,230,53,0.45)]" />
       {children}
       <span aria-hidden className="pointer-events-none absolute -inset-[3px] animate-[spin_5s_linear_infinite] motion-reduce:animate-none">
         <span
-          className="absolute left-1/2 top-0 flex -translate-x-1/2 -translate-y-1/2 animate-[spin_5s_linear_infinite_reverse] items-center justify-center rounded-full bg-[#a3e635] shadow-[0_0_8px_rgba(163,230,53,0.8)] motion-reduce:animate-none"
+          className="absolute left-1/2 top-0 flex -translate-x-1/2 -translate-y-1/2 animate-[spin_5s_linear_infinite_reverse] items-center justify-center rounded-full bg-[var(--color-c-lime)] shadow-[0_0_8px_rgba(163,230,53,0.8)] motion-reduce:animate-none"
           style={{ width: crown, height: crown }}
         >
           <Crown className="text-black" style={{ width: crown * 0.64, height: crown * 0.64 }} strokeWidth={2.6} />

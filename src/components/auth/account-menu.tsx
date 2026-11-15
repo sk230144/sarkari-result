@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { User, LogOut, FileText, Loader2, Shield, Crown } from "lucide-react";
+import { User, LogOut, FileText, Loader2, Shield, Crown, MonitorPlay, Receipt } from "lucide-react";
 import { useAuth } from "./auth-provider";
 import { isAdminEmail } from "@/lib/admin-emails";
 import { CrownOrbit } from "@/components/premium/crown-orbit";
+import { INTERVIEW_HISTORY_PATH } from "@/components/header/interview-history-button";
 
 type Premium = { isPremium: boolean; premiumUntil: string | null };
 let premiumCache: { uid: string; at: number; p: Promise<Premium | null> } | null = null;
@@ -112,7 +113,7 @@ export function AccountMenu() {
             aria-haspopup="menu"
             aria-expanded={open}
             aria-label={premium?.isPremium ? "Account menu (PRO+ member)" : "Account menu"}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-[13px] font-bold text-black transition-transform hover:scale-105"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-c-lime)] text-[13px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:scale-105"
           >
             {initial}
           </button>
@@ -133,7 +134,7 @@ export function AccountMenu() {
               {user.email}
             </p>
             {premium?.isPremium && (
-              <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 text-[10px] font-bold text-black">
+              <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-c-on-accent)]">
                 <Crown className="h-3 w-3" /> PRO+ until{" "}
                 {new Date(premium.premiumUntil!).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
               </p>
@@ -158,6 +159,26 @@ export function AccountMenu() {
           >
             <FileText className="h-3.5 w-3.5" />
             Profile &amp; resume
+          </Link>
+
+          {/* Phones: the top bar has no room for these two icons, so they live here. */}
+          <Link
+            href={INTERVIEW_HISTORY_PATH}
+            onClick={() => setOpen(false)}
+            role="menuitem"
+            className="flex items-center gap-2.5 px-3 py-2.5 text-[12px] text-[var(--color-c-text-4)] transition-colors hover:bg-[var(--color-c-surface-2)] hover:text-[var(--color-c-text)] sm:hidden"
+          >
+            <MonitorPlay className="h-3.5 w-3.5" />
+            Interview history
+          </Link>
+          <Link
+            href="/payments"
+            onClick={() => setOpen(false)}
+            role="menuitem"
+            className="flex items-center gap-2.5 px-3 py-2.5 text-[12px] text-[var(--color-c-text-4)] transition-colors hover:bg-[var(--color-c-surface-2)] hover:text-[var(--color-c-text)] sm:hidden"
+          >
+            <Receipt className="h-3.5 w-3.5" />
+            Payments &amp; invoices
           </Link>
 
           {isAdminUser && (

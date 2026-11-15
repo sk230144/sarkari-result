@@ -28,6 +28,7 @@ import { GithubHeatmap } from "@/components/profile/github-heatmap";
 import { ProjectArt } from "@/components/profile/project-art";
 import { PublicActions, ViewBeacon } from "@/components/profile/public-actions";
 import { Logo } from "@/components/ui/logo";
+import { ThemeLock } from "@/components/theme/theme-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -317,6 +318,8 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
           : undefined
       }
     >
+      {/* The owner's Midnight/Daylight choice applies to every visitor. */}
+      <ThemeLock theme={light ? "light" : "dark"} />
       {isPublic && !isOwner && <ViewBeacon slug={p.slug} />}
       <div className="mx-auto w-full max-w-6xl px-3 py-4 sm:px-5 sm:py-6 lg:px-8">
         {!isPublic && (

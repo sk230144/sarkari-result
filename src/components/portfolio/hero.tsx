@@ -17,7 +17,7 @@ function MiniProfile({
   accent: string;
 }) {
   return (
-    <div className="relative z-20 w-[190px] cursor-default select-none rounded-2xl border border-white/10 bg-[var(--color-c-surface-10)]/95 p-3 shadow-2xl backdrop-blur-sm">
+    <div className="relative z-20 w-[190px] cursor-default select-none rounded-2xl border border-c-fg/10 bg-[var(--color-c-surface-10)]/95 p-3 shadow-2xl backdrop-blur-sm">
       <div className="mb-2 flex items-center gap-2">
         <div
           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-black ${accent}`}
@@ -33,7 +33,7 @@ function MiniProfile({
         {tags.map((t) => (
           <span
             key={t}
-            className="rounded-md bg-white/[0.07] px-1.5 py-0.5 text-[9px] font-medium text-[var(--color-c-text-4)]"
+            className="rounded-md bg-c-fg/[0.07] px-1.5 py-0.5 text-[9px] font-medium text-[var(--color-c-text-4)]"
           >
             {t}
           </span>
@@ -62,7 +62,7 @@ export function PortfolioHero() {
       <div className="relative mx-auto max-w-5xl">
         {/* Display headline */}
         <div className="relative text-center">
-          <h1 className="select-none font-extrabold uppercase leading-[0.85] tracking-tight">
+          <h1 className="select-none font-extrabold uppercase leading-[0.95] tracking-tight sm:leading-[0.85]">
             <span className="block text-[clamp(2.75rem,9vw,6.5rem)] text-[var(--color-c-lime)]">
               Resume
             </span>

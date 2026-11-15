@@ -98,7 +98,7 @@ export function JobCard({ job }: { job: Job }) {
           href={job.apply_url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[11px] font-bold text-black transition-colors hover:bg-[var(--color-c-lime-4)]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-c-on-accent)] transition-colors hover:bg-[var(--color-c-lime-4)]"
         >
           Apply
           <ExternalLink className="h-3 w-3" />

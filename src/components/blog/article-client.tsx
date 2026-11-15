@@ -54,11 +54,11 @@ export function TableOfContents({ items }: { items: { id: string; text: string }
   }, [items]);
   if (!items.length) return null;
   return (
-    <nav aria-label="On this page" className="rounded-2xl border border-white/[0.07] bg-[#141713] p-4">
+    <nav aria-label="On this page" className="rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)] p-4">
       <p className="mb-3 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-c-dim)]">
         <ListTree className="h-3.5 w-3.5" /> On this page
       </p>
-      <ol className="space-y-0.5 border-l border-white/[0.07]">
+      <ol className="space-y-0.5 border-l border-c-fg/[0.07]">
         {items.map((i) => (
           <li key={i.id}>
             <a
@@ -98,7 +98,7 @@ export function ShareButtons({ title }: { title: string }) {
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg border border-white/10 px-3 py-1.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)]"
+          className="rounded-lg border border-c-fg/10 px-3 py-1.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
         >
           {l.label}
         </a>
@@ -114,7 +114,7 @@ export function ShareButtons({ title }: { title: string }) {
             /* ignore */
           }
         }}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)]"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-c-fg/10 px-3 py-1.5 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
       >
         {copied ? <Check className="h-3.5 w-3.5 text-[var(--color-c-lime)]" /> : <Link2 className="h-3.5 w-3.5" />}
         {copied ? "Copied" : "Copy link"}
@@ -140,7 +140,7 @@ export function AdminPostActions({ id }: { id: string }) {
     } else setError("Couldn't delete the post.");
   }
   return (
-    <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-[#141713] px-4 py-2.5">
+    <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h141713)] px-4 py-2.5">
       <span className="mr-auto inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-c-lime)]">
         <ShieldCheck className="h-3.5 w-3.5" /> Admin
       </span>
@@ -157,7 +157,7 @@ export function AdminPostActions({ id }: { id: string }) {
         </>
       ) : (
         <>
-          <Link href={`/blog/edit/${id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-black">
+          <Link href={`/blog/edit/${id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-[var(--color-c-on-accent)]">
             <PenLine className="h-3.5 w-3.5" /> Edit
           </Link>
           <button type="button" onClick={() => setConfirm(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 px-3 py-1.5 text-[12px] font-semibold text-red-300 hover:bg-red-500/10">

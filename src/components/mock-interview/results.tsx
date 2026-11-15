@@ -110,7 +110,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
           <button
             type="button"
             onClick={() => setSharing(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#131612] px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text)] transition-colors hover:border-[var(--color-c-lime)]/40 hover:text-[var(--color-c-lime)]"
+            className="inline-flex items-center gap-2 rounded-xl border border-c-fg/10 bg-[var(--color-c-h131612)] px-4 py-2.5 text-[13px] font-bold text-[var(--color-c-text)] transition-colors hover:border-[var(--color-c-lime)]/40 hover:text-[var(--color-c-lime)]"
           >
             <Share2 className="h-4 w-4" /> Share result
           </button>
@@ -124,7 +124,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
           initial={reduce ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.05 }}
-          className="relative flex flex-col items-center overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-b from-[#181c16] to-[#121510] p-7"
+          className="relative flex flex-col items-center overflow-hidden rounded-3xl border border-c-fg/[0.07] bg-gradient-to-b from-[var(--color-c-h181c16)] to-[var(--color-c-h121510)] p-7"
         >
           <div aria-hidden className="pointer-events-none absolute -top-20 h-48 w-48 rounded-full" style={{ background: "radial-gradient(circle, rgba(163,230,53,0.14) 0%, transparent 70%)" }} />
           <div className="relative h-36 w-36">
@@ -157,7 +157,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
           <div className="mt-5 flex w-full flex-col gap-2">
             <Link
               href="/mock-interview#generate"
-              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-3 text-[13px] font-bold text-black transition-transform hover:-translate-y-0.5"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--color-c-lime)] px-4 py-3 text-[13px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5"
             >
               <RotateCcw className="h-4 w-4" />
               {shared ? "Try a free mock interview" : "New mock interview"}
@@ -169,7 +169,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
             ) : (
               <Link
                 href="/mock-interview/history"
-                className="flex items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)]"
+                className="flex items-center justify-center gap-2 rounded-xl border border-c-fg/10 px-4 py-3 text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)]"
               >
                 All sessions <ArrowRight className="h-4 w-4" />
               </Link>
@@ -181,7 +181,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.12 }}
-          className="rounded-3xl border border-white/[0.07] bg-[#131612] p-6 sm:p-7"
+          className="rounded-3xl border border-c-fg/[0.07] bg-[var(--color-c-h131612)] p-6 sm:p-7"
         >
           <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--color-c-lime)]">
             <Sparkles className="h-3.5 w-3.5" /> Overall feedback
@@ -199,7 +199,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
                       {d.label}
                       <span className={`ml-auto font-mono text-[12px] font-bold ${dt.text}`}>{d.value}</span>
                     </p>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-c-fg/[0.06]">
                       <motion.div
                         className={`h-full rounded-full ${dt.bg}`}
                         initial={{ width: 0 }}
@@ -213,7 +213,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
             </div>
           )}
 
-          <div className="mt-6 grid gap-4 border-t border-white/[0.06] pt-6 md:grid-cols-2">
+          <div className="mt-6 grid gap-4 border-t border-c-fg/[0.06] pt-6 md:grid-cols-2">
             <ListBlock title="What went well" icon={CheckCircle2} tone="text-[var(--color-c-lime)]" items={iv.summary?.strengths ?? []} empty="Answer more questions to surface strengths." />
             <ListBlock title="Work on next" icon={TrendingUp} tone="text-amber-300" items={iv.summary?.improvements ?? []} empty="Nothing major. Keep practising at a harder level." />
           </div>
@@ -226,7 +226,7 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
           <h2 className="text-[20px] font-extrabold tracking-[-0.03em] text-[var(--color-c-text)]">Question by question</h2>
           <p className="mt-0.5 text-[12px] text-[var(--color-c-muted)]">Your answer, the score, what to fix and a model answer for every question.</p>
         </div>
-        <div className="flex rounded-xl border border-white/[0.07] bg-[#131612] p-1">
+        <div className="flex rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h131612)] p-1">
           {(
             [
               ["all", "All"],
@@ -261,13 +261,13 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, ease: EASE, delay: Math.min(i, 6) * 0.04 }}
-              className={`overflow-hidden rounded-2xl border transition-colors ${isOpen ? "border-white/15 bg-[#151914]" : "border-white/[0.06] bg-[#121510] hover:border-white/12"}`}
+              className={`overflow-hidden rounded-2xl border transition-colors ${isOpen ? "border-c-fg/15 bg-[var(--color-c-h151914)]" : "border-c-fg/[0.06] bg-[var(--color-c-h121510)] hover:border-c-fg/12"}`}
             >
               <button type="button" onClick={() => setOpen(isOpen ? null : q.id)} aria-expanded={isOpen} className="flex w-full items-center gap-4 px-4 py-4 text-left sm:px-5">
                 <span className="w-7 shrink-0 font-mono text-[12px] font-bold text-[var(--color-c-dim)]">{String(idx).padStart(2, "0")}</span>
                 <span className="min-w-0 flex-1">
                   <span className="mb-1 flex flex-wrap items-center gap-2">
-                    <span className="rounded-md border border-white/10 px-1.5 py-px font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">{KIND_LABEL[q.kind]}</span>
+                    <span className="rounded-md border border-c-fg/10 px-1.5 py-px font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">{KIND_LABEL[q.kind]}</span>
                     {r?.verdict && <span className={`text-[11px] font-semibold ${st.text}`}>{r.verdict}</span>}
                   </span>
                   <span className="line-clamp-2 block text-[14px] font-semibold leading-snug text-[var(--color-c-text)]">{q.coding?.title ?? q.text}</span>
@@ -287,14 +287,14 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.35, ease: EASE }}
                   >
-                    <div className="space-y-4 border-t border-white/[0.06] px-4 pb-5 pt-4 sm:px-5">
+                    <div className="space-y-4 border-t border-c-fg/[0.06] px-4 pb-5 pt-4 sm:px-5">
                       {q.kind === "coding" && q.coding && <p className="text-[13px] leading-relaxed text-[var(--color-c-text-4)]">{q.coding.prompt}</p>}
 
                       <div>
                         <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-c-dim)]">{shared ? "Answer" : "Your submission"}</p>
                         {q.kind === "coding" && a?.code?.trim() ? (
-                          <div className="overflow-hidden rounded-xl border border-white/[0.07] bg-[#0b0d0a]">
-                            <p className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-1.5 font-mono text-[10px] text-[var(--color-c-dim)]">
+                          <div className="overflow-hidden rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h0b0d0a)]">
+                            <p className="flex items-center gap-2 border-b border-c-fg/[0.06] px-3 py-1.5 font-mono text-[10px] text-[var(--color-c-dim)]">
                               <Code2 className="h-3 w-3" />
                               {CODE_LANGUAGES.find((l) => l.key === a.language)?.label ?? "Code"}
                               {a.tests && (
@@ -303,13 +303,13 @@ export function InterviewResults({ iv, shared }: { iv: Interview; shared?: Share
                                 </span>
                               )}
                             </p>
-                            <pre className="max-h-72 overflow-auto p-3 font-mono text-[12px] leading-5 text-[#e6f0da]">{a.code}</pre>
+                            <pre className="max-h-72 overflow-auto p-3 font-mono text-[12px] leading-5 text-[var(--color-c-he6f0da)]">{a.code}</pre>
                           </div>
                         ) : null}
                         {a?.text?.trim() ? (
-                          <p className="mt-2 whitespace-pre-wrap rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-[13px] leading-relaxed text-[var(--color-c-text-4)]">{a.text}</p>
+                          <p className="mt-2 whitespace-pre-wrap rounded-xl border border-c-fg/[0.06] bg-c-fg/[0.02] px-4 py-3 text-[13px] leading-relaxed text-[var(--color-c-text-4)]">{a.text}</p>
                         ) : !(q.kind === "coding" && a?.code?.trim()) ? (
-                          <p className="rounded-xl border border-dashed border-white/10 px-4 py-3 text-[12px] italic text-[var(--color-c-dim)]">{shared ? "Skipped." : "You skipped this question."}</p>
+                          <p className="rounded-xl border border-dashed border-c-fg/10 px-4 py-3 text-[12px] italic text-[var(--color-c-dim)]">{shared ? "Skipped." : "You skipped this question."}</p>
                         ) : null}
                       </div>
 

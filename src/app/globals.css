@@ -402,7 +402,7 @@
   --color-c-dim-4: #5a6270;
   --color-c-lime: #436d0d;
   --color-c-lime-soft: #3f6212;
-  --color-c-lime-2: #3f6212;
+  --color-c-lime-2: #8cf058;
   --color-c-lime-3: #4d7c0f;
   --color-c-lime-4: #4d7c0f;
   --color-c-lime-5: #3f6212;
@@ -434,7 +434,7 @@
   --color-c-violet-4: #6d28d9;
   --color-c-magenta: #a21caf;
   --color-c-pink: #be185d;
-  --color-c-pink-soft: #9d174d;
+  --color-c-pink-soft: #f5c6e8;
   --color-c-pink-bg: #fce7f3;
   --color-c-violet-soft: #6b21a8;
   --color-c-blue-soft: #1e3a8a;
@@ -1454,3 +1454,182 @@ h3 {
 }
 /* Rows inside a clipped list: draw the outline inside the row so the edges aren't cut off. */
 .anchor-hit-inset { outline-offset: -2px; }
+
+/* ===== Newer pages ======================================================
+   Colours the mock interview, cover letter, AI Copilot, blog, pricing and
+   other newer pages used as literal values. Each dark value is exactly the
+   old literal, so dark mode is unchanged; light values are chosen by role:
+   deep wells -> #f1f4ee, cards -> white, raised/chips -> #f4f6f1 and
+   #eaeee6, green tints -> light green tints.
+     c-fg         white overlays/text (bg-c-fg/5, text-c-fg/60): ink in light
+     c-on-accent  text on a solid lime/green button: white in light
+     c-shade      recessed wells inside cards (bg-c-shade/20): light grey-green in light
+     c-popover    glassy dropdown panels
+   ======================================================================== */
+@theme {
+  --color-c-fg: #ffffff;
+  --color-c-on-accent: #000000;
+  --color-c-tint-purple: #c084fc;
+  --color-c-tint-yellow: #facc15;
+  --color-c-tint-emerald: #34d399;
+  --color-c-tint-blue: #60a5fa;
+  --color-c-tint-sky: #38bdf8;
+  --color-c-tint-orange: #fb923c;
+  --color-c-tint-red: #f87171;
+  --color-c-h1c2b1e: #1c2b1e;
+  --color-c-h223525: #223525;
+  --color-c-shade: #000000;
+  --color-c-popover: rgba(0, 0, 0, 0.75);
+  --color-c-h0a0c09: #0a0c09;
+  --color-c-h0b0d0a: #0b0d0a;
+  --color-c-h0b0d0b: #0b0d0b;
+  --color-c-h0d0f0c: #0d0f0c;
+  --color-c-h0d0f0d: #0d0f0d;
+  --color-c-h0e110d: #0e110d;
+  --color-c-h0f110e: #0f110e;
+  --color-c-h11140f: #11140f;
+  --color-c-h111410: #111410;
+  --color-c-h121411: #121411;
+  --color-c-h121510: #121510;
+  --color-c-h131511: #131511;
+  --color-c-h131612: #131612;
+  --color-c-h131711: #131711;
+  --color-c-h141713: #141713;
+  --color-c-h141811: #141811;
+  --color-c-h151814: #151814;
+  --color-c-h151914: #151914;
+  --color-c-h151b12: #151b12;
+  --color-c-h161419: #161419;
+  --color-c-h161915: #161915;
+  --color-c-h161a14: #161a14;
+  --color-c-h16210f: #16210f;
+  --color-c-h171a15: #171a15;
+  --color-c-h171a17: #171a17;
+  --color-c-h172b16: #172b16;
+  --color-c-h181c16: #181c16;
+  --color-c-h191c18: #191c18;
+  --color-c-h1a1d18: #1a1d18;
+  --color-c-h1a1f17: #1a1f17;
+  --color-c-h1a2016: #1a2016;
+  --color-c-h1a2115: #1a2115;
+  --color-c-h1a2414: #1a2414;
+  --color-c-h1b1f18: #1b1f18;
+  --color-c-h1b1f19: #1b1f19;
+  --color-c-h1b2019: #1b2019;
+  --color-c-h1b2613: #1b2613;
+  --color-c-h1c201a: #1c201a;
+  --color-c-h1c2716: #1c2716;
+  --color-c-h1d231b: #1d231b;
+  --color-c-h1d2917: #1d2917;
+  --color-c-h1f3a1c: #1f3a1c;
+  --color-c-h20241d: #20241d;
+  --color-c-h2a2238: #2a2238;
+  --color-c-h2a2e24: #2a2e24;
+  --color-c-h2a3b1c: #2a3b1c;
+  --color-c-h2d1416: #2d1416;
+  --color-c-h5d7a35: #5d7a35;
+  --color-c-hd9dccf: #d9dccf;
+  --color-c-he6edf3: #e6edf3;
+  --color-c-he6f0da: #e6f0da;
+}
+:root[data-theme="light"] {
+  --color-c-fg: #151814;
+  --color-c-on-accent: #ffffff;
+  --color-c-tint-purple: oklch(49.6% 0.265 301.924);
+  --color-c-tint-yellow: oklch(55.4% 0.135 66.442);
+  --color-c-tint-emerald: oklch(50.8% 0.118 165.612);
+  --color-c-tint-blue: oklch(48.8% 0.243 264.376);
+  --color-c-tint-sky: oklch(50% 0.134 242.749);
+  --color-c-tint-orange: oklch(55.3% 0.195 38.402);
+  --color-c-tint-red: oklch(50.5% 0.213 27.518);
+  --color-c-h1c2b1e: #dfe8dc;
+  --color-c-h223525: #d3e0d0;
+  --color-c-shade: #b8c2b3;
+  --color-c-popover: rgba(255, 255, 255, 0.97);
+  --color-c-h0a0c09: #f1f4ee;
+  --color-c-h0b0d0a: #f1f4ee;
+  --color-c-h0b0d0b: #f1f4ee;
+  --color-c-h0d0f0c: #f1f4ee;
+  --color-c-h0d0f0d: #f1f4ee;
+  --color-c-h0e110d: #f1f4ee;
+  --color-c-h0f110e: #f1f4ee;
+  --color-c-h11140f: #ffffff;
+  --color-c-h111410: #ffffff;
+  --color-c-h121411: #ffffff;
+  --color-c-h121510: #ffffff;
+  --color-c-h131511: #ffffff;
+  --color-c-h131612: #ffffff;
+  --color-c-h131711: #ffffff;
+  --color-c-h141713: #ffffff;
+  --color-c-h141811: #ffffff;
+  --color-c-h151814: #ffffff;
+  --color-c-h151914: #ffffff;
+  --color-c-h151b12: #f3f8ee;
+  --color-c-h161419: #f7f5fa;
+  --color-c-h161915: #ffffff;
+  --color-c-h161a14: #ffffff;
+  --color-c-h16210f: #ecf5e3;
+  --color-c-h171a15: #f4f6f1;
+  --color-c-h171a17: #f4f6f1;
+  --color-c-h172b16: #edf7e8;
+  --color-c-h181c16: #f4f6f1;
+  --color-c-h191c18: #f4f6f1;
+  --color-c-h1a1d18: #f4f6f1;
+  --color-c-h1a1f17: #f4f6f1;
+  --color-c-h1a2016: #f4f6f1;
+  --color-c-h1a2115: #eef5e6;
+  --color-c-h1a2414: #e9f3e1;
+  --color-c-h1b1f18: #f4f6f1;
+  --color-c-h1b1f19: #f4f6f1;
+  --color-c-h1b2019: #f4f6f1;
+  --color-c-h1b2613: #e6f1dc;
+  --color-c-h1c201a: #f4f6f1;
+  --color-c-h1c2716: #e8f1df;
+  --color-c-h1d231b: #eaeee6;
+  --color-c-h1d2917: #e4efda;
+  --color-c-h1f3a1c: #e3f2dd;
+  --color-c-h20241d: #eaeee6;
+  --color-c-h2a2238: #efe8fa;
+  --color-c-h2a2e24: #dfe5da;
+  --color-c-h2a3b1c: #d9e8cb;
+  --color-c-h2d1416: #fde7e7;
+  --color-c-h5d7a35: #a3b18f;
+  --color-c-hd9dccf: #3a4139;
+  --color-c-he6edf3: #151814;
+  --color-c-he6f0da: #2c4a1c;
+}
+
+/* Theme switch: positioned from <html data-theme>, so it's right before hydration. */
+.theme-toggle-knob { transform: translateX(0); }
+/* Phones show a round button with no track, so the knob only slides from sm (40rem) up. */
+@media (min-width: 40rem) {
+  :root[data-theme="light"] .theme-toggle-knob { transform: translateX(1.5rem); }
+}
+html[data-theme-ready] .theme-toggle-knob { transition: transform 0.2s ease; }
+.theme-toggle-light { display: none; }
+:root[data-theme="light"] .theme-toggle-light { display: block; }
+:root[data-theme="light"] .theme-toggle-dark { display: none; }
+
+/* Built-in palette in light mode: the pale 200-400 shades were picked to read on a
+   dark page (error text, warnings, tags). On a light page they're swapped for the
+   700/800 shades of the same hue; tints like bg-amber-400/15 stay soft tints. */
+:root[data-theme="light"] {
+  --color-red-200: oklch(44.4% 0.177 26.899); --color-red-300: oklch(50.5% 0.213 27.518); --color-red-400: oklch(50.5% 0.213 27.518);
+  --color-orange-200: oklch(47% 0.157 37.304); --color-orange-300: oklch(55.3% 0.195 38.402); --color-orange-400: oklch(55.3% 0.195 38.402);
+  --color-amber-200: oklch(47.3% 0.137 46.201); --color-amber-300: oklch(55.5% 0.163 48.998); --color-amber-400: oklch(55.5% 0.163 48.998);
+  --color-yellow-200: oklch(47.6% 0.114 61.907); --color-yellow-300: oklch(55.4% 0.135 66.442); --color-yellow-400: oklch(55.4% 0.135 66.442);
+  --color-lime-200: oklch(45.3% 0.124 130.933); --color-lime-300: oklch(53.2% 0.157 131.589); --color-lime-400: oklch(53.2% 0.157 131.589);
+  --color-emerald-200: oklch(43.2% 0.095 166.913); --color-emerald-300: oklch(50.8% 0.118 165.612); --color-emerald-400: oklch(50.8% 0.118 165.612);
+  --color-teal-200: oklch(43.7% 0.078 188.216); --color-teal-300: oklch(51.1% 0.096 186.391); --color-teal-400: oklch(51.1% 0.096 186.391);
+  --color-sky-200: oklch(44.3% 0.11 240.79); --color-sky-300: oklch(50% 0.134 242.749); --color-sky-400: oklch(50% 0.134 242.749);
+  --color-blue-200: oklch(42.4% 0.199 265.638); --color-blue-300: oklch(48.8% 0.243 264.376); --color-blue-400: oklch(48.8% 0.243 264.376);
+  --color-violet-200: oklch(43.2% 0.232 292.759); --color-violet-300: oklch(49.1% 0.27 292.581); --color-violet-400: oklch(49.1% 0.27 292.581);
+  --color-purple-200: oklch(43.8% 0.218 303.724); --color-purple-300: oklch(49.6% 0.265 301.924); --color-purple-400: oklch(49.6% 0.265 301.924);
+  --color-pink-200: oklch(45.9% 0.187 3.815); --color-pink-300: oklch(52.5% 0.223 3.958); --color-pink-400: oklch(52.5% 0.223 3.958);
+}
+
+/* Home hero's WebGL background paints a dark scene; in light mode invert its
+   lightness and turn the hue back, so it becomes a pale field with soft green glows. */
+:root[data-theme="light"] .hero-shader { filter: invert(1) hue-rotate(180deg) saturate(0.9); }
+/* On a tall phone screen the glows fill the whole hero, which reads as murky green behind dark text. */
+@media (max-width: 39.99rem) { :root[data-theme="light"] .hero-shader { opacity: 0.35; } }

@@ -233,7 +233,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <button
             type="submit"
             disabled={busy || otp.length < MIN_OTP_LENGTH}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--color-c-lime)] text-[13px] font-bold text-black transition-colors hover:bg-[var(--color-c-lime-4)] disabled:opacity-50"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--color-c-lime)] text-[13px] font-bold text-[var(--color-c-on-accent)] transition-colors hover:bg-[var(--color-c-lime-4)] disabled:opacity-50"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
             Verify and continue
@@ -395,7 +395,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <button
           type="submit"
           disabled={busy || (isSignup && !resume)}
-          className="mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--color-c-lime)] text-[13px] font-bold text-black transition-colors hover:bg-[var(--color-c-lime-4)] disabled:opacity-50"
+          className="mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--color-c-lime)] text-[13px] font-bold text-[var(--color-c-on-accent)] transition-colors hover:bg-[var(--color-c-lime-4)] disabled:opacity-50"
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" />}
           {isSignup ? "Create account" : "Sign in"}

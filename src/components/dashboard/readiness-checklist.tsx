@@ -108,7 +108,7 @@ export function ReadinessChecklist({
               <span className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-[var(--color-c-text)]">
                 <span className={item.done ? "line-through decoration-[var(--color-c-accent)]/50" : ""}>{item.title}</span>
                 {item.soon && (
-                  <span className="rounded-full border border-white/10 px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-[var(--color-c-muted)]">
+                  <span className="rounded-full border border-c-fg/10 px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-[var(--color-c-muted)]">
                     Soon
                   </span>
                 )}

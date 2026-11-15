@@ -75,7 +75,7 @@ function UnlockButton({ size = "lg", className = "" }: { size?: "lg" | "md"; cla
           lg ? "px-7 py-4 text-base" : "px-5 py-3 text-sm"
         }`}
       >
-        <span aria-hidden className="ia-cta-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        <span aria-hidden className="ia-cta-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-c-fg/15 to-transparent" />
         <motion.span
           className="flex"
           animate={calm ? undefined : { rotate: [0, -14, 12, -8, 0] }}
@@ -132,7 +132,7 @@ export function HeroDownloads() {
     <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
       <a
         href={first.href}
-        className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[var(--color-c-green)] px-7 py-4 text-base font-bold text-black shadow-[0_0_30px_rgba(74,222,128,0.4)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_45px_rgba(74,222,128,0.65)] sm:w-auto"
+        className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[var(--color-c-green)] px-7 py-4 text-base font-bold text-[var(--color-c-on-accent)] shadow-[0_0_30px_rgba(74,222,128,0.4)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_45px_rgba(74,222,128,0.65)] sm:w-auto"
       >
         <Icon build={first} className="h-5 w-5" />
         Download for {first.os === "mac" ? "Mac" : "Windows"}
@@ -215,7 +215,7 @@ export function DownloadCards() {
                   href={b.href}
                   className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-bold transition-all hover:-translate-y-0.5 ${
                     mine
-                      ? "bg-[var(--color-c-green)] text-black shadow-[0_0_24px_rgba(74,222,128,0.35)]"
+                      ? "bg-[var(--color-c-green)] text-[var(--color-c-on-accent)] shadow-[0_0_24px_rgba(74,222,128,0.35)]"
                       : "bg-[var(--color-c-surface-14)] text-[var(--color-c-text)] hover:bg-[var(--color-c-forest-18)]"
                   }`}
                 >
@@ -281,7 +281,7 @@ export function ProofVideo({ src, poster, label }: { src: string; poster: string
           className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/20"
           aria-label={`Play: ${label}`}
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-c-green)] text-black shadow-[0_0_30px_rgba(74,222,128,0.5)]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-c-green)] text-[var(--color-c-on-accent)] shadow-[0_0_30px_rgba(74,222,128,0.5)]">
             <Play className="ml-0.5 h-6 w-6" fill="currentColor" />
           </span>
         </button>

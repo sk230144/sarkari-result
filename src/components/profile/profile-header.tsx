@@ -133,7 +133,7 @@ export function ProfileHeader() {
               Change banner
             </button>
             {bannerOpen && (
-              <div className="cl-fade w-56 rounded-xl border border-white/10 bg-black/75 p-2.5 backdrop-blur">
+              <div className="cl-fade w-56 rounded-xl border border-c-fg/10 bg-[var(--color-c-popover)] p-2.5 backdrop-blur">
                 <button
                   type="button"
                   onClick={() => bannerRef.current?.click()}
@@ -142,8 +142,8 @@ export function ProfileHeader() {
                   <Upload className="h-3.5 w-3.5" />
                   Upload image
                 </button>
-                <p className="mt-1 text-center text-[9px] text-white/50">JPG, PNG or WebP · max 4 MB · best at 1500×400</p>
-                <p className="mb-1.5 mt-2.5 text-[9px] font-semibold uppercase tracking-wider text-white/50">Or pick a colour</p>
+                <p className="mt-1 text-center text-[9px] text-c-fg/50">JPG, PNG or WebP · max 4 MB · best at 1500×400</p>
+                <p className="mb-1.5 mt-2.5 text-[9px] font-semibold uppercase tracking-wider text-c-fg/50">Or pick a colour</p>
                 <div className="flex gap-1.5">
                   {Object.entries(BANNERS).map(([key, bg]) => (
                     <button
@@ -215,7 +215,7 @@ export function ProfileHeader() {
             {/* Always-visible camera badge, so it's obvious the photo can be changed. */}
             <span
               aria-hidden
-              className="pointer-events-none absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--color-c-surface-1)] bg-[var(--color-c-lime)] text-black"
+              className="pointer-events-none absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--color-c-surface-1)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
             >
               <Camera className="h-3.5 w-3.5" />
             </span>
@@ -256,7 +256,7 @@ export function ProfileHeader() {
                 <Link
                   href="/pricing"
                   title={`PRO+ until ${new Date(profile.premiumUntil!).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 text-[11px] font-bold tracking-normal text-black shadow-[0_0_14px_rgba(163,230,53,0.35)]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 text-[11px] font-bold tracking-normal text-[var(--color-c-on-accent)] shadow-[0_0_14px_rgba(163,230,53,0.35)]"
                 >
                   <Crown className="h-3 w-3" /> PRO+
                 </Link>
@@ -317,11 +317,11 @@ export function ProfileHeader() {
                   }}
                   className="cursor-pointer appearance-none bg-transparent text-[11px] font-medium outline-none"
                 >
-                  <option value="" className="bg-[#1a1d18] text-white">
+                  <option value="" className="bg-[var(--color-c-h1a1d18)] text-c-fg">
                     Set notice period
                   </option>
                   {NOTICE_PERIODS.map((n) => (
-                    <option key={n.key} value={n.key} className="bg-[#1a1d18] text-white">
+                    <option key={n.key} value={n.key} className="bg-[var(--color-c-h1a1d18)] text-c-fg">
                       {n.label}
                     </option>
                   ))}

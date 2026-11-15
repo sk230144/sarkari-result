@@ -34,12 +34,12 @@ export default async function SharedInterviewPage({ params }: { params: Promise<
         <InterviewResults iv={shared.iv} shared={{ by: shared.by, profileUrl: shared.profileUrl }} />
       ) : (
         <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.05]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-c-fg/[0.05]">
             <Lock className="h-6 w-6 text-[var(--color-c-dim)]" />
           </span>
           <p className="text-[17px] font-bold text-[var(--color-c-text)]">This result isn&apos;t available</p>
           <p className="text-[13px] text-[var(--color-c-muted)]">The link is wrong, or its owner has stopped sharing it.</p>
-          <Link href="/mock-interview#generate" className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black">
+          <Link href="/mock-interview#generate" className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]">
             Try a free mock interview
           </Link>
         </div>

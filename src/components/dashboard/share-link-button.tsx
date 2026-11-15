@@ -7,7 +7,7 @@ const VARIANTS = {
   /** Bare icon, for a tight row of per-item icon buttons (DSA sheet rows). */
   bare: "shrink-0 text-[var(--color-c-border-strong)] hover:text-[var(--color-c-muted)]",
   /** Small square icon button on a tinted card (system design footer). */
-  card: "flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 text-white/60 hover:border-white/40 hover:text-[var(--color-c-text)]",
+  card: "flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-c-fg/15 text-c-fg/60 hover:border-c-fg/40 hover:text-[var(--color-c-text)]",
 } as const;
 
 /**

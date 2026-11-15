@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata("/payments", { title: "Payments &
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   paid: { label: "Paid", cls: "bg-[var(--color-c-lime)]/15 text-[var(--color-c-lime)]" },
-  created: { label: "Not completed", cls: "bg-white/10 text-[var(--color-c-muted)]" },
+  created: { label: "Not completed", cls: "bg-c-fg/10 text-[var(--color-c-muted)]" },
   failed: { label: "Failed", cls: "bg-red-500/15 text-red-300" },
   expired: { label: "Expired", cls: "bg-amber-400/15 text-amber-300" },
 };
@@ -30,7 +30,7 @@ export default async function PaymentsPage() {
         <div className="mx-auto flex min-h-[55vh] max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
           <LogIn className="h-7 w-7 text-[var(--color-c-lime)]" />
           <p className="text-[16px] font-bold text-[var(--color-c-text)]">Sign in to see your payments</p>
-          <Link href="/login?next=/payments" className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black">
+          <Link href="/login?next=/payments" className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]">
             Sign in
           </Link>
         </div>
@@ -63,13 +63,13 @@ export default async function PaymentsPage() {
         {/* membership summary */}
         <div
           className={`mt-6 flex flex-wrap items-center gap-4 rounded-2xl border p-5 ${
-            premium.isPremium ? "border-[var(--color-c-lime)]/30 bg-[var(--color-c-lime)]/[0.06]" : "border-white/[0.08] bg-[#141713]"
+            premium.isPremium ? "border-[var(--color-c-lime)]/30 bg-[var(--color-c-lime)]/[0.06]" : "border-c-fg/[0.08] bg-[var(--color-c-h141713)]"
           }`}
         >
-          <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${premium.isPremium ? "bg-[var(--color-c-lime)] text-black" : "bg-white/[0.06] text-[var(--color-c-muted)]"}`}>
+          <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${premium.isPremium ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]" : "bg-c-fg/[0.06] text-[var(--color-c-muted)]"}`}>
             <Crown className="h-5 w-5" />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-48">
             <p className="text-[15px] font-bold text-[var(--color-c-text)]">{premium.isPremium ? "PRO+ is active" : premium.premiumUntil ? "PRO+ has ended" : "You're on the free plan"}</p>
             <p className="text-[12px] text-[var(--color-c-muted)]">
               {premium.isPremium
@@ -79,7 +79,7 @@ export default async function PaymentsPage() {
                   : "Upgrade for the full AI toolkit, without monthly caps."}
             </p>
           </div>
-          <Link href="/pricing" className="rounded-xl bg-[var(--color-c-lime)] px-4 py-2 text-[13px] font-bold text-black">
+          <Link href="/pricing" className="w-full rounded-xl bg-[var(--color-c-lime)] px-4 py-2 text-center text-[13px] font-bold sm:w-auto text-[var(--color-c-on-accent)]">
             {premium.isPremium ? "Extend PRO+" : premium.premiumUntil ? "Renew PRO+" : "Upgrade to PRO+"}
           </Link>
         </div>
@@ -87,7 +87,7 @@ export default async function PaymentsPage() {
         {error ? (
           <p className="mt-6 text-[13px] text-amber-300">Payments aren&apos;t available yet.</p>
         ) : payments.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center">
+          <div className="mt-6 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-c-fg/10 px-6 py-14 text-center">
             <FileText className="h-7 w-7 text-[var(--color-c-dim)]" />
             <p className="text-[15px] font-bold text-[var(--color-c-text)]">No payments yet</p>
             <p className="text-[13px] text-[var(--color-c-muted)]">Your PRO+ purchases and invoices will appear here.</p>
@@ -107,7 +107,7 @@ export default async function PaymentsPage() {
                 const st = STATUS[p.status as string] ?? STATUS.created;
                 const plan = isPlan(p.plan) ? PLANS[p.plan].label : String(p.plan);
                 return (
-                  <li key={p.order_id as string} className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[0.07] bg-[#141713] px-4 py-3.5">
+                  <li key={p.order_id as string} className="flex flex-wrap items-center gap-3 rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)] px-4 py-3.5">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-[14px] font-bold text-[var(--color-c-text)]">PRO+ {plan}</p>

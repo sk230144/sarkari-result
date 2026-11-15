@@ -38,9 +38,9 @@ function Frame({ n, children }: { n: string; children: React.ReactNode }) {
     <motion.div
       whileHover={{ y: -6, rotate: -0.4 }}
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      className="relative rounded-[22px] border border-[var(--color-c-lime)]/25 bg-gradient-to-br from-[#2a3b1c] via-[#1d2917] to-[#151b12] p-5 shadow-[0_30px_60px_-30px_rgba(163,230,53,0.35)] sm:p-7"
+      className="relative rounded-[22px] border border-[var(--color-c-lime)]/25 bg-gradient-to-br from-[var(--color-c-h2a3b1c)] via-[var(--color-c-h1d2917)] to-[var(--color-c-h151b12)] p-5 shadow-[0_30px_60px_-30px_rgba(163,230,53,0.35)] sm:p-7"
     >
-      <div className="relative min-h-[170px] overflow-hidden rounded-2xl border border-white/[0.05] bg-[#171a15] p-5">{children}</div>
+      <div className="relative min-h-[170px] overflow-hidden rounded-2xl border border-c-fg/[0.05] bg-[var(--color-c-h171a15)] p-5">{children}</div>
       <span
         aria-hidden
         className="pointer-events-none absolute bottom-3 right-5 select-none text-[64px] font-extrabold leading-none tracking-tighter text-[var(--color-c-lime)]/[0.14]"
@@ -55,7 +55,7 @@ function SetupVisual() {
   const reduce = useReducedMotion();
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-[#11140f] px-3 py-2.5">
+      <div className="flex items-center gap-2 rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] px-3 py-2.5">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-c-lime)]/10">
           <Code2 className="h-3.5 w-3.5 text-[var(--color-c-lime)]" />
         </span>
@@ -63,7 +63,7 @@ function SetupVisual() {
           <TypeLoop texts={["Frontend Developer", "Backend Developer", "Data Analyst"]} caretClassName="bg-[var(--color-c-text)]" />
         </span>
       </div>
-      <div className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-[#11140f] px-3 py-2.5">
+      <div className="flex items-center gap-2 rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] px-3 py-2.5">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-500/10">
           <FileText className="h-3.5 w-3.5 text-red-400" />
         </span>
@@ -92,14 +92,14 @@ function JdVisual() {
         </span>
         Job description
       </p>
-      <div className="relative overflow-hidden rounded-xl border border-white/[0.07] bg-[#11140f] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
+      <div className="relative overflow-hidden rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] px-3 py-3 text-[12px] font-semibold text-[var(--color-c-text)]">
         <span aria-hidden className="cl-scan absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--color-c-lime)]/60 to-transparent" />
         <TypeLoop
           texts={["React, TypeScript, performance…", "Node.js, PostgreSQL, AWS…", "SQL, Power BI, stakeholders…"]}
           caretClassName="bg-[var(--color-c-text)]"
         />
-        <span className="mt-2 block h-1 w-4/5 rounded-full bg-white/[0.05]" />
-        <span className="mt-1.5 block h-1 w-3/5 rounded-full bg-white/[0.05]" />
+        <span className="mt-2 block h-1 w-4/5 rounded-full bg-c-fg/[0.05]" />
+        <span className="mt-1.5 block h-1 w-3/5 rounded-full bg-c-fg/[0.05]" />
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-[10px] font-semibold text-[var(--color-c-lime)]">
         <span className="blink h-1.5 w-1.5 rounded-full bg-[var(--color-c-lime)]" />
@@ -117,11 +117,11 @@ function AnswerVisual() {
         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-c-lime)]/15">
           <Bot className="h-3 w-3 text-[var(--color-c-lime)]" />
         </span>
-        <p className="rounded-xl bg-white/[0.05] px-3 py-1.5 text-[11px] font-semibold text-[var(--color-c-text)]">
+        <p className="rounded-xl bg-c-fg/[0.05] px-3 py-1.5 text-[11px] font-semibold text-[var(--color-c-text)]">
           Tell me about a challenging bug you fixed.
         </p>
       </div>
-      <p className="ml-8 rounded-xl border border-white/[0.07] bg-[#11140f] px-3 py-1.5 text-[11px] text-[var(--color-c-text-4)]">
+      <p className="ml-8 rounded-xl border border-c-fg/[0.07] bg-[var(--color-c-h11140f)] px-3 py-1.5 text-[11px] text-[var(--color-c-text-4)]">
         <TypeLoop
           texts={["I traced a race condition in our checkout flow to a stale closure…"]}
           speed={40}
@@ -287,7 +287,7 @@ export function InterviewWhatYouGet() {
   return (
     <section className="px-6 py-16 lg:px-8">
       <FadeUp>
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/[0.05] bg-gradient-to-b from-[#1c2716] to-[#141811] px-5 py-16 sm:px-10">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-c-fg/[0.05] bg-gradient-to-b from-[var(--color-c-h1c2716)] to-[var(--color-c-h141811)] px-5 py-16 sm:px-10">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full"
@@ -312,13 +312,13 @@ export function InterviewWhatYouGet() {
                   transition={{ type: "spring", stiffness: 280, damping: 22 }}
                   className={`flex flex-col overflow-hidden rounded-2xl border text-left transition-colors duration-500 ${
                     on
-                      ? "border-[var(--color-c-lime)]/50 bg-[#1a1f17] shadow-[0_24px_60px_-24px_rgba(163,230,53,0.4)]"
-                      : "border-white/[0.06] bg-[#171a15] hover:border-white/15"
+                      ? "border-[var(--color-c-lime)]/50 bg-[var(--color-c-h1a1f17)] shadow-[0_24px_60px_-24px_rgba(163,230,53,0.4)]"
+                      : "border-c-fg/[0.06] bg-[var(--color-c-h171a15)] hover:border-c-fg/15"
                   }`}
                 >
                   <span
                     className={`flex items-center gap-2.5 border-b px-5 py-4 transition-colors ${
-                      on ? "border-[var(--color-c-lime)]/20 bg-[var(--color-c-lime)]/[0.08]" : "border-white/[0.05] bg-white/[0.02]"
+                      on ? "border-[var(--color-c-lime)]/20 bg-[var(--color-c-lime)]/[0.08]" : "border-c-fg/[0.05] bg-c-fg/[0.02]"
                     }`}
                   >
                     <r.icon className="h-4 w-4 text-[var(--color-c-lime)]" />
@@ -338,14 +338,14 @@ export function InterviewWhatYouGet() {
                         </motion.span>
                       ) : (
                         <motion.span key="lines" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="block space-y-2.5 pt-1">
-                          <span className="block h-1.5 w-11/12 rounded-full bg-white/[0.08]" />
-                          <span className="block h-1.5 w-full rounded-full bg-white/[0.08]" />
-                          <span className="block h-1.5 w-3/4 rounded-full bg-white/[0.08]" />
+                          <span className="block h-1.5 w-11/12 rounded-full bg-c-fg/[0.08]" />
+                          <span className="block h-1.5 w-full rounded-full bg-c-fg/[0.08]" />
+                          <span className="block h-1.5 w-3/4 rounded-full bg-c-fg/[0.08]" />
                         </motion.span>
                       )}
                     </AnimatePresence>
                   </span>
-                  <span className="flex flex-col gap-2.5 border-t border-white/[0.05] px-5 py-4">
+                  <span className="flex flex-col gap-2.5 border-t border-c-fg/[0.05] px-5 py-4">
                     {r.points.map((p) => (
                       <span key={p} className="flex gap-2 text-[12px] leading-snug text-[var(--color-c-muted)]">
                         <Check className="mt-0.5 h-3 w-3 shrink-0 text-[var(--color-c-lime)]" strokeWidth={3} />
@@ -363,20 +363,20 @@ export function InterviewWhatYouGet() {
               type="button"
               onClick={() => pick(active - 1)}
               aria-label="Previous round"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 text-[var(--color-c-text)] transition-colors hover:bg-white/10"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-c-fg/70 text-[var(--color-c-text)] transition-colors hover:bg-c-fg/10"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <span className="flex gap-1.5">
               {ROUNDS.map((r, i) => (
-                <span key={r.title} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-[var(--color-c-lime)]" : "w-1.5 bg-white/20"}`} />
+                <span key={r.title} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-[var(--color-c-lime)]" : "w-1.5 bg-c-fg/20"}`} />
               ))}
             </span>
             <button
               type="button"
               onClick={() => pick(active + 1)}
               aria-label="Next round"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-[var(--color-c-text)] transition-colors hover:bg-white/15"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-c-fg/[0.06] text-[var(--color-c-text)] transition-colors hover:bg-c-fg/15"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -394,7 +394,7 @@ export function FirstRepBanner() {
   return (
     <section className="px-6 py-12 lg:px-8">
       <FadeUp>
-        <div className="relative mx-auto grid max-w-5xl items-center gap-10 overflow-hidden rounded-[28px] border border-white/[0.07] bg-gradient-to-br from-[#1d231b] to-[#0f110e] px-7 py-14 sm:px-12 md:grid-cols-2">
+        <div className="relative mx-auto grid max-w-5xl items-center gap-10 overflow-hidden rounded-[28px] border border-c-fg/[0.07] bg-gradient-to-br from-[var(--color-c-h1d231b)] to-[var(--color-c-h0f110e)] px-7 py-14 sm:px-12 md:grid-cols-2">
           <div
             aria-hidden
             className="absolute inset-0"
@@ -417,7 +417,7 @@ export function FirstRepBanner() {
             </div>
           </div>
           <motion.div
-            className="relative rounded-2xl border border-white/10 bg-[#171a17]/95 p-5 shadow-2xl"
+            className="relative rounded-2xl border border-c-fg/10 bg-[var(--color-c-h171a17)]/95 p-5 shadow-2xl"
             animate={reduce ? undefined : { y: [0, -8, 0], rotate: [-1.5, -0.5, -1.5] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -432,7 +432,7 @@ export function FirstRepBanner() {
             {[1, 0.85, 0.66].map((w, i) => (
               <motion.span
                 key={i}
-                className="mt-2.5 block h-1.5 rounded-full bg-white/[0.08]"
+                className="mt-2.5 block h-1.5 rounded-full bg-c-fg/[0.08]"
                 initial={{ width: 0 }}
                 whileInView={{ width: `${w * 100}%` }}
                 viewport={{ once: true }}
@@ -465,23 +465,23 @@ export function InterviewComparison() {
           </h2>
         </FadeUp>
         <FadeUp delay={0.1}>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#141713]">
-            <div className="grid grid-cols-2 border-b border-white/[0.06] text-center font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)]">
+            <div className="grid grid-cols-2 border-b border-c-fg/[0.06] text-center font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
               <span className="px-4 py-4 text-[var(--color-c-dim)]">Generic tools</span>
-              <span className="border-l border-white/[0.06] bg-[var(--color-c-lime)]/[0.05] px-4 py-4 text-[var(--color-c-lime)]">Job Alert 24</span>
+              <span className="border-l border-c-fg/[0.06] bg-[var(--color-c-lime)]/[0.05] px-4 py-4 text-[var(--color-c-lime)]">Job Alert 24</span>
             </div>
             <Stagger>
               {ROWS.map(([bad, good], i) => (
                 <motion.div
                   key={bad}
                   variants={staggerChild}
-                  className={`group grid grid-cols-2 ${i < ROWS.length - 1 ? "border-b border-white/[0.06]" : ""}`}
+                  className={`group grid grid-cols-2 ${i < ROWS.length - 1 ? "border-b border-c-fg/[0.06]" : ""}`}
                 >
                   <span className="flex items-start gap-2.5 px-4 py-5 text-[13px] text-[var(--color-c-dim)] sm:px-6">
                     <X className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {bad}
                   </span>
-                  <span className="flex items-start gap-2.5 border-l border-white/[0.06] bg-[var(--color-c-lime)]/[0.04] px-4 py-5 text-[13px] font-semibold text-[var(--color-c-text)] transition-colors group-hover:bg-[var(--color-c-lime)]/[0.08] sm:px-6">
+                  <span className="flex items-start gap-2.5 border-l border-c-fg/[0.06] bg-[var(--color-c-lime)]/[0.04] px-4 py-5 text-[13px] font-semibold text-[var(--color-c-text)] transition-colors group-hover:bg-[var(--color-c-lime)]/[0.08] sm:px-6">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-c-lime)]" strokeWidth={3} />
                     {good}
                   </span>

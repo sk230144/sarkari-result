@@ -69,7 +69,7 @@ export function Pricing() {
             className="relative h-5 w-10 rounded-full bg-[var(--color-c-green)] p-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span
-              className={`block h-4 w-4 rounded-full bg-black transition-transform ${
+              className={`block h-4 w-4 rounded-full bg-[var(--color-c-on-accent)] transition-transform ${
                 isQuarterly ? "translate-x-5" : "translate-x-0"
               }`}
             />
@@ -170,7 +170,7 @@ export function Pricing() {
               </div>
               <Link
                 href={`/pricing?plan=${isQuarterly ? "quarterly" : "monthly"}`}
-                className="block w-full rounded-xl bg-[var(--color-c-green)] px-4 py-3.5 text-center text-xs font-bold text-black shadow-lg transition-all hover:bg-[var(--color-c-green-2)]"
+                className="block w-full rounded-xl bg-[var(--color-c-green)] px-4 py-3.5 text-center text-xs font-bold text-[var(--color-c-on-accent)] shadow-lg transition-all hover:bg-[var(--color-c-green-2)]"
               >
                 Upgrade to PRO+
               </Link>

@@ -395,7 +395,7 @@ export function ProfileMain() {
                       type="button"
                       onClick={() => save({ skills: profile.skills.filter((s) => s !== name) }, "Skill removed")}
                       aria-label={`Remove ${name}`}
-                      className="rounded-full p-0.5 text-[var(--color-c-dim)] hover:bg-white/10 hover:text-[var(--color-c-text)]"
+                      className="rounded-full p-0.5 text-[var(--color-c-dim)] hover:bg-c-fg/10 hover:text-[var(--color-c-text)]"
                     >
                       <X className="h-2.5 w-2.5" />
                     </button>
@@ -576,7 +576,7 @@ export function ProfileMain() {
                   {p.stack.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1">
                       {p.stack.map((s) => (
-                        <span key={s} className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[9px] text-[var(--color-c-text-4)]">
+                        <span key={s} className="rounded bg-c-fg/[0.06] px-1.5 py-0.5 text-[9px] text-[var(--color-c-text-4)]">
                           {s}
                         </span>
                       ))}

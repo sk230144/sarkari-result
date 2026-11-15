@@ -15,7 +15,7 @@ function Preview({ kind }: { kind: "target" | "shield" | "refresh" }) {
 
       <div className="absolute left-4 right-4 top-4 space-y-2">
         <span className="block h-1.5 w-2/3 rounded-full bg-[var(--color-c-lime)]/45 transition-all duration-500 group-hover:w-[85%]" />
-        <span className="block h-1.5 w-1/3 rounded-full bg-white/10 transition-all duration-500 group-hover:w-1/2" />
+        <span className="block h-1.5 w-1/3 rounded-full bg-c-fg/10 transition-all duration-500 group-hover:w-1/2" />
       </div>
 
       {kind === "shield" && (
@@ -33,7 +33,7 @@ function Preview({ kind }: { kind: "target" | "shield" | "refresh" }) {
           />
         )}
         <span
-          className={`relative flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/30 bg-[#1b2613] shadow-[0_0_24px_rgba(163,230,53,0.15)] transition-transform duration-300 group-hover:scale-110 ${
+          className={`relative flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-c-lime)]/30 bg-[var(--color-c-h1b2613)] shadow-[0_0_24px_rgba(163,230,53,0.15)] transition-transform duration-300 group-hover:scale-110 ${
             kind === "shield" ? "pulse-soft" : ""
           }`}
         >
@@ -70,7 +70,7 @@ export function WhyItWorks() {
   return (
     <section className="px-6 py-16 lg:px-8">
       <Reveal>
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-white/[0.05] bg-gradient-to-b from-[#1a2414] to-[#131711] px-5 py-16 sm:px-10">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-c-fg/[0.05] bg-gradient-to-b from-[var(--color-c-h1a2414)] to-[var(--color-c-h131711)] px-5 py-16 sm:px-10">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-0 h-80 w-[720px] max-w-[140vw] -translate-x-1/2 -translate-y-1/3 rounded-full"
@@ -91,7 +91,7 @@ export function WhyItWorks() {
           <div className="relative mt-12 grid gap-4 md:grid-cols-3">
             {REASONS.map((r, i) => (
               <Reveal key={r.title} delay={i * 110}>
-                <article className="group h-full rounded-2xl border border-white/[0.06] bg-[#171a15] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-c-lime)]/30 hover:shadow-[0_20px_40px_-20px_rgba(163,230,53,0.25)]">
+                <article className="group h-full rounded-2xl border border-c-fg/[0.06] bg-[var(--color-c-h171a15)] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-c-lime)]/30 hover:shadow-[0_20px_40px_-20px_rgba(163,230,53,0.25)]">
                   <Preview kind={r.kind} />
                   <h3 className="mt-5 px-1 text-[15px] font-bold tracking-tight text-[var(--color-c-text)]">
                     {r.title}

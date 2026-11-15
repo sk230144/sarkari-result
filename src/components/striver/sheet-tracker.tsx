@@ -138,7 +138,7 @@ export function DsaSheetTracker({ config }: { config: SheetConfig }) {
               href={config.pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[11px] font-bold text-black transition-colors hover:bg-[var(--color-c-lime-4)]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-c-on-accent)] transition-colors hover:bg-[var(--color-c-lime-4)]"
             >
               <Download className="h-3.5 w-3.5" />
               Download PDF
@@ -275,7 +275,7 @@ export function DsaSheetTracker({ config }: { config: SheetConfig }) {
           )}
         </div>
 
-        <div className="flex items-center gap-2 self-start">
+        <div className="flex flex-wrap items-center gap-2 self-start">
           <button
             type="button"
             onClick={() => setExpanded(allOpen ? [] : SECTIONS.map((d) => d.day))}
@@ -302,7 +302,7 @@ export function DsaSheetTracker({ config }: { config: SheetConfig }) {
               aria-pressed={filter === v}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${
                 filter === v
-                  ? "bg-[var(--color-c-lime)] text-black"
+                  ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
                   : "text-[var(--color-c-muted)] hover:text-[var(--color-c-text)]"
               }`}
             >
@@ -339,12 +339,12 @@ export function DsaSheetTracker({ config }: { config: SheetConfig }) {
                   type="button"
                   onClick={() => toggleDay(d.day)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/[0.02]"
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-c-fg/[0.02]"
                 >
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${
                       allDone
-                        ? "bg-[var(--color-c-lime)] text-black"
+                        ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
                         : "bg-[var(--color-c-chip-lime)] text-[var(--color-c-lime)]"
                     }`}
                   >
@@ -385,7 +385,7 @@ export function DsaSheetTracker({ config }: { config: SheetConfig }) {
                         <li
                           key={p.n}
                           id={anchor}
-                          className={`flex scroll-mt-24 items-start gap-3 rounded-md px-4 py-2.5 transition-colors hover:bg-white/[0.02] ${
+                          className={`flex scroll-mt-24 items-start gap-3 rounded-md px-4 py-2.5 transition-colors hover:bg-c-fg/[0.02] ${
                             linked === anchor ? "anchor-hit anchor-hit-inset bg-[var(--color-c-chip-easy)]" : ""
                           }`}
                         >
@@ -397,7 +397,7 @@ export function DsaSheetTracker({ config }: { config: SheetConfig }) {
                             onClick={() => toggle(p.n)}
                             className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                               isDone
-                                ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-black"
+                                ? "border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
                                 : "border-[var(--color-c-border-strong)] text-transparent hover:border-[var(--color-c-lime)]"
                             }`}
                           >
@@ -553,7 +553,7 @@ export function DsaSheetTracker({ config }: { config: SheetConfig }) {
               <button
                 type="button"
                 onClick={saveNote}
-                className="rounded-lg bg-[var(--color-c-lime)] px-4 py-2 text-[12px] font-bold text-black transition-colors hover:bg-[var(--color-c-lime-4)]"
+                className="rounded-lg bg-[var(--color-c-lime)] px-4 py-2 text-[12px] font-bold text-[var(--color-c-on-accent)] transition-colors hover:bg-[var(--color-c-lime-4)]"
               >
                 Save note
               </button>

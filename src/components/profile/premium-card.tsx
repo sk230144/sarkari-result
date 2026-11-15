@@ -25,7 +25,7 @@ export function PremiumCard() {
           </h2>
           <span
             className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${
-              active ? "bg-[var(--color-c-lime)] text-black" : "border border-[var(--color-c-border)] text-[var(--color-c-muted)]"
+              active ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]" : "border border-[var(--color-c-border)] text-[var(--color-c-muted)]"
             }`}
           >
             {active ? "PRO+" : "Free"}
@@ -36,7 +36,7 @@ export function PremiumCard() {
             <p className="mt-3 text-[12px] text-[var(--color-c-text-4)]">
               PRO+ until <b className="text-[var(--color-c-text)]">{date}</b>
             </p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-c-fg/[0.07]">
               <div className="h-full rounded-full bg-[var(--color-c-lime)]" style={{ width: `${Math.min(100, (left / 90) * 100)}%` }} />
             </div>
             <p className="mt-1.5 text-[10px] text-[var(--color-c-dim)]">
@@ -53,7 +53,7 @@ export function PremiumCard() {
             </p>
             <Link
               href="/pricing"
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-black"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-[var(--color-c-on-accent)]"
             >
               <Sparkles className="h-3.5 w-3.5" /> {expired ? "Renew PRO+" : "Upgrade to PRO+"}
             </Link>

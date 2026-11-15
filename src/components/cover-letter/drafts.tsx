@@ -65,7 +65,7 @@ export function ThreeDrafts() {
   return (
     <section className="px-6 py-16 lg:px-8">
       <Reveal>
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/[0.05] bg-gradient-to-b from-[#1c2716] to-[#141811] px-5 py-16 sm:px-10">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-c-fg/[0.05] bg-gradient-to-b from-[var(--color-c-h1c2716)] to-[var(--color-c-h141811)] px-5 py-16 sm:px-10">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full"
@@ -97,15 +97,15 @@ export function ThreeDrafts() {
                   aria-pressed={on}
                   className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition-all duration-500 ${
                     on
-                      ? "-translate-y-1.5 border-[var(--color-c-lime)]/50 bg-[#1a1f17] shadow-[0_24px_60px_-24px_rgba(163,230,53,0.4)]"
-                      : "border-white/[0.06] bg-[#171a15] hover:border-white/15"
+                      ? "-translate-y-1.5 border-[var(--color-c-lime)]/50 bg-[var(--color-c-h1a1f17)] shadow-[0_24px_60px_-24px_rgba(163,230,53,0.4)]"
+                      : "border-c-fg/[0.06] bg-[var(--color-c-h171a15)] hover:border-c-fg/15"
                   }`}
                 >
                   <span
                     className={`flex items-center gap-2.5 border-b px-5 py-4 transition-colors duration-500 ${
                       on
                         ? "border-[var(--color-c-lime)]/20 bg-[var(--color-c-lime)]/[0.08]"
-                        : "border-white/[0.05] bg-white/[0.02]"
+                        : "border-c-fg/[0.05] bg-c-fg/[0.02]"
                     }`}
                   >
                     <s.icon
@@ -117,7 +117,7 @@ export function ThreeDrafts() {
                       {s.name}
                     </span>
                     {on && (
-                      <span className="ml-auto rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-black">
+                      <span className="ml-auto rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-[var(--color-c-on-accent)]">
                         Preview
                       </span>
                     )}
@@ -130,14 +130,14 @@ export function ThreeDrafts() {
                         <TypeOnce key={`${i}-${active}`} text={`“${s.sample}”`} />
                       ) : (
                         <span className="block space-y-2.5 pt-1">
-                          <span className="block h-1.5 w-11/12 rounded-full bg-white/[0.08]" />
-                          <span className="block h-1.5 w-full rounded-full bg-white/[0.08]" />
-                          <span className="block h-1.5 w-3/4 rounded-full bg-white/[0.08]" />
+                          <span className="block h-1.5 w-11/12 rounded-full bg-c-fg/[0.08]" />
+                          <span className="block h-1.5 w-full rounded-full bg-c-fg/[0.08]" />
+                          <span className="block h-1.5 w-3/4 rounded-full bg-c-fg/[0.08]" />
                         </span>
                       )}
                     </span>
 
-                    <span className="mt-5 flex flex-col gap-2.5 border-t border-white/[0.05] pt-4">
+                    <span className="mt-5 flex flex-col gap-2.5 border-t border-c-fg/[0.05] pt-4">
                       {s.traits.map((t) => (
                         <span
                           key={t}
@@ -158,7 +158,7 @@ export function ThreeDrafts() {
               type="button"
               onClick={() => pick(active - 1)}
               aria-label="Previous style"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 text-[var(--color-c-text)] transition-colors hover:bg-white/10"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-c-fg/70 text-[var(--color-c-text)] transition-colors hover:bg-c-fg/10"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -167,7 +167,7 @@ export function ThreeDrafts() {
                 <span
                   key={s.name}
                   className={`h-1.5 rounded-full transition-all duration-500 ${
-                    i === active ? "w-6 bg-[var(--color-c-lime)]" : "w-1.5 bg-white/20"
+                    i === active ? "w-6 bg-[var(--color-c-lime)]" : "w-1.5 bg-c-fg/20"
                   }`}
                 />
               ))}
@@ -176,7 +176,7 @@ export function ThreeDrafts() {
               type="button"
               onClick={() => pick(active + 1)}
               aria-label="Next style"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-[var(--color-c-text)] transition-colors hover:bg-white/15"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-c-fg/[0.06] text-[var(--color-c-text)] transition-colors hover:bg-c-fg/15"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

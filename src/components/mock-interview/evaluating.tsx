@@ -34,7 +34,7 @@ export function Evaluating({ answered, total }: { answered: number; total: numbe
       role="status"
       aria-live="polite"
       aria-label="Evaluating your interview"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0a0c09]/[0.97] p-6 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-[var(--color-c-h0a0c09)]/[0.97] p-6 backdrop-blur-md"
     >
       <div
         aria-hidden

@@ -53,8 +53,8 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                 <div
                   className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
                     isOpen
-                      ? "border-[var(--color-c-lime)]/30 bg-[#161a14]"
-                      : "border-white/[0.06] bg-[#131612] hover:border-white/15"
+                      ? "border-[var(--color-c-lime)]/30 bg-[var(--color-c-h161a14)]"
+                      : "border-c-fg/[0.06] bg-[var(--color-c-h131612)] hover:border-c-fg/15"
                   }`}
                 >
                   <button
@@ -73,8 +73,8 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                         isOpen
-                          ? "rotate-45 border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-black"
-                          : "border-white/15 text-[var(--color-c-dim)]"
+                          ? "rotate-45 border-[var(--color-c-lime)] bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]"
+                          : "border-c-fg/15 text-[var(--color-c-dim)]"
                       }`}
                     >
                       <Plus className="h-3.5 w-3.5" />

@@ -68,8 +68,8 @@ export function MoreTools() {
                   />
                   <div className="relative flex w-full items-center gap-2 px-5">
                     <span className="flex-1 space-y-1.5">
-                      <span className="block h-1.5 w-2/3 rounded-full bg-white/20" />
-                      <span className="block h-1.5 w-full rounded-full bg-white/10" />
+                      <span className="block h-1.5 w-2/3 rounded-full bg-c-fg/20" />
+                      <span className="block h-1.5 w-full rounded-full bg-c-fg/10" />
                     </span>
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${t.chip}`}
@@ -77,8 +77,8 @@ export function MoreTools() {
                       <t.icon className={`h-4 w-4 ${t.tint}`} />
                     </span>
                     <span className="flex-1 space-y-1.5">
-                      <span className="block h-1.5 w-full rounded-full bg-white/10" />
-                      <span className="block h-1.5 w-1/2 rounded-full bg-white/20" />
+                      <span className="block h-1.5 w-full rounded-full bg-c-fg/10" />
+                      <span className="block h-1.5 w-1/2 rounded-full bg-c-fg/20" />
                     </span>
                   </div>
                 </div>

@@ -51,7 +51,7 @@ function Btn({
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
-        on ? "bg-[var(--color-c-lime)]/15 text-[var(--color-c-lime)]" : "text-[var(--color-c-muted)] hover:bg-white/[0.06] hover:text-[var(--color-c-text)]"
+        on ? "bg-[var(--color-c-lime)]/15 text-[var(--color-c-lime)]" : "text-[var(--color-c-muted)] hover:bg-c-fg/[0.06] hover:text-[var(--color-c-text)]"
       }`}
     >
       {children}
@@ -59,7 +59,7 @@ function Btn({
   );
 }
 
-const Sep = () => <span aria-hidden className="mx-1 h-5 w-px bg-white/10" />;
+const Sep = () => <span aria-hidden className="mx-1 h-5 w-px bg-c-fg/10" />;
 
 export function Toolbar({ editor, onImage }: { editor: Editor; onImage: (file: File) => Promise<string | null> }) {
   const file = useRef<HTMLInputElement>(null);
@@ -101,7 +101,7 @@ export function Toolbar({ editor, onImage }: { editor: Editor; onImage: (file: F
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-0.5 border-b border-white/[0.07] px-2.5 py-2">
+    <div className="flex flex-wrap items-center gap-0.5 border-b border-c-fg/[0.07] px-2.5 py-2">
       <Btn label="Bold" on={s.bold} onClick={() => c().toggleBold().run()}>
         <Bold className="h-4 w-4" />
       </Btn>

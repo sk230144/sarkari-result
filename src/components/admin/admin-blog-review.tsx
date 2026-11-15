@@ -41,7 +41,7 @@ export function AdminBlogReview({ initial, ready }: { initial: PendingPost[]; re
     <section className="rounded-2xl border border-[var(--color-c-border)] bg-[var(--color-c-surface-1)] p-5">
       <h2 className="mb-1 flex items-center gap-2 text-[15px] font-bold text-[var(--color-c-text)]">
         <BookOpen className="h-4 w-4 text-[var(--color-c-lime)]" /> Blog review
-        {items.length > 0 && <span className="rounded-full bg-[var(--color-c-lime)] px-2 text-[11px] font-bold text-black">{items.length}</span>}
+        {items.length > 0 && <span className="rounded-full bg-[var(--color-c-lime)] px-2 text-[11px] font-bold text-[var(--color-c-on-accent)]">{items.length}</span>}
       </h2>
       <p className="mb-4 text-[12px] text-[var(--color-c-muted)]">Posts submitted by users. Approving publishes them on /blog immediately.</p>
       {!ready ? (
@@ -64,7 +64,7 @@ export function AdminBlogReview({ initial, ready }: { initial: PendingPost[]; re
                   <a href={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-c-border)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--color-c-text-4)] hover:text-[var(--color-c-text)]">
                     Preview <ExternalLink className="h-3 w-3" />
                   </a>
-                  <button type="button" disabled={busy === p.id} onClick={() => act(p.id, "approve")} className="inline-flex items-center gap-1 rounded-lg bg-[var(--color-c-lime)] px-2.5 py-1.5 text-[11px] font-bold text-black disabled:opacity-60">
+                  <button type="button" disabled={busy === p.id} onClick={() => act(p.id, "approve")} className="inline-flex items-center gap-1 rounded-lg bg-[var(--color-c-lime)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--color-c-on-accent)] disabled:opacity-60">
                     {busy === p.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />} Approve
                   </button>
                   <button type="button" onClick={() => setRejecting(rejecting === p.id ? null : p.id)} className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 px-2.5 py-1.5 text-[11px] font-semibold text-red-300 hover:bg-red-500/10">

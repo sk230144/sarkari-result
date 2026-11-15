@@ -189,7 +189,7 @@ export function ProfileAside() {
           <Mail className="h-3.5 w-3.5 text-[var(--color-c-muted)]" />
           Inbox
           {unread > 0 && (
-            <span className="rounded-full bg-[var(--color-c-lime)] px-1.5 text-[10px] font-bold text-black">{unread}</span>
+            <span className="rounded-full bg-[var(--color-c-lime)] px-1.5 text-[10px] font-bold text-[var(--color-c-on-accent)]">{unread}</span>
           )}
         </h2>
         {extras.messages.length === 0 ? (
@@ -228,7 +228,7 @@ export function ProfileAside() {
                       <span className="mr-auto truncate font-mono text-[10px] text-[var(--color-c-text-4)]">{m.senderEmail}</span>
                       <a
                         href={`mailto:${m.senderEmail}`}
-                        className="rounded-md bg-[var(--color-c-lime)] px-2 py-1 text-[10px] font-bold text-black"
+                        className="rounded-md bg-[var(--color-c-lime)] px-2 py-1 text-[10px] font-bold text-[var(--color-c-on-accent)]"
                       >
                         Reply
                       </a>
@@ -495,7 +495,7 @@ export function ProfileAside() {
           <Palette className="h-3.5 w-3.5 text-[var(--color-c-lime)]" />
           Profile Themes
           {!proAccess && (
-            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-1.5 py-px text-[9px] font-bold text-black">
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-[var(--color-c-lime)] px-1.5 py-px text-[9px] font-bold text-[var(--color-c-on-accent)]">
               <Lock className="h-2.5 w-2.5" /> PRO+
             </span>
           )}

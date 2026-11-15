@@ -366,7 +366,7 @@ export default function InterviewAssistantPage() {
               </p>
               <a
                 href="#download"
-                className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-c-green)] px-8 py-4 text-sm font-bold text-black shadow-[0_0_35px_rgba(74,222,128,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_50px_rgba(74,222,128,0.65)]"
+                className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-c-green)] px-8 py-4 text-sm font-bold text-[var(--color-c-on-accent)] shadow-[0_0_35px_rgba(74,222,128,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_50px_rgba(74,222,128,0.65)]"
               >
                 <DownloadIcon className="h-4 w-4" />
                 Download the app

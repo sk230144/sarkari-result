@@ -38,7 +38,7 @@ const TAG_STYLES: Record<Tag, { pill: string; dot: string }> = {
   "DSA Sheets": { pill: "bg-amber-400/15 text-amber-300", dot: "bg-amber-400" },
   Interview: { pill: "bg-[var(--color-c-violet-soft)]/20 text-[var(--color-c-violet-soft)]", dot: "bg-[var(--color-c-violet-soft)]" },
   Applied: { pill: "bg-[var(--color-c-emerald)]/20 text-[var(--color-c-lime-soft)]", dot: "bg-[var(--color-c-emerald)]" },
-  Other: { pill: "bg-white/10 text-[var(--color-c-text-4)]", dot: "bg-[var(--color-c-outline)]" },
+  Other: { pill: "bg-c-fg/10 text-[var(--color-c-text-4)]", dot: "bg-[var(--color-c-outline)]" },
 };
 
 const COLUMNS: { status: Status; label: string; dot: string; glow: string; badge: string; ring: string; bg: string }[] = [
@@ -552,7 +552,7 @@ export function TaskBoard() {
                 if (!e.currentTarget.contains(e.relatedTarget as Node)) setOverCol(null);
               }}
               onDrop={() => drop(col.status)}
-              className={`flex min-h-[420px] flex-col rounded-2xl p-4 transition-all lg:min-h-[500px] ${col.bg} ${
+              className={`flex min-h-[220px] flex-col rounded-2xl p-4 transition-all lg:min-h-[500px] ${col.bg} ${
                 overCol === col.status ? "ring-2 ring-[var(--color-c-emerald)]/50" : ""
               }`}
               style={{ boxShadow: col.ring }}
@@ -597,7 +597,7 @@ export function TaskBoard() {
                   [0, 1].map((i) => <div key={i} className="h-[108px] animate-pulse rounded-xl bg-[var(--color-c-charcoal)]/60" />)}
 
                 {!board.loading && total === 0 && col.status === "todo" && (
-                  <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-white/10 px-4 py-8 text-center">
+                  <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-c-fg/10 px-4 py-8 text-center">
                     <Sparkles className="h-5 w-5 text-[var(--color-c-emerald)]" />
                     <p className="text-[13px] font-semibold text-[var(--color-c-text)]">Your board is empty</p>
                     <p className="text-[12px] text-[var(--color-c-outline)]">Add your first task, or start with a few suggestions.</p>
@@ -692,7 +692,7 @@ export function TaskBoard() {
                             disabled={idx === 0}
                             aria-label={`Move "${task.title}" back`}
                             title="Move back"
-                            className="rounded p-1 transition-colors hover:bg-white/5 hover:text-[var(--color-c-text)] disabled:opacity-25"
+                            className="rounded p-1 transition-colors hover:bg-c-fg/5 hover:text-[var(--color-c-text)] disabled:opacity-25"
                           >
                             <ChevronLeft className="h-4 w-4" />
                           </button>
@@ -702,7 +702,7 @@ export function TaskBoard() {
                             disabled={idx === ORDER.length - 1}
                             aria-label={`Move "${task.title}" forward`}
                             title="Move forward"
-                            className="rounded p-1 transition-colors hover:bg-white/5 hover:text-[var(--color-c-text)] disabled:opacity-25"
+                            className="rounded p-1 transition-colors hover:bg-c-fg/5 hover:text-[var(--color-c-text)] disabled:opacity-25"
                           >
                             <ChevronRight className="h-4 w-4" />
                           </button>
@@ -711,7 +711,7 @@ export function TaskBoard() {
                             onClick={() => setEditor({ task, status: task.status })}
                             aria-label={`Edit "${task.title}"`}
                             title="Edit"
-                            className="rounded p-1 transition-colors hover:bg-white/5 hover:text-[var(--color-c-text)]"
+                            className="rounded p-1 transition-colors hover:bg-c-fg/5 hover:text-[var(--color-c-text)]"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>

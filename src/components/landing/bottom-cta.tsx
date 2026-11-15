@@ -30,7 +30,7 @@ export function BottomCta() {
               </p>
               <a
                 href="/jobs"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-c-green)] px-7 py-3.5 text-sm font-bold text-black shadow-[0_0_20px_rgba(74,222,128,0.3)] transition-all hover:bg-[var(--color-c-emerald-2)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-c-green)] px-7 py-3.5 text-sm font-bold text-[var(--color-c-on-accent)] shadow-[0_0_20px_rgba(74,222,128,0.3)] transition-all hover:bg-[var(--color-c-emerald-2)]"
               >
                 <span>Search jobs →</span>
               </a>

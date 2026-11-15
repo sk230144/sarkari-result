@@ -116,18 +116,18 @@ export function CodePanel({
   const passed = cases?.filter((c) => c.pass).length ?? 0;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0f0c]">
+    <div className="overflow-hidden rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h0d0f0c)]">
       {/* toolbar */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] bg-[#121510] px-3 py-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-c-fg/[0.06] bg-[var(--color-c-h121510)] px-3 py-2">
         <div className="relative">
           <select
             aria-label="Language"
             value={lang}
             onChange={(e) => switchLanguage(e.target.value as CodeLanguage)}
-            className="h-8 cursor-pointer appearance-none rounded-lg border border-white/10 bg-[#1a1d18] pl-3 pr-8 font-mono text-[12px] font-bold text-[var(--color-c-text)] focus:border-[var(--color-c-lime)]/60 focus:outline-none"
+            className="h-8 cursor-pointer appearance-none rounded-lg border border-c-fg/10 bg-[var(--color-c-h1a1d18)] pl-3 pr-8 font-mono text-[12px] font-bold text-[var(--color-c-text)] focus:border-[var(--color-c-lime)]/60 focus:outline-none"
           >
             {CODE_LANGUAGES.map((l) => (
-              <option key={l.key} value={l.key} className="bg-[#1a1d18]">
+              <option key={l.key} value={l.key} className="bg-[var(--color-c-h1a1d18)]">
                 {l.label}
                 {l.runsIn === "server" && server === false ? " (not available)" : ""}
               </option>
@@ -148,7 +148,7 @@ export function CodePanel({
               onChange(STARTERS[lang], lang);
               setCases(null);
             }}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-c-dim)] transition-colors hover:bg-white/10 hover:text-[var(--color-c-text)]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-c-dim)] transition-colors hover:bg-c-fg/10 hover:text-[var(--color-c-text)]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -156,7 +156,7 @@ export function CodePanel({
             type="button"
             onClick={runCustom}
             disabled={running || unavailable}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[12px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-c-fg/10 px-3 text-[12px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <FlaskConical className="h-3.5 w-3.5" />
             Custom input
@@ -166,7 +166,7 @@ export function CodePanel({
             onClick={runTests}
             disabled={running || unavailable}
             title="Run against the examples (Ctrl + Enter)"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3.5 text-[12px] font-bold text-black transition-transform hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--color-c-lime)] px-3.5 text-[12px] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
           >
             {running ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5 fill-current" />}
             Run tests
@@ -179,7 +179,7 @@ export function CodePanel({
         <div
           ref={gutter}
           aria-hidden
-          className="w-11 shrink-0 select-none overflow-hidden border-r border-white/[0.05] bg-[#0b0d0a] py-3 pr-2 text-right text-[var(--color-c-dim)]/70"
+          className="w-11 shrink-0 select-none overflow-hidden border-r border-c-fg/[0.05] bg-[var(--color-c-h0b0d0a)] py-3 pr-2 text-right text-[var(--color-c-dim)]/70"
         >
           {Array.from({ length: lineCount }, (_, i) => (
             <div key={i}>{i + 1}</div>
@@ -198,20 +198,20 @@ export function CodePanel({
           onScroll={(e) => {
             if (gutter.current) gutter.current.scrollTop = e.currentTarget.scrollTop;
           }}
-          className="h-full flex-1 resize-none whitespace-pre bg-transparent px-4 py-3 text-[#e6f0da] caret-[var(--color-c-lime)] outline-none [tab-size:4] selection:bg-[var(--color-c-lime)]/25"
+          className="h-full flex-1 resize-none whitespace-pre bg-transparent px-4 py-3 text-[var(--color-c-he6f0da)] caret-[var(--color-c-lime)] outline-none [tab-size:4] selection:bg-[var(--color-c-lime)]/25"
         />
       </div>
 
       {unavailable && (
-        <p className="border-t border-white/[0.06] bg-amber-500/[0.06] px-4 py-2.5 text-[12px] text-amber-300">
+        <p className="border-t border-c-fg/[0.06] bg-amber-500/[0.06] px-4 py-2.5 text-[12px] text-amber-300">
           {meta.label} needs the server compiler, which isn&apos;t switched on yet. Switch to JavaScript or Python to run your code.
           You can still write and submit {meta.label} and it will be reviewed.
         </p>
       )}
 
       {/* console */}
-      <div className="border-t border-white/[0.06] bg-[#111410]">
-        <div className="flex items-center gap-1 border-b border-white/[0.05] px-3">
+      <div className="border-t border-c-fg/[0.06] bg-[var(--color-c-h111410)]">
+        <div className="flex items-center gap-1 border-b border-c-fg/[0.05] px-3">
           {(["tests", "custom"] as const).map((t) => (
             <button
               key={t}
@@ -277,14 +277,14 @@ export function CodePanel({
                   onChange={(e) => setCustomIn(e.target.value.slice(0, 10_000))}
                   rows={5}
                   spellCheck={false}
-                  className="w-full resize-y rounded-lg border border-white/10 bg-[#0b0d0a] p-2 font-mono text-[12px] text-[var(--color-c-text)] outline-none focus:border-[var(--color-c-lime)]/50"
+                  className="w-full resize-y rounded-lg border border-c-fg/10 bg-[var(--color-c-h0b0d0a)] p-2 font-mono text-[12px] text-[var(--color-c-text)] outline-none focus:border-[var(--color-c-lime)]/50"
                 />
               </label>
               <div>
                 <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-dim)]">
                   stdout {customOut?.timeMs != null && `· ${customOut.timeMs} ms`}
                 </span>
-                <pre className="min-h-[118px] whitespace-pre-wrap break-words rounded-lg border border-white/10 bg-[#0b0d0a] p-2 font-mono text-[12px] text-[var(--color-c-text)]">
+                <pre className="min-h-[118px] whitespace-pre-wrap break-words rounded-lg border border-c-fg/10 bg-[var(--color-c-h0b0d0a)] p-2 font-mono text-[12px] text-[var(--color-c-text)]">
                   {running && tab === "custom" ? "Running…" : customOut ? customOut.stdout || (customOut.stderr ? "" : "(no output)") : "Press Custom input to run."}
                   {customOut?.stderr && <span className="text-red-300">{(customOut.stdout ? "\n" : "") + customOut.stderr}</span>}
                 </pre>
@@ -302,7 +302,7 @@ function IO({ label, value, tone }: { label: string; value: string; tone?: "ok" 
     <div className="min-w-0">
       <p className="mb-1 text-[9px] font-bold uppercase tracking-wider text-[var(--color-c-dim)]">{label}</p>
       <pre
-        className={`max-h-24 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-black/40 p-2 ${
+        className={`max-h-24 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-c-shade/40 p-2 ${
           tone === "ok" ? "text-[var(--color-c-lime)]" : tone === "bad" ? "text-red-200" : "text-[var(--color-c-text-4)]"
         }`}
       >

@@ -53,7 +53,7 @@ export function TaskModal({
   return (
     <Modal label={task ? "Edit task" : "Add new task"} onClose={onClose} className="max-h-[92vh] max-w-lg">
       <form onSubmit={submit} className="flex min-h-0 flex-col">
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-c-fg/[0.06] px-6 py-4">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-c-emerald)]" />
             <h3 className="text-base font-bold text-[var(--color-c-text)]">{task ? "Edit Task" : "Add New Task"}</h3>
@@ -146,7 +146,7 @@ export function TaskModal({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] px-6 py-4">
+        <div className="flex items-center justify-between gap-2 border-t border-c-fg/[0.06] px-6 py-4">
           {task && onDelete ? (
             <button
               type="button"
@@ -214,7 +214,7 @@ export function ArchiveModal({
 
   return (
     <Modal label="Task archive" onClose={onClose} className="h-[min(80vh,640px)] max-w-lg">
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-6 py-4">
+      <div className="flex items-center justify-between border-b border-c-fg/[0.06] px-6 py-4">
         <div className="flex items-center gap-2">
           <Archive className="h-4 w-4 text-[var(--color-c-emerald)]" />
           <h3 className="text-base font-bold text-[var(--color-c-text)]">Archive</h3>
@@ -258,7 +258,7 @@ export function ArchiveModal({
                       onClick={() => act(t.id, () => onRestore(t))}
                       aria-label={`Restore "${t.title}"`}
                       title="Restore to board"
-                      className="rounded-lg p-1.5 text-[var(--color-c-outline)] hover:bg-white/5 hover:text-[var(--color-c-emerald)]"
+                      className="rounded-lg p-1.5 text-[var(--color-c-outline)] hover:bg-c-fg/5 hover:text-[var(--color-c-emerald)]"
                     >
                       <RotateCcw className="h-4 w-4" />
                     </button>

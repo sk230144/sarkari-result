@@ -135,7 +135,7 @@ export function Kicker({
 }) {
   if (solid) {
     return (
-      <span className="inline-block -rotate-2 rounded-md bg-[var(--color-c-lime)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-black shadow-[0_0_24px_rgba(163,230,53,0.35)]">
+      <span className="inline-block -rotate-2 rounded-md bg-[var(--color-c-lime)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--color-c-on-accent)] shadow-[0_0_24px_rgba(163,230,53,0.35)]">
         {children}
       </span>
     );
@@ -180,14 +180,14 @@ export function GenerateCta({
     <button
       type="button"
       onClick={scrollToGenerator}
-      className={`cl-glow group relative inline-flex items-center overflow-hidden rounded-xl bg-[var(--color-c-lime)] font-bold text-black transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
+      className={`cl-glow group relative inline-flex items-center overflow-hidden rounded-xl bg-[var(--color-c-lime)] font-bold text-[var(--color-c-on-accent)] transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
         size === "lg" ? "gap-3 px-8 py-4 text-[16px]" : "gap-2 px-6 py-3 text-[13px]"
       }`}
     >
       {/* Sheen that sweeps across on hover */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/40 opacity-0 blur-md transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
+        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-c-fg/40 opacity-0 blur-md transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
       />
       <span className="relative">{label}</span>
       {size === "lg" ? (

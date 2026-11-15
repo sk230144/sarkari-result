@@ -18,7 +18,7 @@ export type AdminPost = {
 const BADGE: Record<AdminPost["status"], string> = {
   published: "bg-[var(--color-c-lime)]/15 text-[var(--color-c-lime)]",
   pending: "bg-sky-400/15 text-sky-300",
-  draft: "bg-white/10 text-[var(--color-c-muted)]",
+  draft: "bg-c-fg/10 text-[var(--color-c-muted)]",
   rejected: "bg-amber-400/15 text-amber-300",
 };
 
@@ -55,7 +55,7 @@ export function AdminBlogPosts({ initial, ready }: { initial: AdminPost[]; ready
           <Library className="h-4 w-4 text-[var(--color-c-lime)]" /> All blog posts
           <span className="text-[12px] font-medium text-[var(--color-c-dim)]">({items.length})</span>
         </h2>
-        <Link href="/blog/new" className="ml-auto inline-flex items-center gap-1 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-black">
+        <Link href="/blog/new" className="ml-auto inline-flex items-center gap-1 rounded-lg bg-[var(--color-c-lime)] px-3 py-1.5 text-[12px] font-bold text-[var(--color-c-on-accent)]">
           <Plus className="h-3.5 w-3.5" /> New post
         </Link>
       </div>
@@ -110,10 +110,10 @@ export function AdminBlogPosts({ initial, ready }: { initial: AdminPost[]; ready
                     </div>
                   ) : (
                     <div className="flex items-center gap-1">
-                      <a href={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" title="View" className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-c-muted)] hover:bg-white/5 hover:text-[var(--color-c-text)]">
+                      <a href={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" title="View" className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-c-muted)] hover:bg-c-fg/5 hover:text-[var(--color-c-text)]">
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
-                      <Link href={`/blog/edit/${p.id}`} title="Edit" className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-c-muted)] hover:bg-white/5 hover:text-[var(--color-c-lime)]">
+                      <Link href={`/blog/edit/${p.id}`} title="Edit" className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-c-muted)] hover:bg-c-fg/5 hover:text-[var(--color-c-lime)]">
                         <PenLine className="h-3.5 w-3.5" />
                       </Link>
                       <button type="button" title="Delete" onClick={() => setConfirm(p.id)} className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-c-muted)] hover:bg-red-500/10 hover:text-red-300">

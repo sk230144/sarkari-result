@@ -4,6 +4,7 @@ import { HeaderNav } from "@/components/header/header-nav";
 import { NotificationBell } from "@/components/header/notification-bell";
 import { InterviewHistoryButton } from "@/components/header/interview-history-button";
 import { PaymentsButton } from "@/components/header/payments-button";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export function Topbar({
   collapsed,
@@ -21,8 +22,8 @@ export function Topbar({
         fullWidth ? "" : collapsed ? "lg:left-20" : "lg:left-72"
       }`}
     >
-      <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6">
-        <div className="flex min-w-0 items-center gap-4">
+      <div className="flex h-16 w-full items-center justify-between gap-3 px-4 max-[359px]:gap-2 max-[359px]:px-3 sm:px-6">
+        <div className="flex min-w-0 items-center gap-4 max-[359px]:gap-2.5">
           {!fullWidth && (
             <button
               type="button"
@@ -36,9 +37,12 @@ export function Topbar({
           <HeaderNav />
         </div>
 
-        <div className="flex items-center gap-2">
-          <InterviewHistoryButton />
-          <PaymentsButton />
+        <div className="flex items-center gap-2 max-[359px]:gap-1">
+          <ThemeToggle />
+          <span className="hidden sm:contents">
+            <InterviewHistoryButton />
+            <PaymentsButton />
+          </span>
           <NotificationBell />
           <AccountMenu />
         </div>

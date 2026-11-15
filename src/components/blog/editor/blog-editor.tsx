@@ -276,7 +276,7 @@ export function BlogEditor({ id }: { id?: string }) {
         </span>
         <p className="text-[17px] font-bold text-[var(--color-c-text)]">Sign in to write a post</p>
         <p className="text-[13px] text-[var(--color-c-muted)]">Posts are reviewed by the Job Alert 24 team before they go live.</p>
-        <Link href={`/login?next=${id ? `/blog/edit/${id}` : "/blog/new"}`} className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-black">
+        <Link href={`/login?next=${id ? `/blog/edit/${id}` : "/blog/new"}`} className="rounded-xl bg-[var(--color-c-lime)] px-5 py-2.5 text-[13px] font-bold text-[var(--color-c-on-accent)]">
           Sign in
         </Link>
       </div>
@@ -296,7 +296,7 @@ export function BlogEditor({ id }: { id?: string }) {
   const tagMatches = BLOG_TAGS.filter((t) => !tags.includes(t.name) && t.name.toLowerCase().includes(tagQuery.trim().toLowerCase()));
   const label = "mb-2 flex items-center gap-2 font-mono text-[12px] font-bold text-[var(--color-c-text)]";
   const input =
-    "w-full rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-[13px] text-[var(--color-c-text)] outline-none transition-colors placeholder:text-[var(--color-c-dim)] focus:border-[var(--color-c-lime)]/50";
+    "w-full rounded-full border border-c-fg/10 bg-c-fg/[0.04] px-4 py-2.5 text-[13px] text-[var(--color-c-text)] outline-none transition-colors placeholder:text-[var(--color-c-dim)] focus:border-[var(--color-c-lime)]/50";
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-20 pt-4 sm:px-6 lg:px-8">
@@ -306,7 +306,7 @@ export function BlogEditor({ id }: { id?: string }) {
           <p className="mt-1 text-[13px] text-[var(--color-c-muted)]">Write your next masterpiece</p>
         </div>
         {loaded && (
-          <span className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">
+          <span className="rounded-full border border-c-fg/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-c-muted)]">
             {loaded.status === "pending" ? "In review" : loaded.status}
           </span>
         )}
@@ -335,7 +335,7 @@ export function BlogEditor({ id }: { id?: string }) {
         <p className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/[0.07] px-4 py-2.5 text-[12px] text-amber-200">Reviewer note: {loaded.reviewNote}</p>
       )}
       {locked && (
-        <p className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-[12px] text-[var(--color-c-muted)]">This post is published and can&apos;t be edited here.</p>
+        <p className="mt-4 rounded-xl border border-c-fg/10 bg-c-fg/[0.03] px-4 py-2.5 text-[12px] text-[var(--color-c-muted)]">This post is published and can&apos;t be edited here.</p>
       )}
       {livePost && admin && (
         <p className="mt-4 rounded-xl border border-[var(--color-c-lime)]/25 bg-[var(--color-c-lime)]/[0.06] px-4 py-2.5 text-[12px] text-[var(--color-c-lime)]">
@@ -346,11 +346,11 @@ export function BlogEditor({ id }: { id?: string }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         {/* editor column */}
         <div className="min-w-0">
-          <p className="mb-3 flex items-center gap-2 border-b border-white/[0.07] pb-3 font-mono text-[14px] font-bold text-[var(--color-c-text)]">
+          <p className="mb-3 flex items-center gap-2 border-b border-c-fg/[0.07] pb-3 font-mono text-[14px] font-bold text-[var(--color-c-text)]">
             <Type className="h-4 w-4 text-[var(--color-c-lime)]" /> Content Editor
           </p>
-          <div className="blog-editor overflow-hidden rounded-2xl border border-white/[0.08] bg-[#131612]">
-            {editor ? <Toolbar editor={editor} onImage={imageForEditor} /> : <div className="h-12 border-b border-white/[0.07]" />}
+          <div className="blog-editor overflow-hidden rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h131612)]">
+            {editor ? <Toolbar editor={editor} onImage={imageForEditor} /> : <div className="h-12 border-b border-c-fg/[0.07]" />}
             {editor ? (
               <EditorContent editor={editor} />
             ) : (
@@ -359,7 +359,7 @@ export function BlogEditor({ id }: { id?: string }) {
               </div>
             )}
           </div>
-          <div className="mt-3 rounded-2xl border border-white/[0.07] bg-[#131612] px-4 py-3">
+          <div className="mt-3 rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h131612)] px-4 py-3">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--color-c-muted)]">
               <span>
                 <b className={words < WORDS_MIN || over ? "text-red-400" : "text-[var(--color-c-lime)]"}>{words}</b> / {WORDS_MAX} words
@@ -372,7 +372,7 @@ export function BlogEditor({ id }: { id?: string }) {
                 {over ? `${words - WORDS_MAX} words over the limit` : need ? `Need ${need} more` : "Ready to submit"}
               </span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-c-fg/[0.06]">
               <motion.div
                 className={`h-full rounded-full ${over ? "bg-red-400" : words >= WORDS_MIN ? "bg-[var(--color-c-lime)]" : "bg-[var(--color-c-lime)]/50"}`}
                 animate={{ width: `${Math.min(100, (words / WORDS_MAX) * 100)}%` }}
@@ -384,8 +384,8 @@ export function BlogEditor({ id }: { id?: string }) {
 
         {/* side panel */}
         <div className="space-y-4">
-          <section className="rounded-2xl border border-white/[0.08] bg-[#131612] p-4">
-            <div className="mb-4 flex items-center justify-between border-b border-white/[0.07] pb-3">
+          <section className="rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h131612)] p-4">
+            <div className="mb-4 flex items-center justify-between border-b border-c-fg/[0.07] pb-3">
               <p className="flex items-center gap-2 font-mono text-[14px] font-bold text-[var(--color-c-text)]">
                 <span className="h-2 w-2 rounded-full bg-[var(--color-c-lime)]" /> Blog Details
               </p>
@@ -429,7 +429,7 @@ export function BlogEditor({ id }: { id?: string }) {
                   type="button"
                   onClick={checkSlug}
                   disabled={!slug || slugState === "checking" || locked}
-                  className="shrink-0 rounded-full border border-white/10 px-4 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)] disabled:opacity-50"
+                  className="shrink-0 rounded-full border border-c-fg/10 px-4 text-[12px] font-semibold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)] disabled:opacity-50"
                 >
                   {slugState === "checking" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Check"}
                 </button>
@@ -448,17 +448,17 @@ export function BlogEditor({ id }: { id?: string }) {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-white/[0.08] bg-[#131612]">
+          <section className="rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h131612)]">
             <button type="button" onClick={() => setOptionalOpen((v) => !v)} className="flex w-full items-center justify-between px-4 py-3.5">
               <span className="flex items-center gap-2 font-mono text-[14px] font-bold text-[var(--color-c-text)]">
-                <span className="h-2 w-2 rounded-full bg-white/30" /> Optional Details
+                <span className="h-2 w-2 rounded-full bg-c-fg/30" /> Optional Details
               </span>
               {optionalOpen ? <ChevronUp className="h-4 w-4 text-[var(--color-c-dim)]" /> : <ChevronDown className="h-4 w-4 text-[var(--color-c-dim)]" />}
             </button>
             <AnimatePresence initial={false}>
               {optionalOpen && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                  <div className="space-y-4 border-t border-white/[0.07] p-4">
+                  <div className="space-y-4 border-t border-c-fg/[0.07] p-4">
                     <label className="block">
                       <span className={label}>
                         <User className="h-3.5 w-3.5" /> Author Name
@@ -488,7 +488,7 @@ export function BlogEditor({ id }: { id?: string }) {
                             type="button"
                             onClick={() => setCoverMode(m)}
                             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[12px] font-bold transition-colors ${
-                              coverMode === m ? "bg-[var(--color-c-lime)] text-black" : "border border-white/10 text-[var(--color-c-text-4)] hover:text-[var(--color-c-text)]"
+                              coverMode === m ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]" : "border border-c-fg/10 text-[var(--color-c-text-4)] hover:text-[var(--color-c-text)]"
                             }`}
                           >
                             {m === "upload" ? <UploadCloud className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
@@ -497,7 +497,7 @@ export function BlogEditor({ id }: { id?: string }) {
                         ))}
                       </div>
                       {coverUrl ? (
-                        <div className="relative overflow-hidden rounded-xl border border-white/10">
+                        <div className="relative overflow-hidden rounded-xl border border-c-fg/10">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={coverUrl} alt="Cover preview" className="aspect-[16/9] w-full object-cover" />
                           <button
@@ -518,7 +518,7 @@ export function BlogEditor({ id }: { id?: string }) {
                           type="button"
                           disabled={coverBusy || locked}
                           onClick={() => coverInput.current?.click()}
-                          className="flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-white/15 px-4 py-7 text-center transition-colors hover:border-[var(--color-c-lime)]/40"
+                          className="flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-c-fg/15 px-4 py-7 text-center transition-colors hover:border-[var(--color-c-lime)]/40"
                         >
                           {coverBusy ? <Loader2 className="h-5 w-5 animate-spin text-[var(--color-c-lime)]" /> : <UploadCloud className="h-5 w-5 text-[var(--color-c-muted)]" />}
                           <span className="font-mono text-[12px] font-bold text-[var(--color-c-text-4)]">{coverBusy ? "Uploading…" : "Click to upload"}</span>
@@ -555,7 +555,7 @@ export function BlogEditor({ id }: { id?: string }) {
                       <span className={label}>
                         <Tag className="h-3.5 w-3.5" /> Tags
                       </span>
-                      <label className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 focus-within:border-[var(--color-c-lime)]/50">
+                      <label className="flex items-center gap-2 rounded-full border border-c-fg/10 bg-c-fg/[0.04] px-4 py-2.5 focus-within:border-[var(--color-c-lime)]/50">
                         <input
                           value={tagQuery}
                           disabled={locked || tags.length >= TAGS_MAX}
@@ -576,7 +576,7 @@ export function BlogEditor({ id }: { id?: string }) {
                             initial={{ opacity: 0, y: -4 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -4 }}
-                            className="absolute z-20 mt-1.5 max-h-56 w-full overflow-y-auto rounded-2xl border border-white/10 bg-[#1a1d18] p-1.5 shadow-xl"
+                            className="absolute z-20 mt-1.5 max-h-56 w-full overflow-y-auto rounded-2xl border border-c-fg/10 bg-[var(--color-c-h1a1d18)] p-1.5 shadow-xl"
                           >
                             {tagMatches.map((t) => (
                               <button
@@ -587,7 +587,7 @@ export function BlogEditor({ id }: { id?: string }) {
                                   setTagQuery("");
                                   setDirty(true);
                                 }}
-                                className="flex w-full items-center rounded-lg px-2.5 py-2 text-left text-[13px] text-[var(--color-c-text-4)] hover:bg-white/[0.06] hover:text-[var(--color-c-text)]"
+                                className="flex w-full items-center rounded-lg px-2.5 py-2 text-left text-[13px] text-[var(--color-c-text-4)] hover:bg-c-fg/[0.06] hover:text-[var(--color-c-text)]"
                               >
                                 {t.name}
                               </button>
@@ -623,13 +623,13 @@ export function BlogEditor({ id }: { id?: string }) {
             </AnimatePresence>
           </section>
 
-          <section className="space-y-2.5 rounded-2xl border border-white/[0.08] bg-[#131612] p-4">
+          <section className="space-y-2.5 rounded-2xl border border-c-fg/[0.08] bg-[var(--color-c-h131612)] p-4">
             {!(livePost && admin) && (
             <button
               type="button"
               disabled={!!saving || locked}
               onClick={() => save("draft")}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 py-2.5 font-mono text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-white/25 hover:text-[var(--color-c-text)] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-c-fg/10 py-2.5 font-mono text-[13px] font-bold text-[var(--color-c-text-4)] transition-colors hover:border-c-fg/25 hover:text-[var(--color-c-text)] disabled:opacity-50"
             >
               {saving === "draft" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               Save as Draft
@@ -639,7 +639,7 @@ export function BlogEditor({ id }: { id?: string }) {
               type="button"
               disabled={!canSubmit || !!saving}
               onClick={() => save("submit")}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-c-lime)] py-2.5 font-mono text-[13px] font-bold text-black transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#5d7a35] disabled:text-black/70"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-c-lime)] py-2.5 font-mono text-[13px] font-bold text-[var(--color-c-on-accent)] transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-[var(--color-c-h5d7a35)] disabled:text-[var(--color-c-on-accent)]/70"
             >
               {saving === "submit" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               {livePost && admin ? "Update post" : admin ? "Publish" : "Submit for Review"}
@@ -669,7 +669,7 @@ export function BlogEditor({ id }: { id?: string }) {
             exit={{ opacity: 0, y: 12 }}
             role="status"
             className={`fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full px-4 py-2.5 text-[13px] font-semibold shadow-xl ${
-              toast.kind === "ok" ? "bg-[var(--color-c-lime)] text-black" : "bg-red-500 text-white"
+              toast.kind === "ok" ? "bg-[var(--color-c-lime)] text-[var(--color-c-on-accent)]" : "bg-red-500 text-white"
             }`}
           >
             <span className="inline-flex items-center gap-2">

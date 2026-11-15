@@ -127,7 +127,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </header>
 
         {post.coverUrl && (
-          <div className="mx-auto mt-9 max-w-5xl overflow-hidden rounded-[26px] border border-white/[0.08] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.95)]">
+          <div className="mx-auto mt-9 max-w-5xl overflow-hidden rounded-[26px] border border-c-fg/[0.08] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.95)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={post.coverUrl} alt={post.title} className="aspect-[16/9] w-full object-cover" />
           </div>
@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div className="hidden lg:block">
                 <TableOfContents items={toc} />
               </div>
-              <div className="rounded-2xl border border-white/[0.07] bg-[#141713] p-4">
+              <div className="rounded-2xl border border-c-fg/[0.07] bg-[var(--color-c-h141713)] p-4">
                 <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-c-dim)]">Share this post</p>
                 <ShareButtons title={post.title} />
               </div>

@@ -26,20 +26,37 @@ if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)")
 document.documentElement.setAttribute("data-theme",t);
 }catch(e){}})();`;
 
+/** The reader's own theme: what they picked, else their system setting. */
+export function savedTheme(): Theme {
+  try {
+    const t = localStorage.getItem(STORAGE_KEY);
+    if (t === "light" || t === "dark") return t;
+  } catch {
+    /* blocked storage */
+  }
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+/** Fired when something other than the switch changes <html data-theme> (see ThemeLock). */
+export const THEME_SYNC_EVENT = "ja24-theme-sync";
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Server renders dark; the pre-paint script has already set the real value
   // on <html>, and the effect below reconciles React's copy after mount.
   const [theme, setThemeState] = useState<Theme>("dark");
 
-  /* eslint-disable react-hooks/set-state-in-effect -- must read the DOM post-mount */
   useEffect(() => {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "light" || attr === "dark") setThemeState(attr);
+    const read = () => {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "light" || attr === "dark") setThemeState(attr);
+    };
+    read();
     // Enables the colour transition only after the initial theme is settled,
     // so the first paint doesn't animate from dark to light.
     document.documentElement.setAttribute("data-theme-ready", "");
+    window.addEventListener(THEME_SYNC_EVENT, read);
+    return () => window.removeEventListener(THEME_SYNC_EVENT, read);
   }, []);
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);
