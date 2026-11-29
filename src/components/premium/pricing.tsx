@@ -11,7 +11,7 @@ import { PLANS, QUARTERLY_SAVING, QUOTAS, daysLeft, inr, type PlanKey, type Prem
 
 const FEATURES = [
   { icon: Target, tint: "text-red-400", label: "Fresh job alerts", free: "Limited", pro: "25x more jobs" },
-  { icon: Zap, tint: "text-amber-300", label: "AI Apply Extension", free: "Limited", pro: "One-click autofill" },
+  { icon: Zap, tint: "text-amber-300", label: "AI Interview Assistant", free: "Limited", pro: "One-click autofill" },
   { icon: BarChart3, tint: "text-sky-400", label: "Resume match score", free: `${QUOTAS.free.analysis} / month`, pro: `${QUOTAS.pro.analysis} / month` },
   { icon: Mail, tint: "text-[var(--color-c-muted)]", label: "AI cover letters", free: `${QUOTAS.free.letter} / month`, pro: `${QUOTAS.pro.letter} / month` },
   { icon: Mic, tint: "text-[var(--color-c-muted)]", label: "Mock interviews", free: `${QUOTAS.free.interview} / month`, pro: `${QUOTAS.pro.interview} / month` },
@@ -48,7 +48,7 @@ function loadCashfree(): Promise<void> {
 
 const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "");
 
-const noop = () => () => {};
+const noop = () => () => { };
 
 export function Pricing() {
   const reduce = useReducedMotion();
@@ -217,9 +217,8 @@ export function Pricing() {
                   role="radio"
                   aria-checked={on}
                   onClick={() => setPlan(k)}
-                  className={`relative flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all ${
-                    on ? "border-[var(--color-c-lime)]/70 bg-[var(--color-c-lime)]/[0.09]" : "border-c-fg/10 bg-c-shade/10 hover:border-c-fg/25"
-                  }`}
+                  className={`relative flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all ${on ? "border-[var(--color-c-lime)]/70 bg-[var(--color-c-lime)]/[0.09]" : "border-c-fg/10 bg-c-shade/10 hover:border-c-fg/25"
+                    }`}
                 >
                   {k === "quarterly" && QUARTERLY_SAVING > 0 && (
                     <span className="absolute -top-2.5 left-4 rounded-full bg-[var(--color-c-lime)] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-[var(--color-c-on-accent)]">

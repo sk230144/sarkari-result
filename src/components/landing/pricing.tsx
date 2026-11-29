@@ -9,7 +9,7 @@ import { Reveal3D, Tilt } from "./motion-kit";
 
 const FEATURES = [
   { icon: "◎", color: "text-red-400", label: "Fresh job alerts" },
-  { icon: "⚡", color: "text-amber-400", label: "AI Apply Extension" },
+  { icon: "⚡", color: "text-amber-400", label: "AI Interview Assistant" },
   { icon: "📊", color: "text-blue-400", label: "Resume match score" },
   { icon: "✉", color: "text-yellow-400", label: "AI cover letters" },
   { icon: "🎙", color: "text-purple-400", label: "Mock interviews" },
@@ -54,9 +54,8 @@ export function Pricing() {
 
         <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[var(--color-c-forest-18)] bg-[var(--color-c-surface-6)] px-4 py-2">
           <span
-            className={`text-xs font-semibold transition-colors ${
-              isQuarterly ? "text-[var(--color-c-text-dim)]" : "text-[var(--color-c-green)]"
-            }`}
+            className={`text-xs font-semibold transition-colors ${isQuarterly ? "text-[var(--color-c-text-dim)]" : "text-[var(--color-c-green)]"
+              }`}
           >
             Monthly
           </span>
@@ -69,15 +68,13 @@ export function Pricing() {
             className="relative h-5 w-10 rounded-full bg-[var(--color-c-green)] p-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span
-              className={`block h-4 w-4 rounded-full bg-[var(--color-c-on-accent)] transition-transform ${
-                isQuarterly ? "translate-x-5" : "translate-x-0"
-              }`}
+              className={`block h-4 w-4 rounded-full bg-[var(--color-c-on-accent)] transition-transform ${isQuarterly ? "translate-x-5" : "translate-x-0"
+                }`}
             />
           </button>
           <span
-            className={`text-xs font-semibold transition-colors ${
-              isQuarterly ? "text-[var(--color-c-green)]" : "text-[var(--color-c-text-dim)]"
-            }`}
+            className={`text-xs font-semibold transition-colors ${isQuarterly ? "text-[var(--color-c-green)]" : "text-[var(--color-c-text-dim)]"
+              }`}
           >
             Quarterly{QUARTERLY_SAVING > 0 ? ` · save ${QUARTERLY_SAVING}%` : ""}
           </span>
