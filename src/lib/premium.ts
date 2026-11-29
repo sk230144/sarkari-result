@@ -3,10 +3,10 @@
 export type PlanKey = "monthly" | "quarterly";
 
 /** PRO+ monthly price in rupees; the other monthly figures follow from it. */
-const MONTHLY_PRICE = 699;
+const MONTHLY_PRICE = 1899;
 
 export const PLANS: Record<PlanKey, { key: PlanKey; label: string; months: number; total: number; perMonth: number; billed: string }> = {
-  quarterly: { key: "quarterly", label: "Quarterly", months: 3, total: 1797, perMonth: 599, billed: "Billed ₹1,797 every 3 months" },
+  quarterly: { key: "quarterly", label: "Quarterly", months: 3, total: 5097, perMonth: 1699, billed: "Billed ₹5,097 every 3 months" },
   monthly: { key: "monthly", label: "Monthly", months: 1, total: MONTHLY_PRICE, perMonth: MONTHLY_PRICE, billed: "Billed every month" },
 };
 
